@@ -1,0 +1,202 @@
+"use client";
+
+import { Check } from "lucide-react";
+import type { CSSProperties } from "react";
+import { EditorialButton } from "@/components/motion/EditorialButton";
+import { Reveal } from "@/components/motion/Reveal";
+import { StaggerContainer } from "@/components/motion/StaggerContainer";
+import { StaggerItem } from "@/components/motion/StaggerItem";
+import SpotlightCard from "@/components/reactbits/SpotlightCard/SpotlightCard";
+import { SectionIntro } from "@/components/ui/SectionIntro";
+import { useInquiryIntent } from "@/components/inquiry/InquiryIntent";
+import { cn } from "@/lib/cn";
+import type { ServicePackage } from "@/lib/types";
+
+export function PricingSection({
+  packages,
+}: {
+  packages: ServicePackage[];
+}) {
+  const { selectService } = useInquiryIntent();
+
+  return (
+    <section
+      id="paket"
+      className="section-pad relative bg-white text-ink"
+      aria-labelledby="pricing-title"
+    >
+      <div className="container-editorial">
+        <SectionIntro
+          index="04"
+          label="Paket & Investasi"
+          headingId="pricing-title"
+          titleLines={[
+            <span key="pr-1">Investasi yang jelas</span>,
+            <span key="pr-2">
+              <span className="font-serif font-normal italic text-royal">
+                dari awal.
+              </span>
+            </span>,
+          ]}
+          aside={<p>Harga transparan, scope tertulis.</p>}
+        />
+
+        <StaggerContainer
+          className="mt-12 grid items-stretch gap-5 lg:mt-16 lg:grid-cols-3"
+          stagger={0.12}
+        >
+          {packages.map((service) => {
+            const highlighted = service.isHighlighted;
+
+            return (
+              <StaggerItem key={service.id} hoverLift className="min-w-0">
+                <SpotlightCard
+                  className="flex h-full flex-col !rounded-none !p-0"
+                  style={
+                    {
+                      "--spotlight-card-surface": highlighted
+                        ? "#0B1A5C"
+                        : "#FFFFFF",
+                      "--spotlight-card-border": highlighted
+                        ? "rgba(47,91,255,0.45)"
+                        : "rgba(11,15,20,0.15)",
+                      "--spotlight-card-shadow": "none",
+                      borderRadius: 0,
+                      padding: 0,
+                    } as CSSProperties
+                  }
+                  spotlightColor={
+                    highlighted
+                      ? "rgba(47,91,255,0.7)"
+                      : "rgba(47,91,255,0.3)"
+                  }
+                  intensity={highlighted ? 0.18 : 0.09}
+                  spotlightSize={260}
+                  theme={highlighted ? "dark" : "light"}
+                >
+                  <div
+                    className={cn(
+                      "relative z-[2] flex flex-1 flex-col p-6 sm:p-7",
+                      highlighted ? "text-white" : "text-ink",
+                    )}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <span
+                        className={cn(
+                          "font-mono text-[clamp(2rem,3.6vw,2.9rem)] font-medium leading-[1.05] tracking-[-0.05em]",
+                          highlighted ? "text-lime" : "text-royal",
+                        )}
+                      >
+                        {service.code}
+                      </span>
+                      {highlighted ? (
+                        <span className="flex shrink-0 items-center gap-2 bg-lime px-2.5 py-1.5 font-mono text-[8px] font-medium uppercase tracking-[0.1em] text-ink">
+                          <span className="h-1 w-1 bg-ink" />
+                          Paling dipilih
+                        </span>
+                      ) : (
+                        <span className="border border-ink/15 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-ink/45">
+                          {service.deliveryTime.split(",")[0]}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mt-7 break-words text-balance text-[clamp(1.45rem,2.6vw,1.9rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
+                      {service.name}
+                    </h3>
+
+                    <div
+                      className={cn(
+                        "mt-6 border-t pt-5",
+                        highlighted ? "border-white/20" : "border-ink/15",
+                      )}
+                    >
+                      <p
+                        className={cn(
+                          "font-mono text-[8px] uppercase tracking-[0.12em]",
+                          highlighted ? "text-white/50" : "text-ink/40",
+                        )}
+                      >
+                        Mulai dari
+                      </p>
+                      <p className="mt-2 break-words text-[clamp(1.6rem,2.8vw,2.1rem)] font-semibold leading-[1.1] tracking-[-0.04em]">
+                        {service.startingPrice}
+                      </p>
+                      <p
+                        className={cn(
+                          "mt-2 text-[11px]",
+                          highlighted ? "text-white/60" : "text-ink/50",
+                        )}
+                      >
+                        {service.deliveryTime}
+                      </p>
+                    </div>
+
+                    <ul className="mt-6 flex-1 space-y-2.5">
+                      {service.features.slice(0, 5).map((feature) => (
+                        <li
+                          key={feature}
+                          className={cn(
+                            "flex min-w-0 items-start gap-2.5 text-[12px] leading-[1.55]",
+                            highlighted ? "text-white/80" : "text-ink/70",
+                          )}
+                        >
+                          <Check
+                            size={11}
+                            strokeWidth={2}
+                            className={cn(
+                              "mt-[3px] shrink-0",
+                              highlighted ? "text-lime" : "text-royal",
+                            )}
+                            aria-hidden="true"
+                          />
+                          <span className="min-w-0 break-words">
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div
+                      className={cn(
+                        "mt-7 border-t pt-5",
+                        highlighted ? "border-white/20" : "border-ink/10",
+                      )}
+                    >
+                      <EditorialButton
+                        variant={highlighted ? "lime" : "outline-dark"}
+                        size="md"
+                        className="w-full"
+                        onClick={() => selectService(service.name)}
+                      >
+                        Pilih Paket Ini
+                      </EditorialButton>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </StaggerItem>
+            );
+          })}
+        </StaggerContainer>
+
+        <Reveal>
+          <div className="mt-8 flex flex-col justify-between gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center">
+            <p className="max-w-xl text-sm leading-[1.7] text-ink/65 text-pretty">
+              Harga menyesuaikan kompleksitas. Scope dan biaya disepakati
+              sebelum mulai.
+            </p>
+            <a
+              href="#mulai-proyek"
+              className="group inline-flex shrink-0 items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
+            >
+              Butuh scope berbeda?
+              <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1">
+                ↗
+              </span>
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

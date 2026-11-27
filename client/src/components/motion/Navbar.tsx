@@ -1,0 +1,193 @@
+"use client";
+
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { EditorialButton } from "@/components/motion/EditorialButton";
+import { EDITORIAL_EASE } from "@/components/motion/config";
+import { cn } from "@/lib/cn";
+
+const links = [
+  { index: "01", label: "Layanan", href: "#layanan" },
+  { index: "02", label: "Project", href: "#project" },
+  { index: "03", label: "Proses", href: "#proses" },
+  { index: "04", label: "Paket", href: "#paket" },
+];
+
+export function Navbar() {
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 24);
+  });
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [menuOpen]);
+
+  const solid = scrolled && !menuOpen;
+
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-[80] border-b transition-[background-color,border-color,color] duration-500",
+          menuOpen
+            ? "border-white/10 bg-ink text-white"
+            : solid
+              ? "border-ink/10 bg-white/95 text-ink backdrop-blur-md"
+              : "border-white/10 bg-transparent text-white",
+        )}
+      >
+        <div className="container-editorial grid h-[72px] grid-cols-[auto_1fr_auto] items-center gap-4 sm:h-[76px] sm:gap-6">
+          <a
+            href="#atas"
+            className="relative z-[85] min-w-0 shrink-0"
+            aria-label="Inside Code — kembali ke atas"
+            onClick={() => setMenuOpen(false)}
+          >
+            <BrandLogo onDark={menuOpen || !solid} />
+          </a>
+
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden min-w-0 items-center justify-center gap-6 lg:flex xl:gap-8"
+          >
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="group relative py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors"
+              >
+                {link.label}
+                <span className="absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 bg-current transition-transform duration-500 ease-out group-hover:origin-left group-hover:scale-x-100" />
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center justify-end gap-3">
+            <EditorialButton
+              href="#mulai-proyek"
+              variant="lime"
+              size="sm"
+              className="hidden shrink-0 sm:inline-flex"
+            >
+              Mulai Diskusi
+            </EditorialButton>
+
+            <button
+              type="button"
+              aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMenuOpen((open) => !open)}
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center border transition-colors duration-300 lg:hidden",
+                solid
+                  ? "border-ink/20 text-ink hover:bg-ink hover:text-white"
+                  : "border-white/25 text-white hover:bg-white hover:text-ink",
+              )}
+            >
+              {menuOpen ? (
+                <X size={17} strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Menu size={17} strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen ? (
+          <motion.div
+            id="mobile-navigation"
+            className="fixed inset-0 z-[75] flex flex-col bg-ink px-5 pb-8 pt-[104px] text-white sm:px-8 lg:hidden"
+            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(80%_55%_at_15%_0%,rgba(11,26,92,0.75),transparent_70%)]"
+            />
+            <p className="mono-label mb-8 flex items-center gap-3 text-white/55">
+              <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+              Menu / Inside Code
+            </p>
+
+            <nav
+              aria-label="Navigasi mobile"
+              className="flex flex-col border-t border-white/15"
+            >
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="group flex items-baseline justify-between gap-4 border-b border-white/15 py-5"
+                >
+                  <span className="flex min-w-0 items-baseline gap-4">
+                    <span className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-lime">
+                      {link.index}.
+                    </span>
+                    <span className="min-w-0 break-words text-[clamp(1.75rem,8vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
+                      {link.label}
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-mono text-xs text-white/45 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-lime">
+                    ↗
+                  </span>
+                </a>
+              ))}
+            </nav>
+
+            <div className="mt-auto pt-10">
+              <p className="mb-5 max-w-xs font-serif text-2xl italic leading-[1.15] text-white/75">
+                Ada ide yang perlu segera dieksekusi?
+              </p>
+              <EditorialButton
+                href="#mulai-proyek"
+                variant="lime"
+                className="w-full"
+                onClick={() => setMenuOpen(false)}
+              >
+                Mulai Diskusi
+              </EditorialButton>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45">
+                <span>Semarang, ID</span>
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+                  Open for projects
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </>
+  );
+}

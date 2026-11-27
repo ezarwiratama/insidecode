@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProjectCategory {
+  UMKM_WEB
+  CUSTOM_SYSTEM
+  IOT_DASHBOARD
+}
+
+model Project {
+  id           String          @id @default(uuid()) @db.Uuid
+  title        String
+  slug         String          @unique
+  category     ProjectCategory
+  clientType   String
+  summary      String
+  problem      String
+  solution     String
+  techStack    String[]
+  liveDemoUrl  String
+  featured     Boolean         @default(true)
+  displayOrder Int
+  createdAt    DateTime        @default(now())
+
+  @@index([category, displayOrder])
+  @@index([featured, displayOrder])
+  @@map("projects")
+}
+
+model ServicePackage {
+  id             String   @id @default(uuid()) @db.Uuid
+  code           String
+  name           String
+  tagline        String
+  targetMarket   String
+  startingPrice  String
+  deliveryTime   String
+  features       String[]
+  isHighlighted  Boolean  @default(false)
+  displayOrder   Int
+
+  @@index([displayOrder])
+  @@map("service_packages")
+}
+
+model Inquiry {
+  id              String   @id @default(uuid()) @db.Uuid
+  clientName      String
+  businessName    String
+  whatsapp        String
+  serviceCategory String
+  budgetRange     String
+  projectBrief    String
+  status          String   @default("NEW")
+  createdAt       DateTime @default(now())
+
+  @@index([status, createdAt])
+  @@map("inquiries")
+}
