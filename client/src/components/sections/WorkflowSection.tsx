@@ -4,29 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { StaggerContainer } from "@/components/motion/StaggerContainer";
 import { StaggerItem } from "@/components/motion/StaggerItem";
 import { SectionIntro } from "@/components/ui/SectionIntro";
-
-const steps = [
-  {
-    index: "01",
-    title: "Bedah Kebutuhan",
-    copy: "Target, fitur inti, dan ruang lingkup disepakati.",
-  },
-  {
-    index: "02",
-    title: "Desain & Struktur",
-    copy: "Wireframe dan arsitektur sistem disusun bersama.",
-  },
-  {
-    index: "03",
-    title: "Development",
-    copy: "Kode ditulis dengan preview staging dan progres berkala.",
-  },
-  {
-    index: "04",
-    title: "Launch & Garansi",
-    copy: "Rilis ke domain resmi, serah terima, dan garansi.",
-  },
-];
+import { WORKFLOW_STEPS } from "@/lib/workflow";
 
 export function WorkflowSection() {
   return (
@@ -37,7 +15,7 @@ export function WorkflowSection() {
     >
       <div className="container-editorial">
         <SectionIntro
-          index="03"
+          index="04"
           label="Alur Kerja"
           headingId="process-title"
           titleLines={[
@@ -56,7 +34,7 @@ export function WorkflowSection() {
           className="mt-14 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:mt-20 lg:grid-cols-4"
           stagger={0.1}
         >
-          {steps.map((step) => (
+          {WORKFLOW_STEPS.map((step) => (
             <StaggerItem key={step.index} className="min-w-0">
               <HairlineDivider className="bg-ink/25" />
               <div className="min-w-0 pt-5">

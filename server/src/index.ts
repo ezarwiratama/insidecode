@@ -11,8 +11,17 @@ import { prisma } from "./lib/prisma";
 
 const app = express();
 
+const vercelOrigins = [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+]
+  .filter((host): host is string => Boolean(host))
+  .map((host) => `https://${host}`);
+
 const allowedOrigins = new Set([
   ...env.clientOrigins,
+  ...vercelOrigins,
   "http://localhost:3000",
   "http://127.0.0.1:3000",
 ]);
@@ -63,6 +72,8 @@ app.get("/", (_req, res) => {
 app.use("/api", apiRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
+
+export default app;
 
 const server = app.listen(env.port, () => {
   console.log(

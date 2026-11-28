@@ -16,6 +16,12 @@ export function getWhatsAppLink(message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
+// In production the browser calls the same-origin `/api/*` path, which the
+// top-level Vercel rewrite forwards to the private `server` service.
+// Only set NEXT_PUBLIC_API_URL for local development against a separate API.
+const localApiUrl =
+  process.env.NODE_ENV === "development" ? "http://localhost:5000" : "";
+
 export const PUBLIC_API_URL = (
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
+  process.env.NEXT_PUBLIC_API_URL ?? localApiUrl
 ).replace(/\/+$/, "");

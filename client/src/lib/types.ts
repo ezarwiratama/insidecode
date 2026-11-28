@@ -14,6 +14,7 @@ export interface Project {
   summary: string;
   problem: string;
   solution: string;
+  result?: string;
   techStack: string[];
   liveDemoUrl: string;
   featured: boolean;

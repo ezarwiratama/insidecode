@@ -12,7 +12,7 @@ export function WorksSection({ projects }: { projects: Project[] }) {
       <div className="container-editorial relative">
         <SectionIntro
           theme="dark"
-          index="02"
+          index="03"
           label="Projects & Demo"
           headingId="works-title"
           titleLines={[

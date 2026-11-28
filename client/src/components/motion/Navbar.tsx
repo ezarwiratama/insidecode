@@ -14,10 +14,11 @@ import { EDITORIAL_EASE } from "@/components/motion/config";
 import { cn } from "@/lib/cn";
 
 const links = [
-  { index: "01", label: "Layanan", href: "#layanan" },
-  { index: "02", label: "Project", href: "#project" },
-  { index: "03", label: "Proses", href: "#proses" },
-  { index: "04", label: "Paket", href: "#paket" },
+  { index: "01", label: "Kenapa", href: "/#kenapa" },
+  { index: "02", label: "Layanan", href: "/#layanan" },
+  { index: "03", label: "Portofolio", href: "/portofolio" },
+  { index: "04", label: "Cara Pesan", href: "/cara-pesan" },
+  { index: "05", label: "Paket", href: "/#paket" },
 ];
 
 export function Navbar() {
@@ -63,9 +64,9 @@ export function Navbar() {
       >
         <div className="container-editorial grid h-[72px] grid-cols-[auto_1fr_auto] items-center gap-4 sm:h-[76px] sm:gap-6">
           <a
-            href="#atas"
+            href="/"
             className="relative z-[85] min-w-0 shrink-0"
-            aria-label="Inside Code — kembali ke atas"
+            aria-label="Inside Code — kembali ke beranda"
             onClick={() => setMenuOpen(false)}
           >
             <BrandLogo onDark={menuOpen || !solid} />
@@ -89,7 +90,7 @@ export function Navbar() {
 
           <div className="flex items-center justify-end gap-3">
             <EditorialButton
-              href="#mulai-proyek"
+              href="/start"
               variant="lime"
               size="sm"
               className="hidden shrink-0 sm:inline-flex"
@@ -124,7 +125,7 @@ export function Navbar() {
         {menuOpen ? (
           <motion.div
             id="mobile-navigation"
-            className="fixed inset-0 z-[75] flex flex-col bg-ink px-5 pb-8 pt-[104px] text-white sm:px-8 lg:hidden"
+            className="fixed inset-0 z-[75] flex flex-col overflow-y-auto bg-ink px-5 pb-8 pt-[104px] text-white sm:px-8 lg:hidden"
             initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
@@ -170,7 +171,7 @@ export function Navbar() {
                 Ada ide yang perlu segera dieksekusi?
               </p>
               <EditorialButton
-                href="#mulai-proyek"
+                href="/start"
                 variant="lime"
                 className="w-full"
                 onClick={() => setMenuOpen(false)}

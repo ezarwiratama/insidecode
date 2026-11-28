@@ -12,6 +12,17 @@ import { useInquiryIntent } from "@/components/inquiry/InquiryIntent";
 import { cn } from "@/lib/cn";
 import type { ServicePackage } from "@/lib/types";
 
+const guarantees = [
+  {
+    title: "Garansi Revisi",
+    copy: "Dua kali revisi terarah pada tahap desain dan konten, sebelum rilis.",
+  },
+  {
+    title: "Full Hak Milik Website & Source Code",
+    copy: "Domain, kode, dan seluruh aset digital diserahkan sepenuhnya kepada Anda.",
+  },
+];
+
 export function PricingSection({
   packages,
 }: {
@@ -27,7 +38,7 @@ export function PricingSection({
     >
       <div className="container-editorial">
         <SectionIntro
-          index="04"
+          index="05"
           label="Paket & Investasi"
           headingId="pricing-title"
           titleLines={[
@@ -92,7 +103,7 @@ export function PricingSection({
                       {highlighted ? (
                         <span className="flex shrink-0 items-center gap-2 bg-lime px-2.5 py-1.5 font-mono text-[8px] font-medium uppercase tracking-[0.1em] text-ink">
                           <span className="h-1 w-1 bg-ink" />
-                          Paling dipilih
+                          Paling Diminati
                         </span>
                       ) : (
                         <span className="border border-ink/15 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-ink/45">
@@ -132,7 +143,16 @@ export function PricingSection({
                       </p>
                     </div>
 
-                    <ul className="mt-6 flex-1 space-y-2.5">
+                    <p
+                      className={cn(
+                        "mono-label mt-6",
+                        highlighted ? "text-white/50" : "text-ink/40",
+                      )}
+                    >
+                      Termasuk
+                    </p>
+
+                    <ul className="mt-3 flex-1 space-y-2.5">
                       {service.features.slice(0, 5).map((feature) => (
                         <li
                           key={feature}
@@ -180,20 +200,66 @@ export function PricingSection({
         </StaggerContainer>
 
         <Reveal>
-          <div className="mt-8 flex flex-col justify-between gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center">
+          <div className="mt-8 grid border-y border-ink/15 sm:grid-cols-2">
+            {guarantees.map((guarantee, index) => (
+              <div
+                key={guarantee.title}
+                className={cn(
+                  "py-5",
+                  index === 0
+                    ? "border-b border-ink/15 sm:border-b-0 sm:border-r sm:pr-8"
+                    : "sm:pl-8",
+                )}
+              >
+                <p className="mono-label flex items-start gap-2.5 text-ink">
+                  <Check
+                    size={12}
+                    strokeWidth={2.4}
+                    className="mt-[2px] shrink-0 text-royal"
+                    aria-hidden="true"
+                  />
+                  <span>{guarantee.title}</span>
+                </p>
+                <p className="mt-2 max-w-sm text-[13px] leading-[1.7] text-ink/60 text-pretty">
+                  {guarantee.copy}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <p className="max-w-xl text-sm leading-[1.7] text-ink/65 text-pretty">
               Harga menyesuaikan kompleksitas. Scope dan biaya disepakati
               sebelum mulai.
             </p>
-            <a
-              href="#mulai-proyek"
-              className="group inline-flex shrink-0 items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
-            >
-              Butuh scope berbeda?
-              <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1">
-                ↗
-              </span>
-            </a>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href="/start"
+                className="group inline-flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
+              >
+                Minta estimasi biaya
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+              <a
+                href="#mulai-proyek"
+                className="group inline-flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
+              >
+                Butuh scope berbeda?
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
+                >
+                  ↗
+                </span>
+              </a>
+            </div>
           </div>
         </Reveal>
       </div>

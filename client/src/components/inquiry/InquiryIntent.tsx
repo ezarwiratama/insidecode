@@ -51,3 +51,11 @@ export function useInquiryIntent(): InquiryIntentContextValue {
 
   return context;
 }
+
+/**
+ * For forms rendered outside the homepage intent provider (e.g. /start),
+ * where the selection comes from URL search params instead.
+ */
+export function useInquiryIntentOptional(): InquiryIntentContextValue | null {
+  return useContext(InquiryIntentContext);
+}

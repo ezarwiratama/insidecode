@@ -308,7 +308,7 @@ function IotArtwork() {
   );
 }
 
-function ProjectArtwork({
+export function ProjectArtwork({
   category,
   order,
 }: {

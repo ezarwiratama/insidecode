@@ -48,7 +48,7 @@ export function ServicesSection() {
     >
       <div className="container-editorial">
         <SectionIntro
-          index="01"
+          index="02"
           label="Layanan Kami"
           headingId="services-title"
           titleLines={[

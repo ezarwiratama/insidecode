@@ -5,7 +5,7 @@ import { AlertCircle, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { EditorialButton } from "@/components/motion/EditorialButton";
 import { EDITORIAL_EASE } from "@/components/motion/config";
-import { useInquiryIntent } from "@/components/inquiry/InquiryIntent";
+import { useInquiryIntentOptional } from "@/components/inquiry/InquiryIntent";
 import { PUBLIC_API_URL, getWhatsAppLink } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import type {
@@ -36,11 +36,17 @@ type FormStatus = "idle" | "submitting" | "success" | "error";
 
 export function InquiryForm({
   packages,
+  initialService,
 }: {
   packages: ServicePackage[];
+  initialService?: string;
 }) {
-  const { selectedService } = useInquiryIntent();
-  const [form, setForm] = useState<InquiryPayload>(EMPTY_FORM);
+  const intent = useInquiryIntentOptional();
+  const selectedService = intent?.selectedService ?? "";
+  const [form, setForm] = useState<InquiryPayload>(() => ({
+    ...EMPTY_FORM,
+    serviceCategory: initialService ?? "",
+  }));
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [result, setResult] = useState<InquiryResponse | null>(null);
@@ -108,7 +114,7 @@ export function InquiryForm({
   }
 
   function resetForm(): void {
-    setForm(EMPTY_FORM);
+    setForm({ ...EMPTY_FORM, serviceCategory: initialService ?? "" });
     setResult(null);
     setStatus("idle");
     setErrorMessage("");

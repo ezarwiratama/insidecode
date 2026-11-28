@@ -28,7 +28,7 @@ export function InquirySection({
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-4">
             <p className="mono-label flex items-center gap-3 text-white/70">
-              <span className="text-lime">05 /</span>
+              <span className="text-lime">07 /</span>
               Mulai Proyek
             </p>
             <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/40">

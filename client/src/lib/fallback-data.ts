@@ -13,6 +13,8 @@ export const fallbackProjects: Project[] = [
       "Pesanan masuk berserakan di DM dan brosur PDF. Admin sering kehilangan detail pesanan saat jam sibuk.",
     solution:
       "Katalog responsif dengan kategori menu, paket katering, dan checkout WhatsApp yang otomatis merangkum pesanan.",
+    result:
+      "Demo Project — hasil terukur belum dipublikasikan. Bagian ini akan diperbarui setelah studi kasus nyata selesai.",
     techStack: ["Next.js", "Tailwind CSS", "WhatsApp Checkout", "SEO Lokal"],
     liveDemoUrl: "https://demo.insidecode.id/rasa-bumi",
     featured: true,
@@ -31,6 +33,8 @@ export const fallbackProjects: Project[] = [
       "Portofolio proyek tersebar di PDF dan sulit diperbarui. Calon klien harus menghubungi admin hanya untuk melihat dokumen tender.",
     solution:
       "Website korporat dengan arsip proyek terstruktur, halaman layanan, serta tender desk berlogin untuk mengelola dokumen dan status pengajuan.",
+    result:
+      "Demo Project — hasil terukur belum dipublikasikan. Bagian ini akan diperbarui setelah studi kasus nyata selesai.",
     techStack: ["Next.js", "Prisma", "PostgreSQL", "Role-based Access"],
     liveDemoUrl: "https://demo.insidecode.id/baja-karya",
     featured: true,
@@ -49,6 +53,8 @@ export const fallbackProjects: Project[] = [
       "Data sensor tersimpan di perangkat lokal dan baru dicek manual. Penyimpangan kondisi sering terlambat diketahui.",
     solution:
       "Gateway ESP32 mengirim data tiap lima detik ke dashboard real-time dengan grafik historis, ambang batas, dan notifikasi WhatsApp.",
+    result:
+      "Demo Project — hasil terukur belum dipublikasikan. Bagian ini akan diperbarui setelah studi kasus nyata selesai.",
     techStack: ["ESP32", "MQTT", "Next.js", "Realtime API"],
     liveDemoUrl: "https://demo.insidecode.id/aerotani",
     featured: true,

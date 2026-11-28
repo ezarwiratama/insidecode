@@ -5,6 +5,9 @@ import type {
   ServicePackage,
 } from "./types";
 
+// Server-side calls run in the Next.js function, where Vercel injects the
+// `API_URL` service binding pointing at the private `server` service.
+// NEXT_PUBLIC_API_URL / localhost remain as local-development fallbacks.
 const API_URL = (
   process.env.API_URL ??
   process.env.NEXT_PUBLIC_API_URL ??
