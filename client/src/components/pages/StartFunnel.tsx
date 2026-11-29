@@ -8,10 +8,18 @@ export function StartFunnel({
   packages,
   selectedPackage,
   referenceProject,
+  initialBrief,
+  initialBudget,
+  initialEstimatedBudget,
+  source,
 }: {
   packages: ServicePackage[];
   selectedPackage?: ServicePackage;
   referenceProject?: Project;
+  initialBrief?: string;
+  initialBudget?: string;
+  initialEstimatedBudget?: string;
+  source?: string;
 }) {
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -166,6 +174,11 @@ export function StartFunnel({
           <InquiryForm
             packages={packages}
             initialService={selectedPackage?.name}
+            initialBrief={initialBrief}
+            initialBudget={initialBudget}
+            initialEstimatedBudget={initialEstimatedBudget}
+            initialSource={source}
+            initialPackageCode={selectedPackage?.code}
           />
         </div>
       </div>

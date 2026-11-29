@@ -10,6 +10,8 @@ const projectCategorySchema = z.enum([
   "IOT_DASHBOARD",
 ]);
 
+const slugSchema = z.string().trim().min(1).max(160);
+
 export async function getProjects(
   req: Request,
   res: Response,
@@ -55,5 +57,48 @@ export async function getProjects(
       count: projects.length,
       category: parsedCategory.data ?? "ALL",
     },
+  });
+}
+
+export async function getProjectBySlug(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const parsedSlug = slugSchema.safeParse(req.params.slug);
+
+  if (!parsedSlug.success) {
+    res.status(400).json({
+      status: "error",
+      message: "Slug proyek tidak valid.",
+    });
+    return;
+  }
+
+  if (!env.databaseConfigured) {
+    res.status(503).json({
+      status: "error",
+      message:
+        "Database belum dikonfigurasi. Isi DATABASE_URL dan DIRECT_URL di server/.env.",
+    });
+    return;
+  }
+
+  const project = await withTimeout(
+    prisma.project.findUnique({
+      where: { slug: parsedSlug.data },
+    }),
+  );
+
+  if (!project) {
+    res.status(404).json({
+      status: "error",
+      message: "Proyek tidak ditemukan.",
+    });
+    return;
+  }
+
+  res.status(200).json({
+    status: "success",
+    data: project,
   });
 }

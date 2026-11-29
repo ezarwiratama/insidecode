@@ -18,6 +18,14 @@ export const metadata: Metadata = {
     description:
       "Formulir brief proyek untuk website, sistem informasi, dan dashboard IoT.",
     url: `${SITE.url}/start`,
+    locale: "id_ID",
+    siteName: SITE.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mulai Proyek — Inside Code",
+    description:
+      "Isi brief singkat untuk website, sistem informasi, atau dashboard IoT.",
   },
 };
 
@@ -25,6 +33,10 @@ interface StartPageProps {
   searchParams: Promise<{
     package?: string | string[];
     ref?: string | string[];
+    brief?: string | string[];
+    budget?: string | string[];
+    estimate?: string | string[];
+    source?: string | string[];
   }>;
 }
 
@@ -45,6 +57,10 @@ export default async function StartPage({
   const params = await searchParams;
   const code = first(params.package);
   const ref = first(params.ref);
+  const brief = first(params.brief);
+  const budget = first(params.budget);
+  const estimate = first(params.estimate);
+  const source = first(params.source);
 
   const [packages, projects] = await Promise.all([
     getServices(),
@@ -112,6 +128,10 @@ export default async function StartPage({
               packages={packages}
               selectedPackage={selectedPackage}
               referenceProject={referenceProject}
+              initialBrief={brief}
+              initialBudget={budget}
+              initialEstimatedBudget={estimate}
+              source={source}
             />
           </div>
 

@@ -1,4 +1,4 @@
-import type { Project, ServicePackage } from "./types";
+import type { Faq, Project, ServicePackage } from "./types";
 
 export const fallbackProjects: Project[] = [
   {
@@ -60,6 +60,105 @@ export const fallbackProjects: Project[] = [
     featured: true,
     displayOrder: 3,
     createdAt: "2026-03-22T08:00:00.000Z",
+  },
+];
+
+export const fallbackFaqs: Faq[] = [
+  {
+    id: "faq-umum-01",
+    category: "Umum",
+    question: "Apa yang perlu saya siapkan sebelum memulai proyek?",
+    answer:
+      "Cukup penjelasan singkat tentang usaha, tujuan website atau sistem, dan siapa yang akan menggunakannya. Logo dan foto membantu, tetapi tidak harus lengkap di awal. Kami akan menyusun daftar bahan yang benar-benar dibutuhkan setelah ruang lingkup disepakati.",
+    displayOrder: 1,
+  },
+  {
+    id: "faq-umum-02",
+    category: "Umum",
+    question: "Apakah bisa bekerja sama dari luar Semarang?",
+    answer:
+      "Bisa. Koordinasi berjalan lewat WhatsApp, email, dan panggilan video. Untuk proyek yang membutuhkan workshop alur bisnis, kami mengatur sesi daring atau pertemuan terencana di Semarang dan sekitarnya.",
+    displayOrder: 2,
+  },
+  {
+    id: "faq-umum-03",
+    category: "Umum",
+    question: "Siapa yang akan mengerjakan proyek saya?",
+    answer:
+      "Tim kecil Inside Code. Orang yang membalas pesan Anda di awal juga terlibat langsung dalam perancangan dan pemeriksaan hasil. Kami sengaja membatasi jumlah proyek agar konteks tidak hilang di tengah jalan.",
+    displayOrder: 3,
+  },
+  {
+    id: "faq-harga-01",
+    category: "Harga & Pembayaran",
+    question: "Bagaimana skema pembayarannya?",
+    answer:
+      "DP 50% setelah ruang lingkup dan estimasi disepakati, lalu pelunasan 50% sebelum serah terima penuh. Proyek sistem yang berjalan beberapa minggu dapat dibagi ke beberapa tahap pembayaran sesuai kesepakatan tertulis.",
+    displayOrder: 1,
+  },
+  {
+    id: "faq-harga-02",
+    category: "Harga & Pembayaran",
+    question: "Apakah harga di halaman paket sudah final?",
+    answer:
+      "Belum. Angka tersebut adalah titik awal. Harga final menyesuaikan jumlah halaman, kompleksitas fitur, integrasi, dan kesiapan konten. Semua penyesuaian ditulis di penawaran sebelum pekerjaan dimulai.",
+    displayOrder: 2,
+  },
+  {
+    id: "faq-harga-03",
+    category: "Harga & Pembayaran",
+    question: "Apakah ada biaya bulanan?",
+    answer:
+      "Tidak harus. Website statis bisa berjalan dengan biaya hosting yang rendah. Biaya bulanan baru muncul bila Anda memilih pendampingan, pemeliharaan, atau layanan pihak ketiga seperti email bisnis dan database terkelola.",
+    displayOrder: 3,
+  },
+  {
+    id: "faq-teknis-01",
+    category: "Teknis",
+    question: "Apakah source code menjadi milik saya?",
+    answer:
+      "Ya, setelah pelunasan. Kami menyerahkan akses repositori, aset desain, dan kredensial domain serta hosting. Anda bebas melanjutkan pengembangan dengan tim lain.",
+    displayOrder: 1,
+  },
+  {
+    id: "faq-teknis-02",
+    category: "Teknis",
+    question: "Apakah website bisa saya update sendiri?",
+    answer:
+      "Bisa. Pada paket yang membutuhkan pembaruan rutin, kami menyiapkan CMS ringan agar Anda dapat mengubah teks, gambar, dan daftar produk tanpa menyentuh kode. Sesi serah terima disertakan.",
+    displayOrder: 2,
+  },
+  {
+    id: "faq-teknis-03",
+    category: "Teknis",
+    question: "Bagaimana dengan kecepatan dan SEO?",
+    answer:
+      "Setiap halaman dibangun dengan struktur semantik, metadata yang benar, dan gambar teroptimasi. SEO teknis adalah fondasi; hasil jangka panjang tetap bergantung pada kualitas konten dan konsistensinya.",
+    displayOrder: 3,
+  },
+  {
+    id: "faq-iot-01",
+    category: "IoT",
+    question: "Apakah saya harus membeli perangkat keras sendiri?",
+    answer:
+      "Kami bisa membantu memilih dan mengadakan komponen yang sesuai, atau menyesuaikan firmware dengan perangkat yang sudah Anda miliki. Keputusan diambil setelah melihat lokasi dan kebutuhan pemantauan.",
+    displayOrder: 1,
+  },
+  {
+    id: "faq-iot-02",
+    category: "IoT",
+    question: "Bagaimana jika internet di lokasi tidak stabil?",
+    answer:
+      "Gateway dapat dirancang untuk menyimpan data sementara saat koneksi terputus, lalu mengirimkannya kembali ketika jaringan pulih. Untuk lokasi terpencil, kami mempertimbangkan modul seluler atau LoRa.",
+    displayOrder: 2,
+  },
+  {
+    id: "faq-iot-03",
+    category: "IoT",
+    question: "Berapa lama data sensor disimpan?",
+    answer:
+      "Durasi ditentukan bersama. Data mentah beresolusi tinggi biasanya disimpan beberapa bulan, sementara ringkasan per jam atau per hari dapat disimpan lebih lama agar biaya penyimpanan tetap wajar.",
+    displayOrder: 3,
   },
 ];
 

@@ -19,6 +19,7 @@ const links = [
   { index: "03", label: "Portofolio", href: "/portofolio" },
   { index: "04", label: "Cara Pesan", href: "/cara-pesan" },
   { index: "05", label: "Paket", href: "/#paket" },
+  { index: "06", label: "Kalkulator", href: "/kalkulator" },
 ];
 
 export function Navbar() {

@@ -39,6 +39,9 @@ const inquirySchema = z.object({
     .trim()
     .min(20, "Ceritakan kebutuhanmu minimal 20 karakter.")
     .max(2000, "Brief maksimal 2.000 karakter."),
+  packageCode: z.string().trim().max(20).optional(),
+  source: z.string().trim().max(60).optional(),
+  estimatedBudget: z.string().trim().max(120).optional(),
 });
 
 function buildWhatsAppMessage(payload: {
@@ -48,15 +51,34 @@ function buildWhatsAppMessage(payload: {
   serviceCategory: string;
   budgetRange: string;
   projectBrief: string;
+  packageCode?: string;
+  source?: string;
+  estimatedBudget?: string;
 }): string {
-  return [
-    "Halo Inside Code! Saya baru mengirim brief melalui website.",
-    "",
+  const details = [
     `Nama: ${payload.clientName}`,
     `Usaha / instansi: ${payload.businessName}`,
     `WhatsApp: ${payload.whatsapp}`,
     `Layanan: ${payload.serviceCategory}`,
     `Estimasi budget: ${payload.budgetRange}`,
+  ];
+
+  if (payload.packageCode) {
+    details.push(`Paket: ${payload.packageCode}`);
+  }
+
+  if (payload.estimatedBudget) {
+    details.push(`Estimasi kalkulator: ${payload.estimatedBudget}`);
+  }
+
+  if (payload.source) {
+    details.push(`Sumber: ${payload.source}`);
+  }
+
+  return [
+    "Halo Inside Code! Saya baru mengirim brief melalui website.",
+    "",
+    ...details,
     "",
     "Kebutuhan saya:",
     payload.projectBrief,
@@ -89,6 +111,9 @@ export async function createInquiry(
         serviceCategory: payload.serviceCategory,
         budgetRange: payload.budgetRange,
         projectBrief: payload.projectBrief,
+        packageCode: payload.packageCode,
+        source: payload.source,
+        estimatedBudget: payload.estimatedBudget,
         status: "NEW",
       },
     }),

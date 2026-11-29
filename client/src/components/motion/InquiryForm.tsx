@@ -37,16 +37,40 @@ type FormStatus = "idle" | "submitting" | "success" | "error";
 export function InquiryForm({
   packages,
   initialService,
+  initialBrief,
+  initialBudget,
+  initialSource,
+  initialPackageCode,
+  initialEstimatedBudget,
 }: {
   packages: ServicePackage[];
   initialService?: string;
+  initialBrief?: string;
+  initialBudget?: string;
+  initialSource?: string;
+  initialPackageCode?: string;
+  initialEstimatedBudget?: string;
 }) {
   const intent = useInquiryIntentOptional();
   const selectedService = intent?.selectedService ?? "";
-  const [form, setForm] = useState<InquiryPayload>(() => ({
-    ...EMPTY_FORM,
-    serviceCategory: initialService ?? "",
-  }));
+
+  function createInitialForm(): InquiryPayload {
+    return {
+      ...EMPTY_FORM,
+      serviceCategory: initialService ?? "",
+      budgetRange: initialBudget ?? "",
+      projectBrief: initialBrief ?? "",
+      ...(initialSource ? { source: initialSource } : {}),
+      ...(initialPackageCode
+        ? { packageCode: initialPackageCode }
+        : {}),
+      ...(initialEstimatedBudget
+        ? { estimatedBudget: initialEstimatedBudget }
+        : {}),
+    };
+  }
+
+  const [form, setForm] = useState<InquiryPayload>(createInitialForm);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [result, setResult] = useState<InquiryResponse | null>(null);
@@ -114,7 +138,7 @@ export function InquiryForm({
   }
 
   function resetForm(): void {
-    setForm({ ...EMPTY_FORM, serviceCategory: initialService ?? "" });
+    setForm(createInitialForm());
     setResult(null);
     setStatus("idle");
     setErrorMessage("");
@@ -225,6 +249,17 @@ export function InquiryForm({
             transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
             className="space-y-6"
           >
+            {initialEstimatedBudget ? (
+              <div className="flex flex-col gap-1 border border-lime/25 bg-lime/[0.06] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-lime">
+                  Estimasi kalkulator
+                </span>
+                <span className="text-[13px] text-white/80">
+                  {initialEstimatedBudget}
+                </span>
+              </div>
+            ) : null}
+
             <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="clientName" className="field-label text-white/45">

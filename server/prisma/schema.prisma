@@ -23,6 +23,7 @@ model Project {
   summary      String
   problem      String
   solution     String
+  result       String?
   techStack    String[]
   liveDemoUrl  String
   featured     Boolean         @default(true)
@@ -58,9 +59,24 @@ model Inquiry {
   serviceCategory String
   budgetRange     String
   projectBrief    String
+  packageCode     String?
+  source          String?
+  estimatedBudget String?
   status          String   @default("NEW")
   createdAt       DateTime @default(now())
 
   @@index([status, createdAt])
+  @@index([source, createdAt])
   @@map("inquiries")
+}
+
+model Faq {
+  id           String @id @default(uuid()) @db.Uuid
+  category     String
+  question     String
+  answer       String
+  displayOrder Int
+
+  @@index([category, displayOrder])
+  @@map("faqs")
 }

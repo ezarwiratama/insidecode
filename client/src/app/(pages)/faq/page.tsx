@@ -4,8 +4,10 @@ import { CtaBand } from "@/components/pages/CtaBand";
 import { PageHero } from "@/components/pages/PageHero";
 import { FaqAccordion } from "@/components/motion/FaqAccordion";
 import { Reveal } from "@/components/motion/Reveal";
-import { FAQ_GROUPS } from "@/lib/faq-data";
+import { getFaqs } from "@/lib/api";
+import { FAQ_GROUPS, type FaqGroup } from "@/lib/faq-data";
 import { SITE } from "@/lib/site";
+import type { Faq } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -17,17 +19,91 @@ export const metadata: Metadata = {
     description:
       "Harga, pembayaran, teknis, dan IoT: jawaban atas pertanyaan yang biasanya muncul sebelum mulai.",
     url: `${SITE.url}/faq`,
+    locale: "id_ID",
+    siteName: SITE.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FAQ — Inside Code",
+    description:
+      "Harga, pembayaran, teknis, dan IoT: jawaban sebelum Anda memulai proyek.",
   },
 };
 
-export default function FaqPage() {
-  const total = FAQ_GROUPS.reduce(
+function buildFaqGroups(faqs: Faq[]): FaqGroup[] {
+  const known = FAQ_GROUPS.map((group) => {
+    const items = faqs
+      .filter(
+        (faq) => faq.category.toLowerCase() === group.label.toLowerCase(),
+      )
+      .map((faq, index) => ({
+        index: String(index + 1).padStart(2, "0"),
+        question: faq.question,
+        answer: faq.answer,
+      }));
+
+    return { ...group, items };
+  }).filter((group) => group.items.length > 0);
+
+  const extraLabels = Array.from(
+    new Set(faqs.map((faq) => faq.category)),
+  ).filter(
+    (label) =>
+      !FAQ_GROUPS.some(
+        (group) => group.label.toLowerCase() === label.toLowerCase(),
+      ),
+  );
+
+  const extras: FaqGroup[] = extraLabels.map((label, groupIndex) => ({
+    id: label
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
+    index: String(known.length + groupIndex + 1).padStart(2, "0"),
+    label,
+    description: `Pertanyaan seputar ${label.toLowerCase()}.`,
+    items: faqs
+      .filter((faq) => faq.category === label)
+      .map((faq, index) => ({
+        index: String(index + 1).padStart(2, "0"),
+        question: faq.question,
+        answer: faq.answer,
+      })),
+  }));
+
+  return [...known, ...extras];
+}
+
+export default async function FaqPage() {
+  const faqs = await getFaqs();
+  const groups = buildFaqGroups(faqs);
+
+  const total = groups.reduce(
     (count, group) => count + group.items.length,
     0,
   );
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: groups.flatMap((group) =>
+      group.items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    ),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <PageHero
         index="02"
         label="FAQ"
@@ -54,7 +130,7 @@ export default function FaqPage() {
           },
           {
             label: "Kategori",
-            value: String(FAQ_GROUPS.length).padStart(2, "0"),
+            value: String(groups.length).padStart(2, "0"),
           },
           { label: "Respons", value: "< 1 hari kerja" },
           { label: "Basis", value: "Semarang, Indonesia" },
@@ -71,7 +147,7 @@ export default function FaqPage() {
                   Kategori
                 </p>
                 <nav aria-label="Kategori FAQ" className="mt-5 border-t border-ink/15">
-                  {FAQ_GROUPS.map((group) => (
+                  {groups.map((group) => (
                     <a
                       key={group.id}
                       href={`#${group.id}`}
@@ -100,7 +176,7 @@ export default function FaqPage() {
             </aside>
 
             <div className="min-w-0 lg:col-span-9">
-              {FAQ_GROUPS.map((group, index) => (
+              {groups.map((group, index) => (
                 <Reveal
                   key={group.id}
                   delay={index === 0 ? 0 : 0.04}
@@ -130,7 +206,10 @@ export default function FaqPage() {
                       </p>
                     </div>
 
-                    <FaqAccordion items={group.items} />
+                    <FaqAccordion
+                      items={group.items}
+                      idPrefix={`faq-${group.id}`}
+                    />
                   </section>
                 </Reveal>
               ))}

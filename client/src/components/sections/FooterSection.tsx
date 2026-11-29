@@ -15,8 +15,11 @@ const footerNav = [
   { index: "03", label: "Portofolio", href: "/portofolio" },
   { index: "04", label: "Cara Pesan", href: "/cara-pesan" },
   { index: "05", label: "Paket & Investasi", href: "/#paket" },
-  { index: "06", label: "FAQ", href: "/faq" },
-  { index: "07", label: "Mulai Proyek", href: "/start" },
+  { index: "06", label: "Kalkulator Biaya", href: "/kalkulator" },
+  { index: "07", label: "Pilih Paket", href: "/pilih-paket" },
+  { index: "08", label: "Audit Gratis", href: "/audit" },
+  { index: "09", label: "FAQ", href: "/faq" },
+  { index: "10", label: "Mulai Proyek", href: "/start" },
 ];
 
 const reach = [

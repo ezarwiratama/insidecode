@@ -42,6 +42,17 @@ export interface InquiryPayload {
   serviceCategory: string;
   budgetRange: string;
   projectBrief: string;
+  packageCode?: string;
+  source?: string;
+  estimatedBudget?: string;
+}
+
+export interface Faq {
+  id: string;
+  category: string;
+  question: string;
+  answer: string;
+  displayOrder: number;
 }
 
 export interface InquiryResponse {
@@ -61,8 +72,13 @@ export interface ApiListResponse<T> {
   data: T[];
   meta: {
     count: number;
-    category?: ProjectFilter;
+    category?: string;
   };
+}
+
+export interface ApiItemResponse<T> {
+  status: "success";
+  data: T;
 }
 
 export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {

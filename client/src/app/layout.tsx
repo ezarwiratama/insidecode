@@ -88,25 +88,47 @@ export const viewport: Viewport = {
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: SITE.name,
-  description:
-    "Digital studio dan software house yang membangun website UMKM, aplikasi web custom, dan dashboard IoT.",
-  url: SITE.url,
-  email: SITE.email,
-  areaServed: "Indonesia",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Semarang",
-    addressRegion: "Jawa Tengah",
-    addressCountry: "ID",
-  },
-  sameAs: [SITE.github, SITE.instagram],
-  knowsAbout: [
-    "Web Development",
-    "Software Engineering",
-    "Internet of Things",
-    "UI Design",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE.url}/icon.svg`,
+      },
+      email: SITE.email,
+      sameAs: [SITE.github, SITE.instagram],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE.url}/#service`,
+      name: SITE.name,
+      description:
+        "Digital studio dan software house yang membangun website UMKM, aplikasi web custom, dan dashboard IoT.",
+      url: SITE.url,
+      image: `${SITE.url}/opengraph-image`,
+      email: SITE.email,
+      areaServed: "Indonesia",
+      priceRange: "Rp2.500.000 - Rp30.000.000+",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Semarang",
+        addressRegion: "Jawa Tengah",
+        addressCountry: "ID",
+      },
+      sameAs: [SITE.github, SITE.instagram],
+      knowsAbout: [
+        "Web Development",
+        "Software Engineering",
+        "Internet of Things",
+        "UI Design",
+      ],
+      parentOrganization: {
+        "@id": `${SITE.url}/#organization`,
+      },
+    },
   ],
 };
 

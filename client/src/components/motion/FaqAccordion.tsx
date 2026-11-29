@@ -13,15 +13,21 @@ export interface FaqItem {
   answer: string;
 }
 
-export function FaqAccordion({ items }: { items: FaqItem[] }) {
+export function FaqAccordion({
+  items,
+  idPrefix = "faq",
+}: {
+  items: FaqItem[];
+  idPrefix?: string;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <div className="mt-12 border-t border-ink/15 lg:mt-16">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
-        const triggerId = `faq-trigger-${item.index}`;
-        const panelId = `faq-panel-${item.index}`;
+        const triggerId = `${idPrefix}-trigger-${item.index}`;
+        const panelId = `${idPrefix}-panel-${item.index}`;
 
         return (
           <div key={item.index}>

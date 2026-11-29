@@ -1,6 +1,12 @@
-import { fallbackProjects, fallbackServices } from "./fallback-data";
+import {
+  fallbackFaqs,
+  fallbackProjects,
+  fallbackServices,
+} from "./fallback-data";
 import type {
+  ApiItemResponse,
   ApiListResponse,
+  Faq,
   Project,
   ServicePackage,
 } from "./types";
@@ -49,6 +55,51 @@ async function getCollection<T>(
 
 export async function getProjects(): Promise<Project[]> {
   return getCollection<Project>("/api/projects", fallbackProjects);
+}
+
+export async function getProjectBySlug(
+  slug: string,
+): Promise<Project | undefined> {
+  try {
+    const response = await fetch(
+      `${API_URL}/api/projects/${encodeURIComponent(slug)}`,
+      {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(2_500),
+      },
+    );
+
+    if (response.ok) {
+      const payload = (await response.json()) as ApiItemResponse<Project>;
+      if (payload.data) return payload.data;
+    }
+  } catch (error) {
+    if (process.env.NODE_ENV !== "test") {
+      console.warn(
+        `[inside-code] /api/projects/${slug} unavailable, using fallback data.`,
+        error instanceof Error ? error.message : error,
+      );
+    }
+  }
+
+  const projects = await getProjects();
+  return projects.find((project) => project.slug === slug);
+}
+
+export async function getFaqs(category?: string): Promise<Faq[]> {
+  const path = category
+    ? `/api/faqs?category=${encodeURIComponent(category)}`
+    : "/api/faqs";
+
+  const remoteFaqs = await getCollection<Faq>(path, fallbackFaqs);
+  const faqs = remoteFaqs.length > 0 ? remoteFaqs : fallbackFaqs;
+
+  if (!category) return faqs;
+
+  return faqs.filter(
+    (faq) => faq.category.toLowerCase() === category.toLowerCase(),
+  );
 }
 
 export async function getServices(): Promise<ServicePackage[]> {
