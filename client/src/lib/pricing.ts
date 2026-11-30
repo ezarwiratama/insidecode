@@ -111,7 +111,7 @@ export const ESTIMATOR_SERVICES: EstimatorService[] = [
       {
         id: "cms",
         label: "CMS ringan",
-        description: "Tim Anda dapat memperbarui proyek dan layanan sendiri.",
+        description: "Tim kamu dapat memperbarui proyek dan layanan sendiri.",
         min: 2_000_000,
         max: 3_500_000,
       },

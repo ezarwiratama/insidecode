@@ -9,6 +9,7 @@ import { StaggerItem } from "@/components/motion/StaggerItem";
 import SpotlightCard from "@/components/reactbits/SpotlightCard/SpotlightCard";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import { useInquiryIntent } from "@/components/inquiry/InquiryIntent";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { ServicePackage } from "@/lib/types";
 
@@ -18,8 +19,8 @@ const guarantees = [
     copy: "Dua kali revisi terarah pada tahap desain dan konten, sebelum rilis.",
   },
   {
-    title: "Full Hak Milik Website & Source Code",
-    copy: "Domain, kode, dan seluruh aset digital diserahkan sepenuhnya kepada Anda.",
+    title: "Kode milik klien",
+    copy: "Domain, kode, dan seluruh aset digital diserahkan sepenuhnya kepada klien.",
   },
 ];
 
@@ -33,6 +34,7 @@ export function PricingSection({
   return (
     <section
       id="paket"
+      data-theme="white"
       className="section-pad relative bg-white text-ink"
       aria-labelledby="pricing-title"
     >
@@ -42,14 +44,13 @@ export function PricingSection({
           label="Paket & Investasi"
           headingId="pricing-title"
           titleLines={[
-            <span key="pr-1">Investasi yang jelas</span>,
+            <span key="pr-1">Harga tertulis</span>,
             <span key="pr-2">
               <span className="font-serif font-normal italic text-royal">
-                dari awal.
+                sebelum kerja dimulai.
               </span>
             </span>,
           ]}
-          aside={<p>Harga transparan, scope tertulis.</p>}
         />
 
         <StaggerContainer
@@ -101,15 +102,11 @@ export function PricingSection({
                         {service.code}
                       </span>
                       {highlighted ? (
-                        <span className="flex shrink-0 items-center gap-2 bg-lime px-2.5 py-1.5 font-mono text-[8px] font-medium uppercase tracking-[0.1em] text-ink">
+                        <span className="flex shrink-0 items-center gap-2 bg-lime px-2.5 py-1.5 font-mono text-label font-medium uppercase tracking-[0.1em] text-ink">
                           <span className="h-1 w-1 bg-ink" />
                           Paling Diminati
                         </span>
-                      ) : (
-                        <span className="border border-ink/15 px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-ink/45">
-                          {service.deliveryTime.split(",")[0]}
-                        </span>
-                      )}
+                      ) : null}
                     </div>
 
                     <h3 className="mt-7 break-words text-balance text-[clamp(1.45rem,2.6vw,1.9rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
@@ -124,8 +121,8 @@ export function PricingSection({
                     >
                       <p
                         className={cn(
-                          "font-mono text-[8px] uppercase tracking-[0.12em]",
-                          highlighted ? "text-white/50" : "text-ink/40",
+                          "font-mono text-label uppercase tracking-[0.12em]",
+                          highlighted ? "text-white/55" : "text-ink/50",
                         )}
                       >
                         Mulai dari
@@ -135,8 +132,8 @@ export function PricingSection({
                       </p>
                       <p
                         className={cn(
-                          "mt-2 text-[11px]",
-                          highlighted ? "text-white/60" : "text-ink/50",
+                          "mt-2 text-label",
+                          highlighted ? "text-white/70" : "text-ink/70",
                         )}
                       >
                         {service.deliveryTime}
@@ -146,7 +143,7 @@ export function PricingSection({
                     <p
                       className={cn(
                         "mono-label mt-6",
-                        highlighted ? "text-white/50" : "text-ink/40",
+                        highlighted ? "text-white/55" : "text-ink/50",
                       )}
                     >
                       Termasuk
@@ -157,7 +154,7 @@ export function PricingSection({
                         <li
                           key={feature}
                           className={cn(
-                            "flex min-w-0 items-start gap-2.5 text-[12px] leading-[1.55]",
+                            "flex min-w-0 items-start gap-2.5 text-secondary leading-[1.55]",
                             highlighted ? "text-white/80" : "text-ink/70",
                           )}
                         >
@@ -187,9 +184,19 @@ export function PricingSection({
                         variant={highlighted ? "lime" : "outline-dark"}
                         size="md"
                         className="w-full"
-                        onClick={() => selectService(service.name)}
+                        onClick={() => {
+                          trackEvent("package_select", {
+                            package: service.name,
+                            code: service.code,
+                          });
+                          selectService(service.name);
+                        }}
                       >
-                        Pilih Paket Ini
+                        {service.code === "01"
+                          ? "Pilih Starter"
+                          : service.code === "02"
+                            ? "Pilih Business"
+                            : "Pilih Custom"}
                       </EditorialButton>
                     </div>
                   </div>
@@ -198,6 +205,88 @@ export function PricingSection({
             );
           })}
         </StaggerContainer>
+
+        <Reveal>
+          <div className="mt-6 flex flex-col justify-between gap-4 border-y border-ink/15 py-5 sm:flex-row sm:items-center">
+            <p className="max-w-xl text-secondary leading-[1.65] text-ink/70 text-pretty">
+              Harga menyesuaikan kompleksitas. Scope dan biaya disepakati
+              sebelum mulai.
+            </p>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href="/start"
+                className="group inline-flex items-center gap-2 font-mono text-label font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
+              >
+                Minta estimasi biaya
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+              <a
+                href="#mulai-proyek"
+                className="group inline-flex items-center gap-2 font-mono text-label font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
+              >
+                Butuh scope berbeda?
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
+                >
+                  ↗
+                </span>
+              </a>
+              <a
+                href="/kalkulator"
+                className="group inline-flex items-center gap-2 border-b border-ink/30 pb-0.5 font-mono text-label font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-royal hover:text-royal"
+              >
+                Kalkulator biaya
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  ↗
+                </span>
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* TODO: isi nilai sebenarnya untuk tiga baris biaya berikut. */}
+        <Reveal>
+          <div className="mt-8 border-t border-ink/15">
+            {[
+              // TODO: isi biaya perpanjangan domain, hosting, dan pemeliharaan tahun kedua.
+              {
+                label: "Biaya tahun ke-2",
+                value: "Belum ditetapkan.",
+              },
+              // TODO: daftar hal di luar paket (hardware, iklan, biaya pihak ketiga).
+              {
+                label: "Tidak termasuk",
+                value: "Belum ditetapkan.",
+              },
+              // TODO: isi cakupan dan harga paket perawatan bulanan.
+              {
+                label: "Paket Perawatan",
+                value: "Belum ditetapkan.",
+              },
+            ].map((row) => (
+              <div
+                key={row.label}
+                className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-12 sm:gap-6"
+              >
+                <p className="mono-label text-ink/70 sm:col-span-3">
+                  {row.label}
+                </p>
+                <p className="text-secondary leading-[1.65] text-ink/70 text-pretty sm:col-span-9">
+                  {row.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal>
           <div className="mt-8 grid border-y border-ink/15 sm:grid-cols-2">
@@ -220,46 +309,11 @@ export function PricingSection({
                   />
                   <span>{guarantee.title}</span>
                 </p>
-                <p className="mt-2 max-w-sm text-[13px] leading-[1.7] text-ink/60 text-pretty">
+                <p className="mt-2 max-w-sm text-secondary leading-[1.65] text-ink/70 text-pretty">
                   {guarantee.copy}
                 </p>
               </div>
             ))}
-          </div>
-        </Reveal>
-
-        <Reveal>
-          <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="max-w-xl text-sm leading-[1.7] text-ink/65 text-pretty">
-              Harga menyesuaikan kompleksitas. Scope dan biaya disepakati
-              sebelum mulai.
-            </p>
-            <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href="/start"
-                className="group inline-flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
-              >
-                Minta estimasi biaya
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  →
-                </span>
-              </a>
-              <a
-                href="#mulai-proyek"
-                className="group inline-flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
-              >
-                Butuh scope berbeda?
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"
-                >
-                  ↗
-                </span>
-              </a>
-            </div>
           </div>
         </Reveal>
       </div>

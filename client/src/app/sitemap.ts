@@ -29,6 +29,7 @@ const routes: {
   { path: "/pilih-paket", priority: 0.8, changeFrequency: "monthly" },
   { path: "/audit", priority: 0.8, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/jurnal", priority: 0.7, changeFrequency: "weekly" },
   { path: "/tentang", priority: 0.7, changeFrequency: "yearly" },
   { path: "/start", priority: 0.7, changeFrequency: "yearly" },
   {

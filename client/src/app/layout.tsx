@@ -96,7 +96,7 @@ const organizationSchema = {
       url: SITE.url,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE.url}/icon.svg`,
+        url: `${SITE.url}/icon.png`,
       },
       email: SITE.email,
       sameAs: [SITE.github, SITE.instagram],

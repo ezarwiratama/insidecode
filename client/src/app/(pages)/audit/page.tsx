@@ -8,12 +8,12 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Audit Website Gratis",
   description:
-    "Minta audit ringkas untuk website Anda: struktur, kecepatan, SEO dasar, dan alur konversi. Gratis, tanpa langganan, dibalas lewat WhatsApp.",
+    "Minta audit ringkas untuk website kamu: struktur, kecepatan, SEO dasar, dan alur konversi. Gratis, tanpa langganan, dibalas lewat WhatsApp.",
   alternates: { canonical: "/audit" },
   openGraph: {
     title: "Audit Website Gratis — Inside Code",
     description:
-      "Kirim alamat website Anda dan kami tinjau bagian yang paling perlu diperbaiki lebih dulu. Tanpa biaya.",
+      "Kirim alamat website kamu dan kami tinjau bagian yang paling perlu diperbaiki lebih dulu. Tanpa biaya.",
     url: `${SITE.url}/audit`,
     locale: "id_ID",
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const checks = [
   {
     title: "Struktur & kejelasan pesan",
-    body: "Apakah pengunjung langsung paham apa yang Anda tawarkan dan untuk siapa.",
+    body: "Apakah pengunjung langsung paham apa yang kamu tawarkan dan untuk siapa.",
   },
   {
     title: "Kecepatan & performa dasar",
@@ -41,7 +41,7 @@ const checks = [
   },
   {
     title: "Alur konversi",
-    body: "Kemudahan menghubungi Anda lewat WhatsApp, telepon, atau formulir.",
+    body: "Kemudahan menghubungi kamu lewat WhatsApp, telepon, atau formulir.",
   },
   {
     title: "Tampilan ponsel",
@@ -63,7 +63,7 @@ const expectations = [
   {
     index: "03",
     title: "Terima temuan utama",
-    body: "Anda mendapat catatan prioritas dan saran langkah berikutnya lewat WhatsApp.",
+    body: "Kamu mendapat catatan prioritas dan saran langkah berikutnya lewat WhatsApp.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function AuditPage() {
         ]}
         intro={
           <p>
-            Kirim alamat website Anda. Kami tinjau struktur, kecepatan, SEO
+            Kirim alamat website kamu. Kami tinjau struktur, kecepatan, SEO
             dasar, dan alur konversi—lalu sampaikan bagian mana yang paling
             perlu diperbaiki lebih dulu.
           </p>
@@ -97,7 +97,7 @@ export default function AuditPage() {
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <aside className="min-w-0 lg:col-span-5">
@@ -143,7 +143,7 @@ export default function AuditPage() {
                 </ul>
 
                 <p className="mt-6 text-[11px] leading-[1.65] text-ink/40">
-                  Bila website Anda belum ada, lewati audit dan langsung isi
+                  Bila website kamu belum ada, lewati audit dan langsung isi
                   brief proyek. Kami akan mulai dari kebutuhan, bukan dari
                   masalah lama.
                 </p>
@@ -191,7 +191,7 @@ export default function AuditPage() {
           </p>
         }
         primaryHref="/start"
-        primaryLabel="Mulai Proyek"
+        primaryLabel="Mulai Diskusi"
         secondaryHref="/kalkulator"
         secondaryLabel="Hitung Estimasi"
       />

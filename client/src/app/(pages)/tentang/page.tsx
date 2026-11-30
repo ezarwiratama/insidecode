@@ -26,12 +26,12 @@ const values = [
   {
     index: "02",
     title: "Jujur soal batasan",
-    copy: "Bila sebuah fitur belum layak dibangun, kami akan mengatakannya. Bila hasilnya belum bisa diukur, kami tidak akan mengarang angka untuk meyakinkan Anda.",
+    copy: "Bila sebuah fitur belum layak dibangun, kami akan mengatakannya. Bila hasilnya belum bisa diukur, kami tidak akan mengarang angka untuk meyakinkan kamu.",
   },
   {
     index: "03",
-    title: "Milik Anda sepenuhnya",
-    copy: "Domain, kode, dan aset digital diserahkan atas nama Anda. Kami tidak ingin mengunci klien dengan ketergantungan yang tidak perlu.",
+    title: "Milik kamu sepenuhnya",
+    copy: "Domain, kode, dan aset digital diserahkan atas nama kamu. Kami tidak ingin mengunci klien dengan ketergantungan yang tidak perlu.",
   },
   {
     index: "04",
@@ -49,7 +49,7 @@ const principles = [
   {
     index: "02",
     title: "Tunjukkan progres, bukan janji",
-    copy: "Preview staging dibuka sejak tahap awal. Anda bisa melihat apa yang sedang dikerjakan, bukan menunggu laporan di akhir.",
+    copy: "Preview staging dibuka sejak tahap awal. Kamu bisa melihat apa yang sedang dikerjakan, bukan menunggu laporan di akhir.",
   },
   {
     index: "03",
@@ -59,7 +59,7 @@ const principles = [
   {
     index: "04",
     title: "Serahkan dengan lengkap",
-    copy: "Akses repositori, kredensial, dan panduan singkat diserahkan saat peluncuran. Proyek selesai ketika Anda bisa merawatnya sendiri.",
+    copy: "Akses repositori, kredensial, dan panduan singkat diserahkan saat peluncuran. Proyek selesai ketika kamu bisa merawatnya sendiri.",
   },
 ];
 
@@ -93,7 +93,7 @@ export default function AboutPage() {
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-3">
@@ -131,11 +131,11 @@ export default function AboutPage() {
                     menerima brief, dan kadang menghubungkan data lapangan ke
                     keputusan yang lebih cepat. Karena itu kami tidak memulai
                     dari template, tetapi dari pertanyaan tentang bagaimana
-                    usaha Anda benar-benar berjalan.
+                    usaha kamu benar-benar berjalan.
                   </p>
                   <p>
                     Kami memilih tetap kecil. Dengan begitu, orang yang
-                    berbicara dengan Anda di awal adalah orang yang juga
+                    berbicara dengan kamu di awal adalah orang yang juga
                     menulis kode dan memeriksa hasilnya sebelum rilis. Tidak
                     ada estafet panjang yang membuat konteks hilang di tengah
                     jalan.
@@ -175,7 +175,33 @@ export default function AboutPage() {
                     <span className="text-royal">03 /</span>
                     Cerita
                   </p>
-                  <h2 className="mt-5 max-w-[22ch] text-[clamp(1.7rem,3.2vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.04em]">
+
+                  <div className="mt-8 grid gap-6 border-t border-ink/15 pt-6 sm:grid-cols-[180px_1fr] sm:items-start sm:gap-8">
+                    {/* TODO: ganti kotak ini dengan foto founder asli (aspect 4/5). */}
+                    <div className="relative aspect-[4/5] w-full max-w-[180px] border border-ink/15 bg-ink/[0.04]">
+                      <span className="absolute inset-0 flex items-center justify-center px-3 text-center font-mono text-label uppercase tracking-[0.12em] text-ink/40">
+                        Foto founder
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="mono-label text-royal">Pendiri</p>
+                      {/* TODO: ganti dengan nama founder asli. */}
+                      <p className="mt-2 text-xl font-semibold tracking-[-0.02em]">
+                        Nama Founder
+                      </p>
+                      {/* TODO: ganti dengan peran dan fokus founder. */}
+                      <p className="mt-1 font-mono text-label uppercase tracking-[0.1em] text-ink/50">
+                        Peran / fokus
+                      </p>
+                      {/* TODO: tulis latar belakang singkat pendiri. */}
+                      <p className="mt-4 max-w-xl text-body leading-[1.65] text-ink/70 text-pretty">
+                        Ceritakan singkat latar belakang pendiri dan alasan
+                        Inside Code berdiri.
+                      </p>
+                    </div>
+                  </div>
+
+                  <h2 className="mt-12 max-w-[22ch] text-[clamp(1.7rem,3.2vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.04em]">
                     Semarang, kota yang{" "}
                     <span className="font-serif font-normal italic text-royal">
                       tidak buru-buru.
@@ -233,9 +259,9 @@ export default function AboutPage() {
               <Reveal>
                 <div className="mt-14 border-t border-ink/15 pt-6">
                   <p className="max-w-2xl text-[15px] leading-[1.85] text-ink/70 text-pretty">
-                    Bila Anda mencari vendor yang bisa mengeksekusi daftar
+                    Bila kamu mencari vendor yang bisa mengeksekusi daftar
                     fitur tanpa bertanya, kami mungkin bukan pilihan yang
-                    tepat. Bila Anda ingin berdiskusi tentang masalah, bujet,
+                    tepat. Bila kamu ingin berdiskusi tentang masalah, bujet,
                     dan langkah paling masuk akal, kami senang memulainya
                     dari percakapan singkat.
                   </p>

@@ -111,7 +111,7 @@ function CorporateArtwork() {
       >
         BK
       </div>
-      <div className="absolute inset-x-5 bottom-0 top-7 border border-white/25 bg-white sm:inset-x-7 sm:top-8">
+      <div className="absolute inset-4 border border-white/25 bg-white sm:inset-5">
         <div className="flex h-8 items-center justify-between border-b border-ink/15 px-3">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 bg-royal" />
@@ -316,12 +316,15 @@ export function ProjectArtwork({
   order: number;
 }) {
   return (
-    <div className="relative h-[220px] overflow-hidden border-b border-white/15 bg-ink text-white sm:h-[258px]">
+    <div className="relative aspect-[16/10] overflow-hidden border-b border-white/15 bg-ink text-white">
       <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_0%,rgba(11,26,92,0.8),transparent_75%)]" />
       {category === "UMKM_WEB" ? <UmkmArtwork /> : null}
       {category === "CUSTOM_SYSTEM" ? <CorporateArtwork /> : null}
       {category === "IOT_DASHBOARD" ? <IotArtwork /> : null}
-      <span className="absolute right-3 top-2 z-10 font-mono text-[7px] uppercase tracking-[0.12em] text-white/35">
+      <span className="absolute left-3 top-2 z-10 border border-lime/50 bg-ink/85 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-lime">
+        Proyek konsep
+      </span>
+      <span className="absolute right-3 top-2 z-10 font-mono text-[10px] uppercase tracking-[0.12em] text-white/40">
         Karya / {String(order).padStart(2, "0")}
       </span>
     </div>
@@ -375,21 +378,21 @@ function ProjectCard({
 
         <div className="relative z-[2] flex flex-1 flex-col p-5 sm:p-6">
           <div className="flex min-w-0 items-center justify-between gap-4">
-            <span className="flex min-w-0 items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/55">
+            <span className="flex min-w-0 items-center gap-2.5 font-mono text-label uppercase tracking-[0.12em] text-white/60">
               <span className="h-1.5 w-1.5 shrink-0 bg-royal" />
               <span className="truncate">
                 {PROJECT_CATEGORY_LABELS[project.category]}
               </span>
             </span>
-            <span className="shrink-0 font-mono text-[9px] tracking-[0.12em] text-white/35">
+            <span className="shrink-0 font-mono text-label tracking-[0.12em] text-white/40">
               {String(index + 1).padStart(2, "0")}
             </span>
           </div>
 
-          <h3 className="mt-5 break-words text-balance text-[clamp(1.25rem,2.2vw,1.6rem)] font-semibold leading-[1.15] tracking-[-0.035em] text-white">
+          <h3 className="mt-5 line-clamp-2 break-words text-[clamp(1.25rem,2.2vw,1.6rem)] font-semibold leading-[1.15] tracking-[-0.035em] text-white">
             {project.title}
           </h3>
-          <p className="mt-3 text-[13px] leading-[1.7] text-white/70 text-pretty">
+          <p className="mt-3 text-secondary leading-[1.65] text-white/70 text-pretty">
             {project.summary}
           </p>
 
@@ -408,7 +411,7 @@ function ProjectCard({
             <button
               type="button"
               onClick={() => onDetail(project)}
-              className="inline-flex items-center gap-1.5 self-start font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-white/60 transition-colors hover:text-lime"
+              className="inline-flex items-center gap-1.5 self-start font-mono text-label font-medium uppercase tracking-[0.12em] text-white/60 transition-colors hover:text-lime"
             >
               Detail
               <span aria-hidden="true">↗</span>
@@ -590,7 +593,7 @@ export function ProjectsShowcase({ projects }: { projects: Project[] }) {
                 aria-pressed={isActive}
                 onClick={() => setActiveFilter(filter.value)}
                 className={cn(
-                  "relative shrink-0 px-3.5 py-2.5 font-mono text-[9px] font-medium uppercase tracking-[0.1em] transition-colors duration-300 sm:px-4",
+                  "relative shrink-0 px-4 py-2.5 font-mono text-label font-medium uppercase tracking-[0.1em] transition-colors duration-300 sm:px-4",
                   isActive
                     ? "text-ink"
                     : "text-white/55 hover:text-white",
@@ -613,12 +616,12 @@ export function ProjectsShowcase({ projects }: { projects: Project[] }) {
           })}
         </div>
 
-        <p className="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-white/40">
+        <p className="shrink-0 font-mono text-label uppercase tracking-[0.12em] text-white/45">
           {String(filteredProjects.length).padStart(2, "0")} Proyek
         </p>
       </div>
 
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
+      <div className="mt-6 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
         <AnimatePresence initial={false} mode="popLayout">
           {filteredProjects.map((project, index) => (
             <ProjectCard

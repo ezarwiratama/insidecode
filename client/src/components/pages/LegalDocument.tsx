@@ -48,7 +48,7 @@ export function LegalDocument({
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-3">
@@ -136,7 +136,7 @@ export function LegalDocument({
         }
         copy={
           <p>
-            Kami terbuka mendiskusikan syarat kerja sebelum Anda mengisi
+            Kami terbuka mendiskusikan syarat kerja sebelum kamu mengisi
             brief. Tidak ada pertanyaan yang dianggap terlalu detail.
           </p>
         }

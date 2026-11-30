@@ -43,6 +43,7 @@ export function ServicesSection() {
   return (
     <section
       id="layanan"
+      data-theme="white"
       className="section-pad relative bg-white text-ink"
       aria-labelledby="services-title"
     >
@@ -52,11 +53,10 @@ export function ServicesSection() {
           label="Layanan Kami"
           headingId="services-title"
           titleLines={[
-            <span key="s-1">Tiga cara</span>,
-            <span key="s-2">membuat ide</span>,
-            <span key="s-3">
+            <span key="s-1">Tiga cara membuat</span>,
+            <span key="s-2">
               <span className="font-serif font-normal italic text-royal">
-                bekerja.
+                ide bekerja.
               </span>
             </span>,
           ]}
@@ -69,7 +69,7 @@ export function ServicesSection() {
 
         <Reveal>
           <div className="mt-8 flex flex-col justify-between gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center">
-            <p className="flex items-center gap-3 text-sm text-ink/65">
+            <p className="flex items-center gap-3 text-secondary text-ink/70">
               <span className="h-1.5 w-1.5 shrink-0 bg-lime" />
               Belum yakin harus mulai dari mana?
             </p>

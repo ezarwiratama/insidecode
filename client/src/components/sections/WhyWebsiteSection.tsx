@@ -8,19 +8,19 @@ const reasons = [
   {
     index: "01",
     title: "Kredibilitas",
-    copy: "Sebelum angkat telepon, orang mengetik nama usaha di Google. Halaman yang rapi membuat mereka berhenti, membaca, lalu percaya.",
+    copy: "Orang mengetik nama usahamu di Google sebelum menelepon. Halaman yang rapi bikin mereka percaya.",
     className: "md:col-span-1 lg:col-span-4",
   },
   {
     index: "02",
     title: "Jangkauan",
-    copy: "Toko tutup pukul sembilan. Website tetap menjawab pertanyaan pelanggan, kapan pun mereka menemukan usaha Anda.",
+    copy: "Toko tutup jam sembilan, website tetap menjawab.",
     className: "md:col-span-1 lg:col-span-3 lg:col-start-6",
   },
   {
     index: "03",
     title: "Data",
-    copy: "Dari pesanan WhatsApp sampai sensor IoT, setiap kejadian bisa dibaca, dicatat, lalu dipakai untuk mengambil keputusan.",
+    copy: "Dari pesanan WhatsApp sampai sensor IoT, semuanya tercatat.",
     className: "md:col-span-1 lg:col-span-3 lg:col-start-10",
   },
 ];
@@ -29,6 +29,7 @@ export function WhyWebsiteSection() {
   return (
     <section
       id="kenapa"
+      data-theme="white"
       className="section-pad relative bg-white text-ink"
       aria-labelledby="why-website-title"
     >
@@ -38,20 +39,13 @@ export function WhyWebsiteSection() {
           label="Kenapa Website"
           headingId="why-website-title"
           titleLines={[
-            <span key="kw-1">Website bukan</span>,
-            <span key="kw-2">sekadar pajangan.</span>,
-            <span key="kw-3">
+            <span key="kw-1">Kenapa usaha</span>,
+            <span key="kw-2">
               <span className="font-serif font-normal italic text-royal">
-                Ia pintu masuk cerita.
+                butuh website.
               </span>
             </span>,
           ]}
-          aside={
-            <p>
-              Tiga hal yang paling sering membuat pemilik usaha akhirnya
-              butuh kehadiran digital.
-            </p>
-          }
         />
 
         <StaggerContainer
@@ -70,7 +64,7 @@ export function WhyWebsiteSection() {
                 <h3 className="mt-6 text-balance text-lg font-semibold tracking-[-0.025em] sm:text-xl">
                   {reason.title}
                 </h3>
-                <p className="mt-3 max-w-[30ch] text-[13px] leading-[1.7] text-ink/65 text-pretty">
+                <p className="mt-3 max-w-[32ch] text-secondary leading-[1.65] text-ink/70 text-pretty">
                   {reason.copy}
                 </p>
               </div>
@@ -80,7 +74,7 @@ export function WhyWebsiteSection() {
 
         <Reveal className="mt-14 lg:mt-20">
           <div className="flex flex-col gap-5 border-y border-ink/15 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-md text-sm leading-[1.7] text-ink/65 text-pretty">
+            <p className="max-w-md text-secondary leading-[1.65] text-ink/70 text-pretty">
               Kami menulis alasan lengkapnya, bukan sekadar daftar fitur.
             </p>
             <EditorialButton
@@ -89,7 +83,7 @@ export function WhyWebsiteSection() {
               size="md"
               className="shrink-0 self-start sm:self-auto"
             >
-              Kenapa Bisnis Butuh Website
+              Kenapa Website
             </EditorialButton>
           </div>
         </Reveal>

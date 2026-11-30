@@ -29,7 +29,7 @@ export function CtaBand({
   const isDark = theme === "dark";
 
   return (
-    <section
+    <section data-theme="ink"
       className={cn(
         "relative overflow-hidden border-t",
         isDark

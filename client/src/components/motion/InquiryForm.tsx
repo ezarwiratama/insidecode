@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { EditorialButton } from "@/components/motion/EditorialButton";
 import { EDITORIAL_EASE } from "@/components/motion/config";
 import { useInquiryIntentOptional } from "@/components/inquiry/InquiryIntent";
+import { trackEvent } from "@/lib/analytics";
 import { PUBLIC_API_URL, getWhatsAppLink } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import type {
@@ -127,6 +128,12 @@ export function InquiryForm({
 
       setResult(payload as InquiryResponse);
       setStatus("success");
+      trackEvent("form_submit", {
+        service: form.serviceCategory,
+        budget: form.budgetRange,
+        package_code: form.packageCode ?? null,
+        source: form.source ?? "homepage",
+      });
     } catch (error) {
       setStatus("error");
       setErrorMessage(
@@ -222,6 +229,11 @@ export function InquiryForm({
                 variant="lime"
                 size="lg"
                 className="w-full"
+                onClick={() =>
+                  trackEvent("whatsapp_click", {
+                    location: "form_thank_you",
+                  })
+                }
               >
                 Lanjut ke WhatsApp
               </EditorialButton>
@@ -262,7 +274,7 @@ export function InquiryForm({
 
             <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="clientName" className="field-label text-white/45">
+                <label htmlFor="clientName" className="field-label text-white/70">
                   Nama <span className="text-lime">*</span>
                 </label>
                 <input
@@ -286,7 +298,7 @@ export function InquiryForm({
               <div>
                 <label
                   htmlFor="businessName"
-                  className="field-label text-white/45"
+                  className="field-label text-white/70"
                 >
                   Usaha <span className="text-lime">*</span>
                 </label>
@@ -311,7 +323,7 @@ export function InquiryForm({
               <div>
                 <label
                   htmlFor="whatsapp"
-                  className="field-label text-white/45"
+                  className="field-label text-white/70"
                 >
                   Nomor WhatsApp <span className="text-lime">*</span>
                 </label>
@@ -337,7 +349,7 @@ export function InquiryForm({
               <div>
                 <label
                   htmlFor="serviceCategory"
-                  className="field-label text-white/45"
+                  className="field-label text-white/70"
                 >
                   Layanan <span className="text-lime">*</span>
                 </label>
@@ -379,7 +391,7 @@ export function InquiryForm({
               <div className="sm:col-span-2">
                 <label
                   htmlFor="budgetRange"
-                  className="field-label text-white/45"
+                  className="field-label text-white/70"
                 >
                   Budget <span className="text-lime">*</span>
                 </label>
@@ -418,7 +430,7 @@ export function InquiryForm({
               <div className="sm:col-span-2">
                 <label
                   htmlFor="projectBrief"
-                  className="field-label text-white/45"
+                  className="field-label text-white/70"
                 >
                   Brief <span className="text-lime">*</span>
                 </label>
@@ -472,21 +484,21 @@ export function InquiryForm({
               </div>
             ) : null}
 
-            <div className="flex flex-col gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-[280px] text-xs leading-[1.6] text-white/45">
-                Data hanya untuk membalas inquiry.
-              </p>
+            <div className="pt-1">
               <EditorialButton
                 type="submit"
                 variant="lime"
                 size="lg"
                 disabled={status === "submitting"}
-                className="w-full shrink-0 sm:w-auto"
+                className="w-full"
               >
                 {status === "submitting"
                   ? "Mengirim..."
                   : "Kirim Brief Proyek"}
               </EditorialButton>
+              <p className="mt-3 text-label leading-[1.6] text-white/50">
+                Data hanya untuk membalas inquiry.
+              </p>
             </div>
           </motion.form>
         )}

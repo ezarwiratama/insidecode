@@ -30,7 +30,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         index: "02",
         question: "Apakah saya harus sudah punya konten dan logo?",
         answer:
-          "Belum tentu. Logo dan konten yang rapi mempercepat proses, tetapi kami juga membantu menyusun struktur halaman, menulis ulang copy dasar, dan memberi arahan visual. Yang penting adalah pemahaman tentang usaha Anda dan siapa yang akan membaca websitenya.",
+          "Belum tentu. Logo dan konten yang rapi mempercepat proses, tetapi kami juga membantu menyusun struktur halaman, menulis ulang copy dasar, dan memberi arahan visual. Yang penting adalah pemahaman tentang usaha kamu dan siapa yang akan membaca websitenya.",
       },
       {
         index: "03",
@@ -75,13 +75,13 @@ export const FAQ_GROUPS: FaqGroup[] = [
         index: "03",
         question: "Apa saja yang termasuk domain dan hosting?",
         answer:
-          "Untuk paket website, kami membantu pembelian dan pengaturan domain serta hosting satu tahun pertama. Domain didaftarkan atas nama Anda, bukan nama kami, sehingga kendali tetap di tangan pemilik usaha.",
+          "Untuk paket website, kami membantu pembelian dan pengaturan domain serta hosting satu tahun pertama. Domain didaftarkan atas nama kamu, bukan nama kami, sehingga kendali tetap di tangan pemilik usaha.",
       },
       {
         index: "04",
         question: "Apakah ada biaya bulanan?",
         answer:
-          "Tidak harus. Website statis dapat berjalan dengan biaya hosting yang rendah. Biaya bulanan baru muncul bila Anda memilih pendampingan, pemeliharaan, atau layanan pihak ketiga seperti email bisnis, database terkelola, dan langganan API.",
+          "Tidak harus. Website statis dapat berjalan dengan biaya hosting yang rendah. Biaya bulanan baru muncul bila kamu memilih pendampingan, pemeliharaan, atau layanan pihak ketiga seperti email bisnis, database terkelola, dan langganan API.",
       },
       {
         index: "05",
@@ -96,7 +96,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     index: "03",
     label: "Teknis",
     description:
-      "Teknologi, performa, keamanan, dan hal-hal yang biasanya ditanyakan tim internal Anda.",
+      "Teknologi, performa, keamanan, dan hal-hal yang biasanya ditanyakan tim internal kamu.",
     items: [
       {
         index: "01",
@@ -108,25 +108,25 @@ export const FAQ_GROUPS: FaqGroup[] = [
         index: "02",
         question: "Apakah website bisa saya update sendiri?",
         answer:
-          "Bisa. Pada paket yang membutuhkan pembaruan rutin, kami menyiapkan CMS ringan agar Anda dapat mengubah teks, gambar, dan daftar produk tanpa menyentuh kode. Kami juga menyertakan panduan singkat dan sesi serah terima.",
+          "Bisa. Pada paket yang membutuhkan pembaruan rutin, kami menyiapkan CMS ringan agar kamu dapat mengubah teks, gambar, dan daftar produk tanpa menyentuh kode. Kami juga menyertakan panduan singkat dan sesi serah terima.",
       },
       {
         index: "03",
         question: "Bagaimana dengan kecepatan dan SEO?",
         answer:
-          "Setiap halaman dibangun dengan struktur semantik, metadata yang benar, gambar teroptimasi, dan skor performa yang wajar. SEO teknis adalah fondasi; hasil jangka panjang tetap bergantung pada kualitas konten dan konsistensi Anda dalam merawatnya.",
+          "Setiap halaman dibangun dengan struktur semantik, metadata yang benar, gambar teroptimasi, dan skor performa yang wajar. SEO teknis adalah fondasi; hasil jangka panjang tetap bergantung pada kualitas konten dan konsistensi kamu dalam merawatnya.",
       },
       {
         index: "04",
         question: "Apakah source code menjadi milik saya?",
         answer:
-          "Ya, setelah pelunasan. Kami menyerahkan akses repositori, aset desain, dan kredensial domain serta hosting. Anda bebas melanjutkan pengembangan dengan tim lain, meskipun kami senang bila tetap dipercaya merawatnya.",
+          "Ya, setelah pelunasan. Kami menyerahkan akses repositori, aset desain, dan kredensial domain serta hosting. Kamu bebas melanjutkan pengembangan dengan tim lain, meskipun kami senang bila tetap dipercaya merawatnya.",
       },
       {
         index: "05",
         question: "Bagaimana data sensor IoT dikirim dan disimpan?",
         answer:
-          "Sensor membaca kondisi lapangan, lalu gateway mengirim data ke server melalui MQTT atau HTTP. Data disimpan di database time-series sederhana, ditampilkan di dashboard, dan dapat memicu notifikasi ketika melewati ambang batas yang Anda tentukan.",
+          "Sensor membaca kondisi lapangan, lalu gateway mengirim data ke server melalui MQTT atau HTTP. Data disimpan di database time-series sederhana, ditampilkan di dashboard, dan dapat memicu notifikasi ketika melewati ambang batas yang kamu tentukan.",
       },
     ],
   },
@@ -141,7 +141,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         index: "01",
         question: "Apakah saya harus membeli perangkat keras sendiri?",
         answer:
-          "Kami bisa membantu memilih dan mengadakan komponen yang sesuai—sensor, mikrokontroler, catu daya, dan enclosure. Bila Anda sudah memiliki perangkat, kami akan menyesuaikan firmware dan protokol komunikasinya.",
+          "Kami bisa membantu memilih dan mengadakan komponen yang sesuai—sensor, mikrokontroler, catu daya, dan enclosure. Bila kamu sudah memiliki perangkat, kami akan menyesuaikan firmware dan protokol komunikasinya.",
       },
       {
         index: "02",

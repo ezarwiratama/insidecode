@@ -151,7 +151,7 @@ export function AuditForm() {
               <span className="text-white">
                 {result.data.businessName.replace(/^Audit\s+/i, "")}
               </span>{" "}
-              lebih dulu, lalu menghubungi Anda lewat WhatsApp dengan temuan
+              lebih dulu, lalu menghubungi kamu lewat WhatsApp dengan temuan
               utama.
             </p>
 

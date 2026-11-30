@@ -72,23 +72,24 @@
   }
 
   .section-pad {
-    @apply py-24 md:py-36;
+    @apply py-24;
   }
 
+  /* Fluid type scale — defined once here, mirrored in tailwind.config.ts. */
   .mono-label {
-    @apply font-mono text-[10px] font-medium uppercase tracking-[0.12em] sm:text-[11px];
+    @apply font-mono text-label font-medium uppercase tracking-[0.12em];
   }
 
   .field-label {
-    @apply mb-2.5 block font-mono text-[10px] font-medium uppercase tracking-[0.1em];
+    @apply mb-2.5 block font-mono text-label font-medium uppercase tracking-[0.1em];
   }
 
   .editorial-input {
-    @apply w-full rounded-none border-0 border-b border-white/20 bg-transparent px-0 py-3 font-sans text-[15px] text-white outline-none transition-colors duration-300 placeholder:text-white/30 focus:border-lime disabled:cursor-not-allowed disabled:opacity-50;
+    @apply w-full rounded-none border-0 border-b border-white/25 bg-transparent px-0 py-3 font-sans text-body text-white outline-none transition-colors duration-300 placeholder:text-white/50 focus:border-lime disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .editorial-select {
-    @apply w-full cursor-pointer appearance-none rounded-none border-0 border-b border-white/20 bg-transparent px-0 py-3 font-sans text-[15px] text-white outline-none transition-colors duration-300 focus:border-lime disabled:cursor-not-allowed disabled:opacity-50;
+    @apply w-full cursor-pointer appearance-none rounded-none border-0 border-b border-white/25 bg-transparent px-0 py-3 font-sans text-body text-white outline-none transition-colors duration-300 focus:border-lime disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .editorial-select option {

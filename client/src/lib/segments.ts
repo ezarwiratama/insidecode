@@ -39,7 +39,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
       { text: "usaha kecil.", accent: true },
     ],
     intro:
-      "Banyak UMKM sudah punya produk bagus, tetapi calon pembeli harus bertanya lewat DM satu per satu. Website UMKM yang kami bangun menyusun informasi, katalog, dan alur pemesanan agar orang bisa memahami usaha Anda dalam satu kunjungan—lalu menghubungi Anda dengan konteks yang jelas.",
+      "Banyak UMKM sudah punya produk bagus, tetapi calon pembeli harus bertanya lewat DM satu per satu. Website UMKM yang kami bangun menyusun informasi, katalog, dan alur pemesanan agar orang bisa memahami usaha kamu dalam satu kunjungan—lalu menghubungi kamu dengan konteks yang jelas.",
     audience: "UMKM, F&B, jasa lokal, personal brand",
     problems: [
       {
@@ -62,15 +62,15 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
       },
       {
         title: "Alur pesan ke WhatsApp",
-        copy: "Tombol dan formulir yang otomatis merangkum produk, jumlah, dan catatan sebelum masuk ke WhatsApp Anda.",
+        copy: "Tombol dan formulir yang otomatis merangkum produk, jumlah, dan catatan sebelum masuk ke WhatsApp kamu.",
       },
       {
         title: "Struktur SEO lokal",
-        copy: "Judul, deskripsi, dan data usaha yang membantu Google memahami lokasi serta layanan Anda.",
+        copy: "Judul, deskripsi, dan data usaha yang membantu Google memahami lokasi serta layanan kamu.",
       },
       {
         title: "Domain dan hosting tahun pertama",
-        copy: "Kami bantu pengaturan teknis agar Anda bisa langsung fokus pada konten dan penjualan.",
+        copy: "Kami bantu pengaturan teknis agar kamu bisa langsung fokus pada konten dan penjualan.",
       },
     ],
     packageCode: "01",
@@ -98,7 +98,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
     ],
     ctaTitle: "Mulai dari satu halaman yang benar.",
     ctaCopy:
-      "Ceritakan produk unggulan dan target pembeli Anda. Kami akan membantu menyusun halaman pertama yang layak dibagikan.",
+      "Ceritakan produk unggulan dan target pembeli kamu. Kami akan membantu menyusun halaman pertama yang layak dibagikan.",
   },
   "website-company-profile": {
     slug: "website-company-profile",
@@ -114,7 +114,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
       { text: "kredibilitas.", accent: true },
     ],
     intro:
-      "Company profile bukan sekadar brosur digital. Ia harus menjawab pertanyaan calon klien dalam hitungan detik: siapa Anda, apa yang sudah dikerjakan, dan bagaimana cara bekerja sama. Kami menyusun halaman yang membuat tim sales Anda tidak perlu mengulang penjelasan yang sama setiap hari.",
+      "Company profile bukan sekadar brosur digital. Ia harus menjawab pertanyaan calon klien dalam hitungan detik: siapa kamu, apa yang sudah dikerjakan, dan bagaimana cara bekerja sama. Kami menyusun halaman yang membuat tim sales kamu tidak perlu mengulang penjelasan yang sama setiap hari.",
     audience: "Perusahaan jasa, kontraktor, agribisnis, klinik",
     problems: [
       {
@@ -141,7 +141,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
       },
       {
         title: "CMS ringan",
-        copy: "Tim Anda dapat menambah proyek dan memperbarui layanan tanpa menyentuh kode.",
+        copy: "Tim kamu dapat menambah proyek dan memperbarui layanan tanpa menyentuh kode.",
       },
       {
         title: "Formulir inquiry terarah",
@@ -168,12 +168,12 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
         index: "03",
         question: "Siapa yang menulis kontennya?",
         answer:
-          "Kami membantu menyusun kerangka dan menyunting copy yang Anda berikan. Untuk penulisan mendalam dari nol, kami bisa menyiapkan sesi wawancara dan penulisan terpisah.",
+          "Kami membantu menyusun kerangka dan menyunting copy yang kamu berikan. Untuk penulisan mendalam dari nol, kami bisa menyiapkan sesi wawancara dan penulisan terpisah.",
       },
     ],
     ctaTitle: "Bangun profil yang bekerja untuk tim sales.",
     ctaCopy:
-      "Kirimkan daftar layanan dan proyek terbaik Anda. Kami bantu menyusunnya menjadi halaman yang meyakinkan.",
+      "Kirimkan daftar layanan dan proyek terbaik kamu. Kami bantu menyusunnya menjadi halaman yang meyakinkan.",
   },
   "sistem-informasi-custom": {
     slug: "sistem-informasi-custom",
@@ -181,15 +181,15 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
     label: "Sistem Informasi",
     metaTitle: "Jasa Sistem Informasi Custom",
     metaDescription:
-      "Sistem informasi custom untuk operasional bisnis: dashboard admin, inventory, POS, dan alur kerja yang mengikuti cara tim Anda bekerja. Dikerjakan Inside Code, Semarang.",
+      "Sistem informasi custom untuk operasional bisnis: dashboard admin, inventory, POS, dan alur kerja yang mengikuti cara tim kamu bekerja. Dikerjakan Inside Code, Semarang.",
     kicker: "Untuk proses yang tidak lagi muat di spreadsheet.",
     title: [
       { text: "Sistem yang" },
       { text: "mengikuti" },
-      { text: "cara Anda bekerja.", accent: true },
+      { text: "cara kamu bekerja.", accent: true },
     ],
     intro:
-      "Saat pesanan, stok, dan laporan mulai saling bertabrakan, spreadsheet berhenti menjadi solusi. Kami merancang sistem informasi yang mengikuti alur nyata tim Anda—bukan memaksa tim mengubah kebiasaan hanya karena perangkat lunaknya begitu.",
+      "Saat pesanan, stok, dan laporan mulai saling bertabrakan, spreadsheet berhenti menjadi solusi. Kami merancang sistem informasi yang mengikuti alur nyata tim kamu—bukan memaksa tim mengubah kebiasaan hanya karena perangkat lunaknya begitu.",
     audience: "Operasional bisnis, manufaktur, distribusi, jasa",
     problems: [
       {
@@ -220,7 +220,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
       },
       {
         title: "Pengujian dan pendampingan rilis",
-        copy: "User acceptance testing bersama tim Anda, lalu pendampingan dua minggu setelah sistem digunakan.",
+        copy: "User acceptance testing bersama tim kamu, lalu pendampingan dua minggu setelah sistem digunakan.",
       },
     ],
     packageCode: "03",
@@ -264,7 +264,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
       { text: "dalam satu layar.", accent: true },
     ],
     intro:
-      "Sensor yang baik tidak berguna bila datanya hanya tersimpan di perangkat. Kami menghubungkan pembacaan lapangan ke dashboard yang menampilkan kondisi terkini, riwayat, dan peringatan—sehingga tim Anda tahu kapan harus bertindak, bukan menebak.",
+      "Sensor yang baik tidak berguna bila datanya hanya tersimpan di perangkat. Kami menghubungkan pembacaan lapangan ke dashboard yang menampilkan kondisi terkini, riwayat, dan peringatan—sehingga tim kamu tahu kapan harus bertindak, bukan menebak.",
     audience: "Agritech, manufaktur, gudang, fasilitas operasional",
     problems: [
       {
@@ -291,7 +291,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
       },
       {
         title: "Ambang batas dan notifikasi",
-        copy: "Peringatan otomatis melalui WhatsApp atau email ketika kondisi melewati batas yang Anda tentukan.",
+        copy: "Peringatan otomatis melalui WhatsApp atau email ketika kondisi melewati batas yang kamu tentukan.",
       },
       {
         title: "Panduan perawatan perangkat",
@@ -304,7 +304,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
     faq: [
       {
         index: "01",
-        question: "Apakah harus membeli perangkat dari Anda?",
+        question: "Apakah harus membeli perangkat dari kamu?",
         answer:
           "Tidak wajib. Kami bisa bekerja dengan perangkat yang sudah ada bila protokolnya memungkinkan. Bila belum ada, kami membantu memilih komponen yang sesuai kebutuhan dan anggaran.",
       },
@@ -323,7 +323,7 @@ export const SEGMENTS: Record<string, SegmentConfig> = {
     ],
     ctaTitle: "Buat kondisi lapangan bisa dipantau tanpa menebak.",
     ctaCopy:
-      "Ceritakan apa yang ingin Anda pantau dan seberapa sering. Kami akan membantu menilai apakah solusi IoT masuk akal untuk kebutuhan tersebut.",
+      "Ceritakan apa yang ingin kamu pantau dan seberapa sering. Kami akan membantu menilai apakah solusi IoT masuk akal untuk kebutuhan tersebut.",
   },
 };
 

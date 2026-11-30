@@ -12,7 +12,7 @@ type ButtonVariant =
   | "royal"
   | "ink";
 
-type ButtonSize = "sm" | "md" | "lg";
+type ButtonSize = "sm" | "md" | "lg" | "xl";
 
 interface EditorialButtonProps {
   children: React.ReactNode;
@@ -59,6 +59,7 @@ const sizeClasses: Record<ButtonSize, string> = {
   sm: "px-4 py-2.5 text-[10px]",
   md: "px-5 py-3.5 text-[10px] sm:text-[11px]",
   lg: "px-6 py-4 text-[11px]",
+  xl: "px-6 py-4 text-[clamp(0.8125rem,0.78rem+0.15vw,0.875rem)]",
 };
 
 export function EditorialButton({

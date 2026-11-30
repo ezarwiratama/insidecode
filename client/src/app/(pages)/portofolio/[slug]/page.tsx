@@ -155,7 +155,7 @@ export default async function ProjectDetailPage({
         </div>
       </PageHero>
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <aside className="min-w-0 lg:col-span-4">
@@ -293,7 +293,7 @@ export default async function ProjectDetailPage({
 
       <CtaBand
         index="02"
-        label="Dari studi kasus ke proyek Anda"
+        label="Dari studi kasus ke proyek kamu"
         title={
           <>
             Butuh hasil yang{" "}
@@ -305,11 +305,11 @@ export default async function ProjectDetailPage({
         copy={
           <p>
             Bawa konteks proyek ini ke formulir brief. Kami akan membaca
-            kebutuhan Anda dan menyesuaikan ruang lingkupnya.
+            kebutuhan kamu dan menyesuaikan ruang lingkupnya.
           </p>
         }
         primaryHref={startHref}
-        primaryLabel="Bikin Seperti Ini"
+        primaryLabel="Mulai Diskusi"
         secondaryHref="/portofolio"
         secondaryLabel="Lihat Proyek Lain"
       />

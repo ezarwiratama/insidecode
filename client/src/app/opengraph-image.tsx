@@ -1,4 +1,10 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
+
+const logoDataUri = `data:image/png;base64,${readFileSync(
+  path.join(process.cwd(), "public/insidecode_logo-light.png"),
+).toString("base64")}`;
 
 export const alt =
   "Inside Code — Digital Studio & Software House dari Semarang";
@@ -86,17 +92,13 @@ export default function OpenGraphImage() {
             marginTop: "20px",
           }}
         >
-          <div
-            style={{
-              fontSize: "22px",
-              letterSpacing: "6px",
-              color: "#D4F53C",
-              marginBottom: "32px",
-              display: "flex",
-            }}
-          >
-            INSIDE CODE.
-          </div>
+          <img
+            src={logoDataUri}
+            alt="Inside Code"
+            width={110}
+            height={103}
+            style={{ marginBottom: "32px", display: "flex" }}
+          />
           <div
             style={{
               display: "flex",

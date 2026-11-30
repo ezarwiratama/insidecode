@@ -105,8 +105,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           Setelah pelunasan, hak penggunaan atas desain, kode, dan aset
-          digital yang dibuat khusus untuk proyek Anda dialihkan kepada Anda.
-          Domain dan hosting didaftarkan atas nama Anda.
+          digital yang dibuat khusus untuk proyek kamu dialihkan kepada kamu.
+          Domain dan hosting didaftarkan atas nama kamu.
         </p>
         <Todo>
           Perjelas definisi “aset yang dibuat khusus” versus komponen
@@ -115,7 +115,7 @@ const sections: LegalSection[] = [
         </Todo>
         <p>
           Serah terima mencakup akses repositori, kredensial, dan panduan
-          singkat. Kami menyarankan Anda segera mengganti kata sandi setelah
+          singkat. Kami menyarankan kamu segera mengganti kata sandi setelah
           akses diterima.
         </p>
       </>
@@ -153,7 +153,7 @@ const sections: LegalSection[] = [
           fitur, atau kerusakan akibat perubahan yang dilakukan pihak lain.
         </p>
         <p>
-          Setelah masa garansi, tersedia pendampingan bulanan bila Anda
+          Setelah masa garansi, tersedia pendampingan bulanan bila kamu
           membutuhkannya. Biaya dan cakupan pendampingan disepakati terpisah.
         </p>
       </>

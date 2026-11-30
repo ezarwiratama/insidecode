@@ -55,7 +55,7 @@ export default async function PortfolioPage() {
         ]}
       />
 
-      <section className="section-pad bg-ink text-white">
+      <section data-theme="ink" className="section-pad bg-ink text-white">
         <div className="container-editorial">
           <div className="grid gap-8 border-t border-white/15 pt-5 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
@@ -89,7 +89,7 @@ export default async function PortfolioPage() {
         label="Portofolio"
         title={
           <>
-            Ingin proyek Anda{" "}
+            Ingin proyek kamu{" "}
             <span className="font-serif font-normal italic text-lime">
               berikutnya?
             </span>
@@ -103,7 +103,7 @@ export default async function PortfolioPage() {
           </p>
         }
         primaryHref="/start"
-        primaryLabel="Mulai Proyek"
+        primaryLabel="Mulai Diskusi"
         secondaryHref="/faq"
         secondaryLabel="Baca FAQ"
       />

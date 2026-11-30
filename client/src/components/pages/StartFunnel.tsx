@@ -94,7 +94,7 @@ export function StartFunnel({
                   Konsultasi / Belum yakin
                 </h2>
                 <p className="mt-3 text-[13px] leading-[1.7] text-ink/60 text-pretty">
-                  Tidak masalah. Ceritakan kebutuhan Anda, dan kami akan
+                  Tidak masalah. Ceritakan kebutuhan kamu, dan kami akan
                   membantu memilih paket yang paling masuk akal.
                 </p>
               </>

@@ -12,7 +12,7 @@ import type { Faq } from "@/lib/types";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Pertanyaan yang sering diajukan tentang harga, pembayaran, teknis, dan IoT di Inside Code. Jawaban singkat dan jujur sebelum Anda memulai proyek.",
+    "Pertanyaan yang sering diajukan tentang harga, pembayaran, teknis, dan IoT di Inside Code. Jawaban singkat dan jujur sebelum kamu memulai proyek.",
   alternates: { canonical: "/faq" },
   openGraph: {
     title: "FAQ — Inside Code",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FAQ — Inside Code",
     description:
-      "Harga, pembayaran, teknis, dan IoT: jawaban sebelum Anda memulai proyek.",
+      "Harga, pembayaran, teknis, dan IoT: jawaban sebelum kamu memulai proyek.",
   },
 };
 
@@ -137,7 +137,7 @@ export default async function FaqPage() {
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <aside className="min-w-0 lg:col-span-3">
@@ -236,7 +236,7 @@ export default async function FaqPage() {
           </p>
         }
         primaryHref="/start"
-        primaryLabel="Mulai Proyek"
+        primaryLabel="Mulai Diskusi"
         secondaryHref="/cara-pesan"
         secondaryLabel="Cara Pesan"
       />

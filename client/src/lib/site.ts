@@ -1,18 +1,23 @@
+// TODO: set NEXT_PUBLIC_WA_NUMBER in .env.local (country code, digits only,
+// e.g. 62812xxxxxxx). No phone number is hard-coded in the codebase.
+const waNumber = (process.env.NEXT_PUBLIC_WA_NUMBER ?? "").trim();
+
 export const SITE = {
   name: "Inside Code",
   domain: "insidecode.id",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://insidecode.id",
   email: "hello@insidecode.id",
-  whatsappNumber:
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "6281234567890",
-  whatsappDisplay: "+62 812-3456-7890",
+  whatsappNumber: waNumber,
+  // Displayed verbatim; when unset the UI shows the env var name as a TODO hint.
+  whatsappDisplay: waNumber,
   location: "Semarang, Indonesia",
   github: "https://github.com/insidecode-id",
   instagram: "https://instagram.com/insidecode.id",
 } as const;
 
 export function getWhatsAppLink(message?: string): string {
-  const base = `https://wa.me/${SITE.whatsappNumber.replace(/\D/g, "")}`;
+  const digits = SITE.whatsappNumber.replace(/\D/g, "");
+  const base = `https://wa.me/${digits}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 

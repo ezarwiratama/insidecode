@@ -4,7 +4,8 @@ export const EDITORIAL_EASE: [number, number, number, number] = [
 
 export const VIEWPORT = {
   once: true,
-  amount: 0.2,
+  amount: 0.1,
+  margin: "-10% 0px",
 } as const;
 
 export const FADE_UP_TRANSITION = {

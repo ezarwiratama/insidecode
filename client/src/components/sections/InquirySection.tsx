@@ -1,12 +1,15 @@
+"use client";
+
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { InquiryForm } from "@/components/motion/InquiryForm";
 import { MaskedHeading } from "@/components/motion/MaskedHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { trackEvent } from "@/lib/analytics";
 import { getWhatsAppLink, SITE } from "@/lib/site";
 import type { ServicePackage } from "@/lib/types";
 
 const whatsappMessage =
-  "Halo InsideCode.id, saya ingin berdiskusi tentang website / sistem digital untuk usaha saya. Boleh dibantu arahannya?";
+  "Halo Inside Code.id, saya ingin berdiskusi tentang website / sistem digital untuk usaha saya. Boleh dibantu arahannya?";
 
 export function InquirySection({
   packages,
@@ -16,6 +19,7 @@ export function InquirySection({
   return (
     <section
       id="mulai-proyek"
+      data-theme="ink"
       className="section-pad relative overflow-hidden bg-ink text-white"
       aria-labelledby="inquiry-title"
     >
@@ -38,32 +42,36 @@ export function InquirySection({
         </Reveal>
 
         <div className="mt-10 grid min-w-0 gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          <div className="min-w-0 lg:col-span-5">
+          <div className="min-w-0 self-start lg:sticky lg:top-28 lg:col-span-5">
             <MaskedHeading
               as="h2"
               id="inquiry-title"
               lines={[
-                <span key="i-1">Ide yang jelas</span>,
-                <span key="i-2">dimulai dari</span>,
-                <span key="i-3">
+                <span key="i-1">Ceritakan dulu</span>,
+                <span key="i-2">
                   <span className="font-serif font-normal italic text-lime">
-                    percakapan.
+                    kebutuhanmu.
                   </span>
                 </span>,
               ]}
-              className="text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.05em]"
+              className="text-heading font-semibold tracking-[-0.05em]"
             />
 
             <Reveal delay={0.15}>
-              <p className="mt-8 max-w-md text-[15px] leading-[1.75] text-white/75 text-pretty">
-                Ceritakan kondisi, target, dan kendala utama. Kami bantu
-                menyusun ruang lingkupnya.
+              <p className="mt-8 max-w-md text-body leading-[1.65] text-white/70 text-pretty">
+                Cukup jelaskan usahamu dan masalah utamanya. Sisanya kita susun
+                bareng.
               </p>
 
               <a
                 href={getWhatsAppLink(whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("whatsapp_click", {
+                    location: "inquiry_section",
+                  })
+                }
                 className="group mt-8 flex items-center justify-between gap-5 border border-white/20 p-4 transition-colors duration-300 hover:border-lime/60 sm:p-5"
               >
                 <div className="flex min-w-0 items-center gap-4">
@@ -74,8 +82,8 @@ export function InquirySection({
                     <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-white/45">
                       WhatsApp Business
                     </p>
-                    <p className="mt-1 break-words text-sm text-white/85">
-                      {SITE.whatsappDisplay}
+                    <p className="mt-1 break-words text-secondary text-white/85">
+                      {SITE.whatsappDisplay || "NEXT_PUBLIC_WA_NUMBER"}
                     </p>
                   </div>
                 </div>
@@ -93,7 +101,7 @@ export function InquirySection({
                   </p>
                   <span className="h-1.5 w-1.5 shrink-0 bg-lime" />
                 </div>
-                <p className="mt-3 font-serif text-xl italic leading-[1.15] text-white/85">
+                <p className="mt-3 font-serif text-[clamp(1.1rem,1.8vw,1.35rem)] italic leading-[1.2] text-white/85">
                   DP 50% di awal, pelunasan saat rilis.
                 </p>
               </div>

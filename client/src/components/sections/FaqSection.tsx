@@ -14,7 +14,7 @@ const faqs: FaqItem[] = [
     index: "02",
     question: "Apa saja yang termasuk domain dan hosting?",
     answer:
-      "Untuk paket website, kami membantu pembelian dan pengaturan domain serta hosting satu tahun pertama. Domain didaftarkan atas nama Anda, bukan nama kami, sehingga kendali tetap di tangan pemilik usaha.",
+      "Untuk paket website, kami membantu pembelian dan pengaturan domain serta hosting satu tahun pertama. Domain didaftarkan atas nama kamu, bukan nama kami, sehingga kendali tetap di tangan pemilik usaha.",
   },
   {
     index: "03",
@@ -32,19 +32,19 @@ const faqs: FaqItem[] = [
     index: "05",
     question: "Siapa pemilik kode dan aset digitalnya?",
     answer:
-      "Anda. Setelah pelunasan, source code, desain, domain, dan aset lain diserahkan sepenuhnya kepada klien. Kami tidak mengunci usaha Anda di platform yang hanya bisa kami kelola.",
+      "Kamu. Setelah pelunasan, source code, desain, domain, dan aset lain diserahkan sepenuhnya kepada klien. Kami tidak mengunci usaha kamu di platform yang hanya bisa kami kelola.",
   },
   {
     index: "06",
     question: "Bagaimana cara kerja dashboard IoT?",
     answer:
-      "Sensor di lapangan mengirim data lewat gateway ke server, lalu dashboard menampilkannya secara real-time. Anda bisa melihat riwayat, mengatur ambang batas, dan menerima notifikasi ketika kondisi di luar batas wajar.",
+      "Sensor di lapangan mengirim data lewat gateway ke server, lalu dashboard menampilkannya secara real-time. Kamu bisa melihat riwayat, mengatur ambang batas, dan menerima notifikasi ketika kondisi di luar batas wajar.",
   },
   {
     index: "07",
     question: "Apakah ada maintenance setelah rilis?",
     answer:
-      "Ada masa garansi maintenance 30 hari untuk perbaikan bug dan penyesuaian kecil. Setelah itu, tersedia paket pendampingan bulanan bila Anda ingin situs tetap diperbarui, dipantau, dan dikembangkan.",
+      "Ada masa garansi maintenance 30 hari untuk perbaikan bug dan penyesuaian kecil. Setelah itu, tersedia paket pendampingan bulanan bila kamu ingin situs tetap diperbarui, dipantau, dan dikembangkan.",
   },
 ];
 
@@ -52,6 +52,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
+      data-theme="white"
       className="section-pad relative bg-white text-ink"
       aria-labelledby="faq-title"
     >
@@ -62,32 +63,25 @@ export function FaqSection() {
           headingId="faq-title"
           titleLines={[
             <span key="f-1">Pertanyaan yang</span>,
-            <span key="f-2">biasanya muncul</span>,
-            <span key="f-3">
+            <span key="f-2">
               <span className="font-serif font-normal italic text-royal">
-                sebelum mulai.
+                sering muncul.
               </span>
             </span>,
           ]}
-          aside={
-            <p>
-              Jawaban singkat dan jujur. Sisanya bisa kita bahas lewat
-              percakapan.
-            </p>
-          }
         />
 
         <FaqAccordion items={faqs} />
 
         <Reveal>
           <div className="mt-8 flex flex-col justify-between gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center">
-            <p className="flex items-center gap-3 text-sm text-ink/65">
+            <p className="flex items-center gap-3 text-secondary text-ink/70">
               <span className="h-1.5 w-1.5 shrink-0 bg-lime" />
               Masih ada yang ingin ditanyakan?
             </p>
             <a
               href="/faq"
-              className="group inline-flex shrink-0 items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
+              className="group inline-flex shrink-0 items-center gap-2 font-mono text-label font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
             >
               Lihat semua FAQ
               <span

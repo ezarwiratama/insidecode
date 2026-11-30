@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pilih Paket — Inside Code",
     description:
-      "Kuis lima pertanyaan untuk merekomendasikan paket website atau sistem yang paling masuk akal untuk kebutuhan Anda.",
+      "Kuis lima pertanyaan untuk merekomendasikan paket website atau sistem yang paling masuk akal untuk kebutuhan kamu.",
     url: `${SITE.url}/pilih-paket`,
     locale: "id_ID",
     siteName: SITE.name,
@@ -72,7 +72,7 @@ export default async function PilihPaketPage() {
           <p>
             Lima pertanyaan singkat tentang tujuan, skala, fitur, dan
             perawatan. Hasilnya satu rekomendasi—bukan daftar panjang yang
-            membuat Anda makin ragu.
+            membuat kamu makin ragu.
           </p>
         }
         meta={[
@@ -83,7 +83,7 @@ export default async function PilihPaketPage() {
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <aside className="min-w-0 lg:col-span-4">
@@ -121,7 +121,7 @@ export default async function PilihPaketPage() {
                 </dl>
 
                 <p className="mt-6 text-[11px] leading-[1.65] text-ink/40">
-                  Hasil kuis bukan keputusan akhir. Bila jawaban Anda berubah
+                  Hasil kuis bukan keputusan akhir. Bila jawaban kamu berubah
                   setelah diskusi, paket bisa disesuaikan sebelum penawaran.
                 </p>
               </div>
@@ -152,7 +152,7 @@ export default async function PilihPaketPage() {
           </p>
         }
         primaryHref="/#paket"
-        primaryLabel="Lihat Paket"
+        primaryLabel="Mulai Diskusi"
         secondaryHref="/kalkulator"
         secondaryLabel="Buka Kalkulator"
       />

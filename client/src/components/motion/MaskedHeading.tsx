@@ -47,7 +47,7 @@ export function MaskedHeading({
         {lines.map((line, index) => (
           <span
             key={index}
-            className="block overflow-hidden pb-[0.16em] pt-[0.04em]"
+            className="block overflow-hidden pb-[0.12em] pt-[0.04em]"
           >
             <motion.span
               className={cn(

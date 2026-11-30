@@ -75,7 +75,7 @@ export function SegmentLanding({
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-8 border-t border-ink/15 pt-5 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -125,7 +125,7 @@ export function SegmentLanding({
             <div className="lg:col-span-5">
               <p className="mono-label flex items-center gap-3 text-white/60">
                 <span className="text-lime">02 /</span>
-                Yang Anda terima
+                Yang kamu terima
               </p>
               <h2 className="mt-6 max-w-[15ch] text-[clamp(1.8rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
                 Hasil yang bisa{" "}
@@ -137,7 +137,7 @@ export function SegmentLanding({
             <div className="lg:col-span-7">
               <p className="max-w-xl text-sm leading-[1.75] text-white/65 text-pretty lg:ml-auto">
                 Bukan daftar fitur yang terdengar mewah, tetapi
-                bagian-bagian yang benar-benar Anda gunakan setelah
+                bagian-bagian yang benar-benar kamu gunakan setelah
                 peluncuran.
               </p>
             </div>
@@ -207,7 +207,7 @@ export function SegmentLanding({
         </div>
       </section>
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="flex flex-col gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -216,7 +216,7 @@ export function SegmentLanding({
                 Pertanyaan singkat
               </p>
               <h2 className="mt-5 max-w-[18ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
-                Sebelum Anda{" "}
+                Sebelum kamu{" "}
                 <span className="font-serif font-normal italic text-royal">
                   memutuskan.
                 </span>
@@ -245,7 +245,7 @@ export function SegmentLanding({
         title={config.ctaTitle}
         copy={<p>{config.ctaCopy}</p>}
         primaryHref={`/start?package=${config.packageCode}`}
-        primaryLabel="Isi Brief Proyek"
+        primaryLabel="Mulai Diskusi"
         secondaryHref="/cara-pesan"
         secondaryLabel="Lihat Cara Pesan"
       />

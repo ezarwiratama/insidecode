@@ -36,12 +36,12 @@ export function ServiceAccordion({
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="group grid w-full grid-cols-[30px_1fr_40px] items-start gap-x-4 py-6 text-left sm:grid-cols-[56px_1fr_44px] sm:items-center sm:gap-x-6 lg:py-8"
+              className="group grid w-full grid-cols-[2.25rem_1fr_2.5rem] items-baseline gap-x-4 py-6 text-left sm:grid-cols-[3.5rem_1fr_2.75rem] sm:gap-x-6 lg:py-8"
             >
               <span
                 className={cn(
-                  "pt-1 font-mono text-[10px] tracking-[0.12em] transition-colors duration-300 sm:pt-0",
-                  isOpen ? "text-royal" : "text-ink/40",
+                  "font-mono text-label leading-none tracking-[0.12em] transition-colors duration-300",
+                  isOpen ? "text-royal" : "text-ink/50",
                 )}
               >
                 {item.index} /
@@ -51,7 +51,7 @@ export function ServiceAccordion({
                 <span className="block break-words text-[clamp(1.2rem,2.4vw,1.8rem)] font-semibold leading-[1.15] tracking-[-0.035em] text-ink transition-transform duration-500 group-hover:translate-x-1">
                   {item.title}
                 </span>
-                <span className="mt-1.5 block max-w-xl text-[13px] leading-[1.65] text-ink/60">
+                <span className="mt-1.5 block max-w-xl text-secondary leading-[1.65] text-ink/70">
                   {item.summary}
                 </span>
               </span>
@@ -59,6 +59,7 @@ export function ServiceAccordion({
               <span
                 aria-hidden="true"
                 className={cn(
+                  "ml-auto flex h-9 w-9 shrink-0 items-center justify-center self-center border transition-colors duration-300 sm:h-10 sm:w-10",
                   "ml-auto flex h-9 w-9 shrink-0 items-center justify-center border transition-colors duration-300 sm:h-10 sm:w-10",
                   isOpen
                     ? "border-royal bg-royal text-white"
@@ -96,18 +97,15 @@ export function ServiceAccordion({
                   }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-8 sm:pl-[5rem]">
-                    <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
-                      {item.deliverables.map((deliverable, dIndex) => (
+                  <div className="pb-8 sm:pl-[4.5rem]">
+                    <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                      {item.deliverables.map((deliverable) => (
                         <li
                           key={deliverable}
-                          className="flex min-w-0 items-start gap-3 text-[13px] leading-relaxed text-ink/70"
+                          className="flex min-w-0 items-start gap-3 text-body leading-[1.6] text-ink/70"
                         >
-                          <span className="mt-[7px] h-1 w-1 shrink-0 bg-royal" />
+                          <span className="mt-[0.55em] h-1 w-1 shrink-0 bg-royal" />
                           <span className="min-w-0 break-words">
-                            <span className="mr-2 font-mono text-[8px] tracking-[0.08em] text-ink/35">
-                              {String(dIndex + 1).padStart(2, "0")}
-                            </span>
                             {deliverable}
                           </span>
                         </li>

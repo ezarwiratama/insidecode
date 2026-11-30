@@ -14,6 +14,7 @@ export function HeroSection() {
   return (
     <section
       id="atas"
+      data-theme="ink"
       className="relative isolate overflow-hidden bg-ink text-white"
       aria-labelledby="hero-title"
     >
@@ -38,83 +39,87 @@ export function HeroSection() {
           </div>
         </Reveal>
 
-        <div className="flex flex-1 flex-col justify-center py-4 sm:py-10 lg:py-14">
-          <MaskedHeading
-            as="h1"
-            id="hero-title"
-            immediate
-            delay={0.14}
-            lines={[
-              <span key="line-1">Di balik setiap</span>,
-              <span key="line-2">
-                <span className="font-serif font-normal italic text-royal">
-                  baris kode,
-                </span>{" "}
-                ada
-              </span>,
-              <span key="line-3">
-                cerita yang{" "}
-                <ShinyText
-                  text="bertumbuh."
-                  color="#FFFFFF"
-                  shineColor="#2F5BFF"
-                  speed={4.5}
-                  shineWidth={26}
-                  softness={0.9}
-                  trigger="view"
-                  className="font-serif font-normal italic"
-                />
-              </span>,
-            ]}
-            className="max-w-[1120px] text-[clamp(2.15rem,6.4vw,6.5rem)] font-semibold leading-[0.8] tracking-[-0.06em]"
-          />
+        <div className="grid flex-1 items-center gap-10 py-8 lg:grid-cols-12 lg:gap-0 lg:py-12">
+          <div className="min-w-0 lg:col-span-8 lg:pr-10 xl:pr-14">
+            <MaskedHeading
+              as="h1"
+              id="hero-title"
+              immediate
+              delay={0.14}
+              lines={[
+                <span key="line-1">Di balik setiap</span>,
+                <span key="line-2">
+                  <span className="font-serif font-normal italic text-royal">
+                    baris kode,
+                  </span>{" "}
+                  ada
+                </span>,
+                <span key="line-3">
+                  cerita yang{" "}
+                  <ShinyText
+                    text="bertumbuh."
+                    color="#FFFFFF"
+                    shineColor="#2F5BFF"
+                    speed={4.5}
+                    shineWidth={26}
+                    softness={0.9}
+                    trigger="view"
+                    className="font-serif font-normal italic"
+                  />
+                </span>,
+              ]}
+              className="text-[clamp(2.15rem,6.4vw,6.5rem)] font-semibold leading-[0.8] tracking-[-0.06em]"
+            />
 
-          <div className="mt-8 lg:mt-10">
-            <p className="max-w-[760px] text-[15px] text-white/75 text-pretty sm:text-base">
-             Di InsideCode, kami merancang website berkinerja tinggi, aplikasi web custom, dan prototipe IoT untuk mengubah kebutuhan bisnis menjadi produk digital yang nyata.
-            </p>
+            <div className="mt-8 lg:mt-10">
+              <p className="max-w-[34rem] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.65] text-white/75 text-pretty">
+                Website, aplikasi web, dan dashboard IoT untuk usaha yang ingin
+                berjalan lebih rapi. Dari Semarang, untuk UMKM dan startup.
+              </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <EditorialButton
-                href="#mulai-proyek"
-                variant="lime"
-                size="lg"
-              >
-                Konsultasi Website
-              </EditorialButton>
-              <EditorialButton
-                href="#projects"
-                variant="outline-light"
-                size="lg"
-                showArrow={false}
-              >
-                Lihat Project
-              </EditorialButton>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <EditorialButton
+                  href="#mulai-proyek"
+                  variant="lime"
+                  size="xl"
+                >
+                  Mulai Diskusi
+                </EditorialButton>
+                <EditorialButton
+                  href="#projects"
+                  variant="outline-light"
+                  size="xl"
+                  showArrow={false}
+                >
+                  Lihat Karya
+                </EditorialButton>
+              </div>
             </div>
           </div>
-        </div>
 
-        <Reveal immediate delay={0.82}>
-          <div className="grid border-y border-white/15 sm:grid-cols-3">
-            {heroFacts.map((fact, index) => (
-              <div
-                key={fact.index}
-                className={[
-                  "flex min-w-0 items-baseline gap-3 py-4 sm:py-5",
-                  index > 0 ? "border-t border-white/10 sm:border-l sm:border-t-0 sm:pl-6" : "",
-                  index < heroFacts.length - 1 ? "sm:pr-6" : "",
-                ].join(" ")}
-              >
-                <span className="shrink-0 font-mono text-[9px] tracking-[0.12em] text-white/40">
-                  {fact.index} /
-                </span>
-                <span className="min-w-0 break-words text-sm font-medium text-white/80">
-                  {fact.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </Reveal>
+          <Reveal
+            immediate
+            delay={0.3}
+            y={14}
+            className="min-w-0 lg:col-span-4 lg:border-l lg:border-white/15 lg:pl-8 xl:pl-10"
+          >
+            <ul className="border-t border-white/15">
+              {heroFacts.map((fact) => (
+                <li
+                  key={fact.index}
+                  className="flex items-baseline gap-4 border-b border-white/15 py-4 sm:py-5"
+                >
+                  <span className="shrink-0 font-mono text-label tracking-[0.12em] text-white/40">
+                    {fact.index} /
+                  </span>
+                  <span className="min-w-0 break-words text-body font-medium text-white/85">
+                    {fact.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -53,10 +53,10 @@ const sections: EssaySection[] = [
           usaha ini benar-benar ada.
         </p>
         <p>
-          Media sosial memang tempat orang menemukan Anda. Namun percakapan di
+          Media sosial memang tempat orang menemukan kamu. Namun percakapan di
           sana cepat tenggelam oleh unggahan baru. Website melakukan pekerjaan
           yang berbeda: ia menampung informasi yang tidak berubah setiap hari
-          dan menyajikannya dalam urutan yang Anda kendalikan. Satu tautan bisa
+          dan menyajikannya dalam urutan yang kamu kendalikan. Satu tautan bisa
           menjawab pertanyaan yang biasanya membutuhkan sepuluh balasan chat.
         </p>
         <p>
@@ -76,7 +76,7 @@ const sections: EssaySection[] = [
     content: (
       <>
         <p>
-          Sebagian besar calon klien tidak menghubungi Anda langsung. Mereka
+          Sebagian besar calon klien tidak menghubungi kamu langsung. Mereka
           membuka beberapa tab, membandingkan, lalu memutuskan mana yang
           terasa paling meyakinkan. Dalam proses itu, website bekerja seperti
           etalase: bukan satu-satunya faktor, tetapi sering menjadi penentu
@@ -84,7 +84,7 @@ const sections: EssaySection[] = [
         </p>
         <p>
           Yang membuat meyakinkan bukan animasi mahal. Yang meyakinkan adalah
-          kejelasan—apa yang Anda jual, untuk siapa, dengan harga dan proses
+          kejelasan—apa yang kamu jual, untuk siapa, dengan harga dan proses
           seperti apa. Website yang jujur tentang batasan justru lebih dipercaya
           daripada website yang menjanjikan segalanya.
         </p>
@@ -105,7 +105,7 @@ const sections: EssaySection[] = [
     content: (
       <>
         <p>
-          Hitung berapa kali dalam seminggu Anda atau tim menjawab pertanyaan
+          Hitung berapa kali dalam seminggu kamu atau tim menjawab pertanyaan
           yang sama. Bila jawabannya bisa diringkas menjadi satu halaman,
           website akan menghemat waktu yang lebih besar daripada yang terlihat.
           Admin tidak perlu mengetik ulang, dan calon pembeli tidak perlu
@@ -122,7 +122,7 @@ const sections: EssaySection[] = [
           Yang perlu dihindari adalah membuat website hanya karena ingin
           “terlihat modern”, lalu membiarkannya kosong. Website yang tidak
           dirawat lebih buruk daripada tidak punya website sama sekali—ia
-          memberi kesan bahwa usaha Anda sudah berhenti bergerak.
+          memberi kesan bahwa usaha kamu sudah berhenti bergerak.
         </p>
       </>
     ),
@@ -142,7 +142,7 @@ const sections: EssaySection[] = [
           masalahnya bukan lagi soal tampilan.
         </p>
         <p>
-          Sistem custom masuk akal ketika alur kerja Anda punya kekhasan yang
+          Sistem custom masuk akal ketika alur kerja kamu punya kekhasan yang
           tidak muat di perangkat lunak siap pakai. Misalnya kombinasi
           penjualan, produksi, dan pengiriman yang saling bergantung, atau
           kebutuhan audit yang menuntut catatan perubahan. Dalam kondisi seperti
@@ -167,7 +167,7 @@ const sections: EssaySection[] = [
         <p>
           Di rumah kaca, gudang, atau fasilitas produksi, perubahan suhu dan
           kelembapan bisa terjadi lebih cepat daripada jadwal pemeriksaan
-          manual. Sensor yang mengirim data secara berkala memberi Anda
+          manual. Sensor yang mengirim data secara berkala memberi kamu
           gambaran yang tidak bisa diberikan oleh pengecekan sesekali.
         </p>
         <p>
@@ -175,7 +175,7 @@ const sections: EssaySection[] = [
           kemampuan mengambil keputusan lebih awal. Ketika kelembapan melewati
           ambang batas, notifikasi memungkinkan seseorang bertindak sebelum
           tanaman rusak atau produk terkontaminasi. Dashboard hanyalah cara
-          membaca; tindakan tetap di tangan tim Anda.
+          membaca; tindakan tetap di tangan tim kamu.
         </p>
         <p>
           Karena itu kami selalu mulai dari pertanyaan: apa yang ingin dipantau,
@@ -224,20 +224,20 @@ const sections: EssaySection[] = [
       <>
         <p>
           Sebelum memikirkan fitur, tanyakan: masalah apa yang ingin
-          diselesaikan, dan bagaimana Anda tahu masalah itu sudah membaik?
-          Jawaban atas dua pertanyaan ini akan menentukan apakah Anda butuh
+          diselesaikan, dan bagaimana kamu tahu masalah itu sudah membaik?
+          Jawaban atas dua pertanyaan ini akan menentukan apakah kamu butuh
           website, sistem, dashboard, atau cukup memperbaiki satu halaman yang
           sudah ada.
         </p>
         <p>
-          Bila Anda belum yakin, tidak masalah. Justru di situlah percakapan
-          paling berguna terjadi. Kami lebih senang membantu Anda memilih
+          Bila kamu belum yakin, tidak masalah. Justru di situlah percakapan
+          paling berguna terjadi. Kami lebih senang membantu kamu memilih
           langkah kecil yang tepat daripada membangun sesuatu yang besar tetapi
           tidak pernah dipakai.
         </p>
         <p>
           Website, sistem, dan IoT hanyalah alat. Yang membuatnya berarti adalah
-          keputusan yang Anda ambil setelah alat itu bekerja.
+          keputusan yang kamu ambil setelah alat itu bekerja.
         </p>
       </>
     ),
@@ -255,7 +255,7 @@ export default function WhyWebsitePage() {
           <span key="w-2">Yang membuatnya berarti</span>,
           <span key="w-3">
             <span className="font-serif font-normal italic text-lime">
-              adalah keputusan Anda.
+              adalah keputusan kamu.
             </span>
           </span>,
         ]}
@@ -274,7 +274,7 @@ export default function WhyWebsitePage() {
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-3">
@@ -376,7 +376,7 @@ export default function WhyWebsitePage() {
                     href="/start"
                     className="group inline-flex items-center gap-2 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-royal transition-colors hover:text-ink"
                   >
-                    Diskusikan kebutuhan Anda
+                    Diskusikan kebutuhan kamu
                     <span
                       aria-hidden="true"
                       className="transition-transform duration-300 group-hover:translate-x-1"
@@ -416,7 +416,7 @@ export default function WhyWebsitePage() {
         }
         copy={
           <p>
-            Ceritakan satu hal yang paling ingin Anda perbaiki. Kami akan
+            Ceritakan satu hal yang paling ingin kamu perbaiki. Kami akan
             membantu menilai solusi paling sederhana yang masuk akal.
           </p>
         }

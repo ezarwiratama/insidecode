@@ -37,7 +37,7 @@ export function SectionIntro({
           <p
             className={cn(
               "mono-label flex min-w-0 items-center gap-3",
-              isDark ? "text-white/70" : "text-ink/65",
+              isDark ? "text-white/70" : "text-ink/70",
             )}
           >
             <span
@@ -61,23 +61,23 @@ export function SectionIntro({
         </div>
       </Reveal>
 
-      <div className="mt-8 grid min-w-0 gap-8 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+      <div className="mt-8 grid min-w-0 gap-8 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-10">
         <MaskedHeading
           as="h2"
           id={headingId}
           lines={titleLines}
           className={cn(
-            "text-[clamp(2rem,4.4vw,4rem)] font-semibold leading-[1.05] tracking-[-0.05em] lg:col-span-8",
+            "text-heading font-semibold tracking-[-0.05em] lg:col-span-8",
             isDark ? "text-white" : "text-ink",
             titleClassName,
           )}
         />
         {aside ? (
-          <Reveal delay={0.2} className="min-w-0 lg:col-span-4 lg:pb-1">
+          <Reveal delay={0.2} className="min-w-0 lg:col-span-4 lg:col-start-9">
             <div
               className={cn(
-                "max-w-sm text-sm leading-[1.7] text-pretty lg:ml-auto",
-                isDark ? "text-white/75" : "text-ink/65",
+                "max-w-sm text-secondary leading-[1.65] text-pretty",
+                isDark ? "text-white/70" : "text-ink/70",
               )}
             >
               {aside}

@@ -206,7 +206,7 @@ export function CostEstimator() {
                     Jenis layanan
                   </p>
                   <h2 className="mt-4 max-w-[24ch] text-[clamp(1.5rem,2.8vw,2.1rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
-                    Apa yang ingin Anda bangun?
+                    Apa yang ingin kamu bangun?
                   </h2>
 
                   <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
@@ -407,7 +407,7 @@ export function CostEstimator() {
                     Kecepatan
                   </p>
                   <h2 className="mt-4 max-w-[26ch] text-[clamp(1.5rem,2.8vw,2.1rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
-                    Seberapa cepat Anda membutuhkannya?
+                    Seberapa cepat kamu membutuhkannya?
                   </h2>
                   <p className="mt-3 max-w-lg text-[13px] leading-[1.7] text-ink/55">
                     Prioritas mengubah alokasi tim, bukan kualitas hasil.
@@ -594,7 +594,7 @@ export function CostEstimator() {
                 Bawa Estimasi ke Brief
               </EditorialButton>
               <p className="mt-3 text-center text-[10px] leading-[1.6] text-white/35">
-                Brief terisi otomatis di halaman berikutnya. Anda masih bisa
+                Brief terisi otomatis di halaman berikutnya. Kamu masih bisa
                 mengubahnya sebelum mengirim.
               </p>
             </div>

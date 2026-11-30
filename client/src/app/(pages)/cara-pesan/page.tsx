@@ -10,7 +10,7 @@ import { WORKFLOW_STEPS } from "@/lib/workflow";
 export const metadata: Metadata = {
   title: "Cara Pesan",
   description:
-    "Alur pemesanan website dan sistem di Inside Code dalam empat tahap: bedah kebutuhan, desain, development, lalu peluncuran. Lengkap dengan hal yang perlu Anda siapkan.",
+    "Alur pemesanan website dan sistem di Inside Code dalam empat tahap: bedah kebutuhan, desain, development, lalu peluncuran. Lengkap dengan hal yang perlu kamu siapkan.",
   alternates: { canonical: "/cara-pesan" },
   openGraph: {
     title: "Cara Pesan — Inside Code",
@@ -33,7 +33,7 @@ const steps = [
     prepare: [
       "Ringkasan usaha dalam 3–5 kalimat.",
       "Tujuan utama website atau sistem ini.",
-      "Dua atau tiga contoh situs yang Anda sukai—dan alasannya.",
+      "Dua atau tiga contoh situs yang kamu sukai—dan alasannya.",
       "Daftar fitur yang wajib ada, bukan sekadar nice to have.",
     ],
     output: "Dokumen ruang lingkup dan penawaran.",
@@ -57,8 +57,8 @@ const steps = [
   },
   {
     ...WORKFLOW_STEPS[2],
-    duration: "5–14 hari",
-    lead: "Kode ditulis dengan preview yang bisa Anda buka kapan saja.",
+    duration: "Sesuai scope",
+    lead: "Kode ditulis dengan preview yang bisa kamu buka kapan saja.",
     points: [
       "Pembangunan halaman, sistem, atau dashboard sesuai scope.",
       "Preview staging untuk mengecek progres dan memberi catatan.",
@@ -109,24 +109,24 @@ export default function OrderingGuidePage() {
         intro={
           <p>
             Proses yang baik bukan yang paling cepat, tetapi yang membuat
-            Anda tahu sedang berada di mana. Berikut alur kerja kami,
-            termasuk hal yang perlu Anda siapkan di setiap tahap.
+            kamu tahu sedang berada di mana. Berikut alur kerja kami,
+            termasuk hal yang perlu kamu siapkan di setiap tahap.
           </p>
         }
         actions={
           <EditorialButton href="/start" variant="lime" size="md">
-            Mulai dari Brief
+            Mulai Diskusi
           </EditorialButton>
         }
         meta={[
           { label: "Tahap", value: "04 langkah" },
-          { label: "Rata-rata", value: "5–14 hari kerja" },
+          { label: "Tenggat", value: "Sesuai scope" },
           { label: "Revisi", value: "2 kali terarah" },
           { label: "Garansi", value: "30 hari" },
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-8 border-t border-ink/15 pt-5 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
@@ -144,7 +144,7 @@ export default function OrderingGuidePage() {
             <div className="lg:col-span-5">
               <p className="max-w-md text-sm leading-[1.75] text-ink/60 text-pretty lg:ml-auto">
                 Kami tidak akan meminta DP sebelum ruang lingkup jelas.
-                Sebaliknya, kami juga perlu bahan dari Anda agar tahap
+                Sebaliknya, kami juga perlu bahan dari kamu agar tahap
                 berikutnya tidak tertahan.
               </p>
             </div>
@@ -193,7 +193,7 @@ export default function OrderingGuidePage() {
                         <div className="border border-ink/15 p-5">
                           <p className="mono-label flex items-center gap-2.5 text-ink">
                             <span className="h-1.5 w-1.5 bg-lime" />
-                            Anda siapkan
+                            kamu siapkan
                           </p>
                           <ul className="mt-4 space-y-2.5">
                             {step.prepare.map((item) => (
@@ -269,12 +269,12 @@ export default function OrderingGuidePage() {
         }
         copy={
           <p>
-            Isi brief singkat. Kami akan menghubungi Anda untuk menjadwalkan
+            Isi brief singkat. Kami akan menghubungi kamu untuk menjadwalkan
             sesi bedah kebutuhan—tanpa biaya dan tanpa kewajiban.
           </p>
         }
         primaryHref="/start"
-        primaryLabel="Isi Brief Proyek"
+        primaryLabel="Mulai Diskusi"
         secondaryHref="/faq"
         secondaryLabel="Baca FAQ"
       />

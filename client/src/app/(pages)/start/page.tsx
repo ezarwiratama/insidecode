@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Mulai Proyek",
   description:
-    "Isi brief proyek Anda di Inside Code. Pilih paket, ceritakan kebutuhan, dan kami akan membalas dengan langkah berikutnya yang jelas.",
+    "Isi brief proyek kamu di Inside Code. Pilih paket, ceritakan kebutuhan, dan kami akan membalas dengan langkah berikutnya yang jelas.",
   alternates: { canonical: "/start" },
   openGraph: {
     title: "Mulai Proyek — Inside Code",
@@ -88,7 +88,7 @@ export default async function StartPage({
         ]}
         intro={
           <p>
-            Tidak perlu brief yang sempurna. Isi apa yang sudah Anda tahu,
+            Tidak perlu brief yang sempurna. Isi apa yang sudah kamu tahu,
             dan kami akan menanyakan sisanya lewat percakapan singkat.
           </p>
         }
@@ -100,7 +100,7 @@ export default async function StartPage({
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-8 border-t border-ink/15 pt-5 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">

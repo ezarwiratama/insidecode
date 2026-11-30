@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Kebijakan Privasi",
   description:
-    "Kerangka kebijakan privasi Inside Code: data inquiry yang dikumpulkan, tujuannya, penyimpanan, dan hak Anda. Masih berupa draf yang perlu ditinjau.",
+    "Kerangka kebijakan privasi Inside Code: data inquiry yang dikumpulkan, tujuannya, penyimpanan, dan hak kamu. Masih berupa draf yang perlu ditinjau.",
   alternates: { canonical: "/kebijakan-privasi" },
   openGraph: {
     title: "Kebijakan Privasi — Inside Code",
@@ -35,7 +35,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Saat Anda mengisi formulir inquiry, kami menerima nama, nama usaha,
+          Saat kamu mengisi formulir inquiry, kami menerima nama, nama usaha,
           nomor WhatsApp, layanan yang diminati, rentang anggaran, dan isi
           brief proyek. Kami tidak meminta data yang tidak relevan dengan
           tujuan tersebut.
@@ -60,12 +60,12 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Data inquiry digunakan untuk membalas pesan Anda, memahami
+          Data inquiry digunakan untuk membalas pesan kamu, memahami
           kebutuhan proyek, dan menyiapkan penawaran. Kami tidak menjual data
-          Anda kepada pihak ketiga.
+          kamu kepada pihak ketiga.
         </p>
         <p>
-          Bila Anda menjadi klien, data kontak dapat digunakan untuk
+          Bila kamu menjadi klien, data kontak dapat digunakan untuk
           komunikasi terkait proyek, penagihan, dan dukungan setelah
           peluncuran.
         </p>
@@ -118,11 +118,11 @@ const sections: LegalSection[] = [
   {
     id: "hak",
     index: "05",
-    title: "Hak Anda",
+    title: "Hak kamu",
     body: (
       <>
         <p>
-          Anda berhak meminta salinan data inquiry yang kami simpan,
+          Kamu berhak meminta salinan data inquiry yang kami simpan,
           meminta perbaikan bila ada yang tidak akurat, atau meminta
           penghapusan selama tidak ada kewajiban hukum yang mengharuskan kami
           menyimpannya.
@@ -147,7 +147,7 @@ const sections: LegalSection[] = [
           ada sistem yang sepenuhnya bebas risiko.
         </p>
         <p>
-          Bila terjadi insiden yang berpotensi memengaruhi data Anda, kami
+          Bila terjadi insiden yang berpotensi memengaruhi data kamu, kami
           akan memberi tahu pihak yang terdampak dan mengambil langkah
           perbaikan.
         </p>
@@ -186,7 +186,7 @@ export default function PrivacyPage() {
       index="08"
       label="Kebijakan Privasi"
       title={[
-        <span key="p-1">Data Anda</span>,
+        <span key="p-1">Data kamu</span>,
         <span key="p-2">bukan komoditas</span>,
         <span key="p-3">
           <span className="font-serif font-normal italic text-lime">

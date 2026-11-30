@@ -35,12 +35,12 @@ const notes = [
   {
     index: "02",
     title: "Tanpa data pribadi",
-    body: "Kalkulator berjalan di browser Anda. Tidak ada data yang dikirim atau disimpan sampai Anda memilih membawa hasilnya ke formulir brief.",
+    body: "Kalkulator berjalan di browser kamu. Tidak ada data yang dikirim atau disimpan sampai kamu memilih membawa hasilnya ke formulir brief.",
   },
   {
     index: "03",
     title: "Bisa langsung dibawa",
-    body: "Hasil estimasi mengisi brief proyek secara otomatis. Anda tetap bisa mengubah rinciannya sebelum mengirim ke tim Inside Code.",
+    body: "Hasil estimasi mengisi brief proyek secara otomatis. Kamu tetap bisa mengubah rinciannya sebelum mengirim ke tim Inside Code.",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function KalkulatorPage() {
         ]}
       />
 
-      <section className="section-pad bg-white text-ink">
+      <section data-theme="white" className="section-pad bg-white text-ink">
         <div className="container-editorial">
           <div className="grid gap-8 border-t border-ink/15 pt-5 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
@@ -133,11 +133,11 @@ export default function KalkulatorPage() {
         copy={
           <p>
             Bawa hasil kalkulator ke formulir brief, atau minta kami memeriksa
-            kebutuhan Anda terlebih dahulu tanpa biaya.
+            kebutuhan kamu terlebih dahulu tanpa biaya.
           </p>
         }
         primaryHref="/start"
-        primaryLabel="Mulai Proyek"
+        primaryLabel="Mulai Diskusi"
         secondaryHref="/pilih-paket"
         secondaryLabel="Bingung Pilih Paket"
       />

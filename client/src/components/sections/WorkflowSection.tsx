@@ -10,6 +10,7 @@ export function WorkflowSection() {
   return (
     <section
       id="proses"
+      data-theme="white"
       className="section-pad relative bg-white text-ink"
       aria-labelledby="process-title"
     >
@@ -19,15 +20,13 @@ export function WorkflowSection() {
           label="Alur Kerja"
           headingId="process-title"
           titleLines={[
-            <span key="p-1">Proses yang terasa</span>,
-            <span key="p-2">seperti kolaborasi,</span>,
-            <span key="p-3">
+            <span key="p-1">Dari ide sampai rilis,</span>,
+            <span key="p-2">
               <span className="font-serif font-normal italic text-royal">
-                bukan vendor.
+                empat langkah.
               </span>
             </span>,
           ]}
-          aside={<p>Ritme jelas, progres transparan.</p>}
         />
 
         <StaggerContainer
@@ -44,7 +43,7 @@ export function WorkflowSection() {
                 <h3 className="mt-7 break-words text-balance text-lg font-semibold tracking-[-0.025em] sm:text-xl">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 max-w-[260px] text-[13px] leading-[1.7] text-ink/65 text-pretty">
+                <p className="mt-2.5 max-w-[260px] text-secondary leading-[1.65] text-ink/70 text-pretty">
                   {step.copy}
                 </p>
               </div>
@@ -53,17 +52,14 @@ export function WorkflowSection() {
         </StaggerContainer>
 
         <Reveal className="mt-14 lg:mt-20">
-          <div className="flex flex-col gap-5 border-y border-ink/15 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-md text-sm leading-[1.7] text-ink/65 text-pretty">
-              Rata-rata proyek selesai dalam 5–14 hari kerja.
-            </p>
+          <div className="flex flex-col gap-5 border-y border-ink/15 py-6 sm:flex-row sm:items-center sm:justify-end">
             <EditorialButton
               href="#mulai-proyek"
               variant="lime"
               size="md"
               className="shrink-0 self-start sm:self-auto"
             >
-              Bahas Timeline
+              Mulai Diskusi
             </EditorialButton>
           </div>
         </Reveal>

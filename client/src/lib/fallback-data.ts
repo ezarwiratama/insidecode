@@ -85,7 +85,7 @@ export const fallbackFaqs: Faq[] = [
     category: "Umum",
     question: "Siapa yang akan mengerjakan proyek saya?",
     answer:
-      "Tim kecil Inside Code. Orang yang membalas pesan Anda di awal juga terlibat langsung dalam perancangan dan pemeriksaan hasil. Kami sengaja membatasi jumlah proyek agar konteks tidak hilang di tengah jalan.",
+      "Tim kecil Inside Code. Orang yang membalas pesan kamu di awal juga terlibat langsung dalam perancangan dan pemeriksaan hasil. Kami sengaja membatasi jumlah proyek agar konteks tidak hilang di tengah jalan.",
     displayOrder: 3,
   },
   {
@@ -109,7 +109,7 @@ export const fallbackFaqs: Faq[] = [
     category: "Harga & Pembayaran",
     question: "Apakah ada biaya bulanan?",
     answer:
-      "Tidak harus. Website statis bisa berjalan dengan biaya hosting yang rendah. Biaya bulanan baru muncul bila Anda memilih pendampingan, pemeliharaan, atau layanan pihak ketiga seperti email bisnis dan database terkelola.",
+      "Tidak harus. Website statis bisa berjalan dengan biaya hosting yang rendah. Biaya bulanan baru muncul bila kamu memilih pendampingan, pemeliharaan, atau layanan pihak ketiga seperti email bisnis dan database terkelola.",
     displayOrder: 3,
   },
   {
@@ -117,7 +117,7 @@ export const fallbackFaqs: Faq[] = [
     category: "Teknis",
     question: "Apakah source code menjadi milik saya?",
     answer:
-      "Ya, setelah pelunasan. Kami menyerahkan akses repositori, aset desain, dan kredensial domain serta hosting. Anda bebas melanjutkan pengembangan dengan tim lain.",
+      "Ya, setelah pelunasan. Kami menyerahkan akses repositori, aset desain, dan kredensial domain serta hosting. Kamu bebas melanjutkan pengembangan dengan tim lain.",
     displayOrder: 1,
   },
   {
@@ -125,7 +125,7 @@ export const fallbackFaqs: Faq[] = [
     category: "Teknis",
     question: "Apakah website bisa saya update sendiri?",
     answer:
-      "Bisa. Pada paket yang membutuhkan pembaruan rutin, kami menyiapkan CMS ringan agar Anda dapat mengubah teks, gambar, dan daftar produk tanpa menyentuh kode. Sesi serah terima disertakan.",
+      "Bisa. Pada paket yang membutuhkan pembaruan rutin, kami menyiapkan CMS ringan agar kamu dapat mengubah teks, gambar, dan daftar produk tanpa menyentuh kode. Sesi serah terima disertakan.",
     displayOrder: 2,
   },
   {
@@ -141,7 +141,7 @@ export const fallbackFaqs: Faq[] = [
     category: "IoT",
     question: "Apakah saya harus membeli perangkat keras sendiri?",
     answer:
-      "Kami bisa membantu memilih dan mengadakan komponen yang sesuai, atau menyesuaikan firmware dengan perangkat yang sudah Anda miliki. Keputusan diambil setelah melihat lokasi dan kebutuhan pemantauan.",
+      "Kami bisa membantu memilih dan mengadakan komponen yang sesuai, atau menyesuaikan firmware dengan perangkat yang sudah kamu miliki. Keputusan diambil setelah melihat lokasi dan kebutuhan pemantauan.",
     displayOrder: 1,
   },
   {

@@ -12,7 +12,7 @@ const rows = [
   },
   {
     criterion: "Waktu pengerjaan",
-    ours: "5–14 hari kerja dengan progres yang bisa dipantau.",
+    ours: "Tenggat ditulis di awal, progres bisa dipantau.",
     theirs: "Estimasi kabur dan revisi tanpa batas waktu.",
   },
   {
@@ -22,7 +22,7 @@ const rows = [
   },
   {
     criterion: "Hak milik & source code",
-    ours: "Domain, kode, dan aset sepenuhnya milik klien.",
+    ours: "Domain dan aset digital sepenuhnya atas nama klien.",
     theirs: "Terkunci di platform atau vendor tertentu.",
   },
   {
@@ -32,10 +32,16 @@ const rows = [
   },
 ];
 
+const pending = {
+  criterion: "Yang belum kami punya",
+  copy: "Portofolio klien publik. Demo di bawah adalah proyek konsep.",
+};
+
 export function ComparisonSection() {
   return (
     <section
       id="perbandingan"
+      data-theme="navy"
       className="section-pad relative overflow-hidden bg-navy text-white"
       aria-labelledby="comparison-title"
     >
@@ -51,29 +57,28 @@ export function ComparisonSection() {
               <span className="h-1.5 w-1.5 shrink-0 bg-lime" />
               Perbandingan
             </p>
-            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/40">
+            <span className="mono-label text-white/50">
               Bukan klaim, hanya cara kerja
             </span>
           </div>
         </Reveal>
 
-        <div className="mt-8 grid min-w-0 gap-8 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+        <div className="mt-8 grid min-w-0 gap-8 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-10">
           <MaskedHeading
             as="h2"
             id="comparison-title"
             lines={[
-              <span key="c-1">Bedanya bukan</span>,
-              <span key="c-2">pada janji,</span>,
-              <span key="c-3">
+              <span key="c-1">Beda cara</span>,
+              <span key="c-2">
                 <span className="font-serif font-normal italic text-lime">
-                  tapi pada cara kerja.
+                  kerja kami.
                 </span>
               </span>,
             ]}
-            className="text-[clamp(2rem,4.4vw,4rem)] font-semibold leading-[1.05] tracking-[-0.05em] lg:col-span-8"
+            className="text-heading font-semibold tracking-[-0.05em] lg:col-span-8"
           />
-          <Reveal delay={0.2} className="min-w-0 lg:col-span-4 lg:pb-1">
-            <p className="max-w-sm text-sm leading-[1.7] text-white/70 text-pretty lg:ml-auto">
+          <Reveal delay={0.2} className="min-w-0 lg:col-span-4 lg:col-start-9">
+            <p className="max-w-sm text-secondary leading-[1.65] text-white/70 text-pretty">
               Perbandingan yang jujur, termasuk hal yang belum kami miliki.
             </p>
           </Reveal>
@@ -82,12 +87,12 @@ export function ComparisonSection() {
         {/* Desktop table */}
         <div className="mt-14 hidden md:block lg:mt-20">
           <div className="grid grid-cols-[0.9fr_1.35fr_1.35fr] items-end gap-x-6 border-b border-white/25 pb-4">
-            <p className="mono-label text-white/40">Aspek</p>
+            <p className="mono-label text-white/50">Aspek</p>
             <p className="mono-label flex items-center gap-2.5 text-lime">
               <span className="h-1.5 w-1.5 bg-lime" />
               Inside Code
             </p>
-            <p className="mono-label text-white/45">
+            <p className="mono-label text-white/50">
               Jasa Konvensional / Template Berat
             </p>
           </div>
@@ -96,21 +101,21 @@ export function ComparisonSection() {
             {rows.map((row) => (
               <StaggerItem key={row.criterion}>
                 <div className="grid grid-cols-[0.9fr_1.35fr_1.35fr] items-start gap-x-6 border-b border-white/15 py-5">
-                  <h3 className="min-w-0 break-words text-sm font-medium text-white/85">
+                  <h3 className="min-w-0 break-words text-secondary font-medium text-white/85">
                     {row.criterion}
                   </h3>
-                  <p className="flex min-w-0 items-start gap-3 text-[13px] leading-[1.65] text-white/80">
+                  <p className="flex min-w-0 items-start gap-3 text-secondary leading-[1.6] text-white/80">
                     <Check
-                      size={13}
+                      size={14}
                       strokeWidth={2.4}
                       className="mt-[4px] shrink-0 text-lime"
                       aria-hidden="true"
                     />
                     <span className="min-w-0 break-words">{row.ours}</span>
                   </p>
-                  <p className="flex min-w-0 items-start gap-3 text-[13px] leading-[1.65] text-white/45">
+                  <p className="flex min-w-0 items-start gap-3 text-secondary leading-[1.6] text-white/50">
                     <X
-                      size={13}
+                      size={14}
                       strokeWidth={2}
                       className="mt-[4px] shrink-0 text-white/30"
                       aria-hidden="true"
@@ -120,6 +125,17 @@ export function ComparisonSection() {
                 </div>
               </StaggerItem>
             ))}
+
+            <StaggerItem>
+              <div className="grid grid-cols-[0.9fr_1.35fr_1.35fr] items-start gap-x-6 border-b border-white/15 py-5">
+                <h3 className="min-w-0 break-words text-secondary font-medium text-white/85">
+                  {pending.criterion}
+                </h3>
+                <p className="col-span-2 min-w-0 break-words text-secondary leading-[1.6] text-white/60">
+                  {pending.copy}
+                </p>
+              </div>
+            </StaggerItem>
           </StaggerContainer>
         </div>
 
@@ -128,7 +144,7 @@ export function ComparisonSection() {
           {rows.map((row, index) => (
             <StaggerItem key={row.criterion}>
               <div className="border-t border-white/15 py-6">
-                <p className="mono-label text-white/35">
+                <p className="mono-label text-white/40">
                   {String(index + 1).padStart(2, "0")} / Aspek
                 </p>
                 <h3 className="mt-2 text-base font-semibold tracking-[-0.02em]">
@@ -136,18 +152,18 @@ export function ComparisonSection() {
                 </h3>
                 <div className="mt-4 space-y-3">
                   <div className="border-l-2 border-lime pl-3.5">
-                    <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-lime">
+                    <p className="font-mono text-label uppercase tracking-[0.12em] text-lime">
                       Inside Code
                     </p>
-                    <p className="mt-1 text-[13px] leading-[1.6] text-white/80">
+                    <p className="mt-1 text-secondary leading-[1.6] text-white/80">
                       {row.ours}
                     </p>
                   </div>
                   <div className="border-l-2 border-white/20 pl-3.5">
-                    <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-white/40">
+                    <p className="font-mono text-label uppercase tracking-[0.12em] text-white/45">
                       Konvensional
                     </p>
-                    <p className="mt-1 text-[13px] leading-[1.6] text-white/45">
+                    <p className="mt-1 text-secondary leading-[1.6] text-white/50">
                       {row.theirs}
                     </p>
                   </div>
@@ -155,6 +171,17 @@ export function ComparisonSection() {
               </div>
             </StaggerItem>
           ))}
+
+          <StaggerItem>
+            <div className="border-t border-white/15 py-6">
+              <h3 className="text-base font-semibold tracking-[-0.02em]">
+                {pending.criterion}
+              </h3>
+              <p className="mt-2 text-secondary leading-[1.6] text-white/60">
+                {pending.copy}
+              </p>
+            </div>
+          </StaggerItem>
         </StaggerContainer>
       </div>
     </section>

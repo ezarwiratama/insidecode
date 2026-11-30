@@ -28,7 +28,7 @@ export function PageHero({
   className,
 }: PageHeroProps) {
   return (
-    <section
+    <section data-theme="ink"
       className={cn(
         "relative isolate overflow-hidden bg-ink text-white",
         className,

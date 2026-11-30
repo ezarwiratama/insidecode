@@ -37,12 +37,12 @@ export function FaqAccordion({
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="group grid w-full grid-cols-[30px_1fr_40px] items-start gap-x-4 py-5 text-left sm:grid-cols-[56px_1fr_44px] sm:items-center sm:gap-x-6 lg:py-6"
+              className="group grid w-full grid-cols-[2.25rem_1fr_2.5rem] items-baseline gap-x-4 py-5 text-left sm:grid-cols-[3.5rem_1fr_2.75rem] sm:gap-x-6 lg:py-6"
             >
               <span
                 className={cn(
-                  "pt-1 font-mono text-[10px] tracking-[0.12em] transition-colors duration-300 sm:pt-0",
-                  isOpen ? "text-royal" : "text-ink/40",
+                  "font-mono text-label leading-none tracking-[0.12em] transition-colors duration-300",
+                  isOpen ? "text-royal" : "text-ink/50",
                 )}
               >
                 {item.index} /
@@ -57,7 +57,7 @@ export function FaqAccordion({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "ml-auto flex h-8 w-8 shrink-0 items-center justify-center border transition-colors duration-300 sm:h-9 sm:w-9",
+                  "ml-auto flex h-8 w-8 shrink-0 items-center justify-center self-center border transition-colors duration-300 sm:h-9 sm:w-9",
                   isOpen
                     ? "border-royal bg-royal text-white"
                     : "border-ink/20 text-ink group-hover:border-ink group-hover:bg-ink group-hover:text-white",
@@ -88,7 +88,7 @@ export function FaqAccordion({
                   }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pb-6 text-[13px] leading-[1.75] text-ink/65 text-pretty sm:pl-[5rem]">
+                  <p className="max-w-2xl pb-6 text-body leading-[1.65] text-ink/70 text-pretty sm:pl-[4.5rem]">
                     {item.answer}
                   </p>
                 </motion.div>
