@@ -15,7 +15,7 @@ import { getWhatsAppLink, SITE } from "@/lib/site";
 const footerNav = [
   { index: "00", label: "Tentang Studio", href: "/tentang" },
   { index: "01", label: "Layanan", href: "/#layanan" },
-  { index: "02", label: "Karya", href: "/#projects" },
+  { index: "02", label: "Portofolio", href: "/portofolio" },
   { index: "03", label: "Paket", href: "/#paket" },
   { index: "04", label: "Cara Pesan", href: "/cara-pesan" },
   { index: "05", label: "FAQ", href: "/faq" },
@@ -87,19 +87,15 @@ export function FooterSection() {
           <a
             href="/"
             aria-label="Inside Code — kembali ke beranda"
-            className="mt-10 flex w-full items-center gap-3 overflow-hidden text-[clamp(3rem,13.2vw,12.5rem)] sm:mt-14 sm:gap-5 lg:mt-20"
+            className="mt-10 flex w-full items-center justify-center gap-[0.1em] overflow-hidden text-center text-[clamp(3rem,13.2vw,12.5rem)] sm:mt-14 lg:mt-20"
           >
             <span
               aria-hidden="true"
-              className="h-[0.11em] w-[0.11em] shrink-0 bg-lime"
+              className="h-[0.14em] w-[0.14em] shrink-0 animate-spin rounded-full bg-[conic-gradient(from_0deg,#D4F53C_0deg,#D4F53C_180deg,rgba(212,245,60,0.25)_180deg,rgba(212,245,60,0.25)_360deg)] [animation-duration:6s]"
             />
-            <h2 className="min-w-0 whitespace-nowrap pb-[0.06em] font-extrabold leading-none tracking-[-0.08em]">
-              inside code<span className="text-lime">.</span>
+            <h2 className="min-w-0 whitespace-nowrap pb-[0.06em] text-center font-extrabold leading-none tracking-[-0.08em]">
+              inside code
             </h2>
-            <span
-              aria-hidden="true"
-              className="h-[0.32em] w-[0.045em] shrink-0 bg-lime"
-            />
           </a>
         </Reveal>
 

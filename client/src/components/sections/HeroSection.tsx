@@ -68,7 +68,7 @@ export function HeroSection() {
                   />
                 </span>,
               ]}
-              className="text-[clamp(2.15rem,6.4vw,6.5rem)] font-semibold leading-[0.8] tracking-[-0.06em]"
+              className="text-[clamp(2.15rem,6.4vw,6.5rem)] font-semibold leading-[0.9] tracking-[-0.06em]"
             />
 
             <div className="mt-8 lg:mt-10">
@@ -91,7 +91,7 @@ export function HeroSection() {
                   size="xl"
                   showArrow={false}
                 >
-                  Lihat Karya
+                  Lihat Portofolio
                 </EditorialButton>
               </div>
             </div>

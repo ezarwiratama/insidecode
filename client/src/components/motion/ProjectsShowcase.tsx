@@ -325,7 +325,7 @@ export function ProjectArtwork({
         Proyek konsep
       </span>
       <span className="absolute right-3 top-2 z-10 font-mono text-[10px] uppercase tracking-[0.12em] text-white/40">
-        Karya / {String(order).padStart(2, "0")}
+        Portofolio / {String(order).padStart(2, "0")}
       </span>
     </div>
   );

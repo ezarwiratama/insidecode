@@ -29,7 +29,7 @@ export default async function PortfolioPage() {
         index="01"
         label="Portofolio"
         title={[
-          <span key="p-1">Karya yang</span>,
+          <span key="p-1">Portofolio yang</span>,
           <span key="p-2">bisa dibuka,</span>,
           <span key="p-3">
             <span className="font-serif font-normal italic text-lime">

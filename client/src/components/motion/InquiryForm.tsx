@@ -496,9 +496,6 @@ export function InquiryForm({
                   ? "Mengirim..."
                   : "Kirim Brief Proyek"}
               </EditorialButton>
-              <p className="mt-3 text-label leading-[1.6] text-white/50">
-                Data hanya untuk membalas inquiry.
-              </p>
             </div>
           </motion.form>
         )}

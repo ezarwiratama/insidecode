@@ -253,41 +253,6 @@ export function PricingSection({
           </div>
         </Reveal>
 
-        {/* TODO: isi nilai sebenarnya untuk tiga baris biaya berikut. */}
-        <Reveal>
-          <div className="mt-8 border-t border-ink/15">
-            {[
-              // TODO: isi biaya perpanjangan domain, hosting, dan pemeliharaan tahun kedua.
-              {
-                label: "Biaya tahun ke-2",
-                value: "Belum ditetapkan.",
-              },
-              // TODO: daftar hal di luar paket (hardware, iklan, biaya pihak ketiga).
-              {
-                label: "Tidak termasuk",
-                value: "Belum ditetapkan.",
-              },
-              // TODO: isi cakupan dan harga paket perawatan bulanan.
-              {
-                label: "Paket Perawatan",
-                value: "Belum ditetapkan.",
-              },
-            ].map((row) => (
-              <div
-                key={row.label}
-                className="grid gap-2 border-b border-ink/15 py-5 sm:grid-cols-12 sm:gap-6"
-              >
-                <p className="mono-label text-ink/70 sm:col-span-3">
-                  {row.label}
-                </p>
-                <p className="text-secondary leading-[1.65] text-ink/70 text-pretty sm:col-span-9">
-                  {row.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
         <Reveal>
           <div className="mt-8 grid border-y border-ink/15 sm:grid-cols-2">
             {guarantees.map((guarantee, index) => (

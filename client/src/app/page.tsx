@@ -3,7 +3,6 @@ import { FloatingWhatsApp } from "@/components/motion/FloatingWhatsApp";
 import { Navbar } from "@/components/motion/Navbar";
 import { ComparisonSection } from "@/components/sections/ComparisonSection";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { FirstClientsSection } from "@/components/sections/FirstClientsSection";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { InquirySection } from "@/components/sections/InquirySection";
@@ -33,7 +32,6 @@ export default async function HomePage() {
         <ServicesSection />
         <ComparisonSection />
         <WorksSection projects={projects} />
-        <FirstClientsSection />
         <WorkflowSection />
         <InquiryIntentProvider>
           <PricingSection packages={services} />

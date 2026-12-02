@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -11,19 +11,140 @@ import { cn } from "@/lib/cn";
 
 type Theme = "ink" | "navy" | "white";
 
-const links = [
-  { label: "Layanan", href: "/#layanan", sectionId: "layanan" },
-  { label: "Karya", href: "/#projects", sectionId: "projects" },
-  { label: "Paket", href: "/#paket", sectionId: "paket" },
-  { label: "Cara Pesan", href: "/cara-pesan", sectionId: null },
-] as const;
+interface NavLink {
+  label: string;
+  href: string;
+  sectionId?: string;
+  description?: string;
+}
+
+interface NavGroup {
+  label: string;
+  children: NavLink[];
+}
+
+const navGroups: NavGroup[] = [
+  {
+    label: "Layanan",
+    children: [
+      {
+        label: "Website UMKM",
+        href: "/website-umkm",
+        description: "Katalog & checkout WhatsApp",
+      },
+      {
+        label: "Company Profile",
+        href: "/website-company-profile",
+        description: "Profil & arsip proyek",
+      },
+      {
+        label: "Sistem Informasi",
+        href: "/sistem-informasi-custom",
+        description: "Admin, inventory, POS",
+      },
+      {
+        label: "Dashboard IoT",
+        href: "/dashboard-iot",
+        description: "Monitoring real-time",
+      },
+      {
+        label: "Kenapa Website",
+        href: "/kenapa-website",
+        description: "Panduan sebelum membangun",
+      },
+    ],
+  },
+  {
+    label: "Portofolio",
+    children: [
+      {
+        label: "Demo Pilihan",
+        href: "/#projects",
+        sectionId: "projects",
+        description: "Tiga demo di beranda",
+      },
+      {
+        label: "Semua Proyek",
+        href: "/portofolio",
+        description: "Arsip studi kasus",
+      },
+    ],
+  },
+  {
+    label: "Paket",
+    children: [
+      {
+        label: "Harga & Paket",
+        href: "/#paket",
+        sectionId: "paket",
+        description: "Bandingkan paket",
+      },
+      {
+        label: "Pilih Paket",
+        href: "/pilih-paket",
+        description: "Kuis lima pertanyaan",
+      },
+      {
+        label: "Kalkulator Biaya",
+        href: "/kalkulator",
+        description: "Estimasi cepat",
+      },
+    ],
+  },
+  {
+    label: "Studio",
+    children: [
+      {
+        label: "Tentang",
+        href: "/tentang",
+        description: "Filosofi & cara kerja",
+      },
+      {
+        label: "Cara Pesan",
+        href: "/cara-pesan",
+        description: "Empat tahap kerja",
+      },
+      {
+        label: "FAQ",
+        href: "/faq",
+        description: "Pertanyaan umum",
+      },
+      {
+        label: "Jurnal",
+        href: "/jurnal",
+        description: "Catatan & esai",
+      },
+      {
+        label: "Audit Website",
+        href: "/audit",
+        description: "Pemeriksaan gratis",
+      },
+    ],
+  },
+];
+
+const sectionIds = ["projects", "paket"];
+
+function resolveHref(href: string, isHome: boolean) {
+  if (href.startsWith("/#")) {
+    return isHome ? href.slice(1) : href;
+  }
+  return href;
+}
 
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>("ink");
   const [activeSection, setActiveSection] = useState<string | null>(null);
+
+  // Close every layer whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+    setOpenGroup(null);
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -42,6 +163,16 @@ export function Navbar() {
       window.removeEventListener("keydown", handleEscape);
     };
   }, [menuOpen]);
+
+  // Escape also dismisses an open desktop dropdown.
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenGroup(null);
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
 
   // Track the themed section currently sitting under the bar.
   useEffect(() => {
@@ -86,10 +217,6 @@ export function Navbar() {
       return;
     }
 
-    const ids: string[] = links.flatMap((link) =>
-      link.sectionId ? [link.sectionId] : [],
-    );
-
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -100,31 +227,28 @@ export function Navbar() {
       { rootMargin: "-72px 0px -60% 0px", threshold: 0 },
     );
 
-    ids.forEach((id) => {
+    sectionIds.forEach((id) => {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     });
 
     return () => observer.disconnect();
-    // activeSection is intentionally excluded: the observer should reconnect
-    // only when the route changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isHome]);
 
-  const navLinks = useMemo(
+  const links = useMemo(
     () =>
-      links.map((link) => ({
-        ...link,
-        href: link.sectionId
-          ? isHome
-            ? `#${link.sectionId}`
-            : `/#${link.sectionId}`
-          : link.href,
-        active:
-          (link.sectionId !== null &&
-            isHome &&
-            activeSection === link.sectionId) ||
-          (link.sectionId === null && pathname === "/cara-pesan"),
+      navGroups.map((group) => ({
+        ...group,
+        children: group.children.map((child) => ({
+          ...child,
+          href: resolveHref(child.href, isHome),
+          active: child.sectionId
+            ? isHome && activeSection === child.sectionId
+            : child.href.startsWith("/portofolio")
+              ? pathname === "/portofolio" ||
+                pathname.startsWith("/portofolio/")
+              : pathname === child.href,
+        })),
       })),
     [activeSection, isHome, pathname],
   );
@@ -146,8 +270,8 @@ export function Navbar() {
         <div className="container-editorial grid h-[72px] grid-cols-[auto_1fr_auto] items-center gap-4 sm:h-[76px] sm:gap-6">
           <a
             href="/"
-            className="relative z-[85] min-w-0 shrink-0"
-            aria-label="Inside Code — kembali ke beranda"
+            className="relative z-[85] flex min-w-0 shrink-0 items-center gap-2.5"
+            aria-label="InsideCode — kembali ke beranda"
             onClick={() => setMenuOpen(false)}
           >
             <BrandLogo
@@ -155,40 +279,148 @@ export function Navbar() {
               height={30}
               priority
             />
+            <span className="flex items-center gap-1 text-[15px] font-extrabold leading-none tracking-[-0.04em] sm:text-[17px]">
+              InsideCode
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "inline-block h-[5px] w-[5px] shrink-0 rounded-full transition-colors duration-300",
+                  isLightBar ? "bg-royal" : "bg-lime",
+                )}
+              />
+            </span>
           </a>
 
           <nav
             aria-label="Navigasi utama"
-            className="hidden min-w-0 items-center justify-center gap-6 lg:flex xl:gap-8"
+            className="hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1"
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={link.active ? "page" : undefined}
-                className={cn(
-                  "group relative py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors",
-                  link.active
-                    ? isLightBar
-                      ? "text-ink"
-                      : "text-white"
-                    : isLightBar
-                      ? "text-ink/65 hover:text-ink"
-                      : "text-white/70 hover:text-white",
-                )}
-              >
-                {link.label}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-current transition-transform duration-500 ease-out",
-                    link.active
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100",
-                  )}
-                />
-              </a>
-            ))}
+            {links.map((group) => {
+              const isOpen = openGroup === group.label;
+              const isGroupActive = group.children.some(
+                (child) => child.active,
+              );
+
+              return (
+                <div
+                  key={group.label}
+                  className="relative"
+                  onMouseEnter={() => setOpenGroup(group.label)}
+                  onMouseLeave={() =>
+                    setOpenGroup((current) =>
+                      current === group.label ? null : current,
+                    )
+                  }
+                >
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setOpenGroup((current) =>
+                        current === group.label ? null : group.label,
+                      )
+                    }
+                    className={cn(
+                      "group relative flex items-center gap-1.5 px-2.5 py-2 text-[13px] font-medium tracking-[-0.01em] transition-colors xl:px-3 xl:text-[14px]",
+                      isGroupActive || isOpen
+                        ? isLightBar
+                          ? "text-ink"
+                          : "text-white"
+                        : isLightBar
+                          ? "text-ink/65 hover:text-ink"
+                          : "text-white/70 hover:text-white",
+                    )}
+                  >
+                    {group.label}
+                    <ChevronDown
+                      size={13}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                      className={cn(
+                        "transition-transform duration-300",
+                        isOpen && "rotate-180",
+                      )}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-x-2.5 -bottom-0.5 h-px origin-left bg-current transition-transform duration-500 ease-out",
+                        isGroupActive || isOpen
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-100",
+                      )}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {isOpen ? (
+                      <motion.div
+                        className="absolute left-1/2 top-full z-[90] w-[300px] -translate-x-1/2 pt-3"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 6 }}
+                        transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                      >
+                        <div
+                          className={cn(
+                            "border p-2 shadow-[0_24px_60px_-24px_rgba(11,15,20,0.45)] backdrop-blur-md",
+                            isLightBar
+                              ? "border-ink/10 bg-white"
+                              : "border-white/15 bg-ink/95",
+                          )}
+                        >
+                          {group.children.map((child) => (
+                            <a
+                              key={`${group.label}-${child.label}`}
+                              href={child.href}
+                              onClick={() => setOpenGroup(null)}
+                              aria-current={child.active ? "page" : undefined}
+                              className={cn(
+                                "group/item flex items-start justify-between gap-3 px-3 py-2.5 transition-colors",
+                                child.active
+                                  ? isLightBar
+                                    ? "bg-ink/[0.04] text-ink"
+                                    : "bg-white/[0.06] text-white"
+                                  : isLightBar
+                                    ? "text-ink/70 hover:bg-ink/[0.04] hover:text-ink"
+                                    : "text-white/70 hover:bg-white/[0.06] hover:text-white",
+                              )}
+                            >
+                              <span className="min-w-0">
+                                <span className="block text-[13px] font-medium leading-snug">
+                                  {child.label}
+                                </span>
+                                {child.description ? (
+                                  <span
+                                    className={cn(
+                                      "mt-1 block font-mono text-[9px] uppercase tracking-[0.1em]",
+                                      isLightBar
+                                        ? "text-ink/40"
+                                        : "text-white/40",
+                                    )}
+                                  >
+                                    {child.description}
+                                  </span>
+                                ) : null}
+                              </span>
+                              <ArrowUpRight
+                                size={13}
+                                aria-hidden="true"
+                                className={cn(
+                                  "mt-0.5 shrink-0 transition-transform duration-300 group-hover/item:-translate-y-0.5 group-hover/item:translate-x-0.5",
+                                  isLightBar ? "text-ink/35" : "text-white/35",
+                                )}
+                              />
+                            </a>
+                          ))}
+                        </div>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </nav>
 
           <div className="flex items-center justify-end gap-3">
@@ -206,7 +438,10 @@ export function Navbar() {
               aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
-              onClick={() => setMenuOpen((open) => !open)}
+              onClick={() => {
+                setMenuOpen((open) => !open);
+                setOpenGroup(null);
+              }}
               className={cn(
                 "inline-flex h-10 w-10 items-center justify-center border transition-colors duration-300 lg:hidden",
                 isLightBar
@@ -238,34 +473,50 @@ export function Navbar() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(80%_55%_at_15%_0%,rgba(11,26,92,0.75),transparent_70%)]"
             />
-            <p className="mono-label mb-8 flex items-center gap-3 text-white/55">
+            <p className="mono-label mb-6 flex items-center gap-3 text-white/55">
               <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-              Menu / Inside Code
+              Menu / InsideCode
             </p>
 
             <nav
               aria-label="Navigasi mobile"
               className="flex flex-col border-t border-white/15"
             >
-              {navLinks.map((link, index) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="group flex items-baseline justify-between gap-4 border-b border-white/15 py-5"
+              {links.map((group, index) => (
+                <div
+                  key={group.label}
+                  className="border-b border-white/15 py-5"
                 >
-                  <span className="flex min-w-0 items-baseline gap-4">
-                    <span className="shrink-0 font-mono text-label tracking-[0.12em] text-lime">
+                  <p className="mono-label mb-2 flex items-baseline gap-3 text-lime">
+                    <span className="font-mono text-label tracking-[0.12em]">
                       {String(index + 1).padStart(2, "0")}.
                     </span>
-                    <span className="min-w-0 break-words text-[clamp(1.75rem,8vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
-                      {link.label}
-                    </span>
-                  </span>
-                  <span className="shrink-0 font-mono text-xs text-white/45 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-lime">
-                    ↗
-                  </span>
-                </a>
+                    {group.label}
+                  </p>
+                  <ul>
+                    {group.children.map((child) => (
+                      <li key={`${group.label}-${child.label}`}>
+                        <a
+                          href={child.href}
+                          onClick={() => setMenuOpen(false)}
+                          className={cn(
+                            "group flex items-baseline justify-between gap-4 py-1.5 text-[clamp(1.25rem,5.5vw,1.75rem)] font-semibold leading-[1.1] tracking-[-0.04em] transition-colors",
+                            child.active
+                              ? "text-lime"
+                              : "text-white hover:text-lime",
+                          )}
+                        >
+                          <span className="min-w-0 break-words">
+                            {child.label}
+                          </span>
+                          <span className="shrink-0 font-mono text-xs text-white/45 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-lime">
+                            ↗
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </nav>
 

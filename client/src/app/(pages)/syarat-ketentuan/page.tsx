@@ -111,7 +111,7 @@ const sections: LegalSection[] = [
         <Todo>
           Perjelas definisi “aset yang dibuat khusus” versus komponen
           open-source atau lisensi pihak ketiga. Cantumkan juga ketentuan
-          penggunaan karya kami sebagai portofolio, dengan opsi opt-out.
+          penggunaan proyek kami sebagai portofolio, dengan opsi opt-out.
         </Todo>
         <p>
           Serah terima mencakup akses repositori, kredensial, dan panduan
