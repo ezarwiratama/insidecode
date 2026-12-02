@@ -41,6 +41,7 @@ export function BrandLogo({
         width={Math.round(640 * (height / 599))}
         height={height}
         priority={priority}
+        unoptimized
         className="h-full w-auto select-none object-contain"
         style={{ height, width: "auto" }}
       />
