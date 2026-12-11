@@ -5,14 +5,14 @@ import { PageHero } from "@/components/pages/PageHero";
 import { FaqAccordion } from "@/components/motion/FaqAccordion";
 import { EditorialButton } from "@/components/motion/EditorialButton";
 import { Reveal } from "@/components/motion/Reveal";
-import type { SegmentConfig } from "@/lib/segments";
+import type { ServiceConfig } from "@/lib/services";
 import type { ServicePackage } from "@/lib/types";
 
 export function SegmentLanding({
   config,
   servicePackage,
 }: {
-  config: SegmentConfig;
+  config: ServiceConfig;
   servicePackage?: ServicePackage;
 }) {
   return (
@@ -116,6 +116,65 @@ export function SegmentLanding({
               </Reveal>
             ))}
           </div>
+
+          {config.types ? (
+            <div className="mt-20 border-t border-ink/20 pt-8 lg:mt-24">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="mono-label flex items-center gap-3 text-ink/60">
+                    <span className="text-royal">Jenis /</span>
+                    Pilih bentuk yang paling dekat
+                  </p>
+                  <h2 className="mt-5 max-w-[20ch] text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
+                    Tiga bentuk{" "}
+                    <span className="font-serif font-normal italic text-royal">
+                      website.
+                    </span>
+                  </h2>
+                </div>
+                <p className="max-w-sm text-[13px] leading-[1.7] text-ink/55 text-pretty sm:text-right">
+                  Bisa mulai dari salah satu, lalu berkembang tanpa membangun
+                  ulang fondasinya.
+                </p>
+              </div>
+
+              <div className="mt-10 grid gap-5 lg:grid-cols-3">
+                {config.types.map((type, index) => (
+                  <article
+                    key={type.id}
+                    id={type.id}
+                    className="min-w-0 scroll-mt-28 border border-ink/15 p-5 sm:p-6"
+                  >
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-royal">
+                      {String(index + 1).padStart(2, "0")} /
+                    </span>
+                    <h3 className="mt-4 break-words text-[clamp(1.2rem,2vw,1.45rem)] font-semibold leading-[1.15] tracking-[-0.03em]">
+                      {type.label}
+                    </h3>
+                    <p className="mt-2.5 text-[13px] leading-[1.7] text-ink/60 text-pretty">
+                      {type.copy}
+                    </p>
+                    <ul className="mt-5 space-y-2 border-t border-ink/10 pt-4">
+                      {type.points.map((point) => (
+                        <li
+                          key={point}
+                          className="flex min-w-0 items-start gap-2.5 text-[12px] leading-[1.6] text-ink/65"
+                        >
+                          <Check
+                            size={11}
+                            strokeWidth={2}
+                            className="mt-[3px] shrink-0 text-royal"
+                            aria-hidden="true"
+                          />
+                          <span className="min-w-0">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 

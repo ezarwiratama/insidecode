@@ -20,26 +20,8 @@ export function HeroSection() {
     >
       <HeroBackdrop />
 
-      <div className="container-editorial flex min-h-[100svh] flex-col pb-4 pt-24 sm:pt-28 lg:pt-32">
-        <Reveal immediate delay={0.06} y={8}>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-y border-white/15 py-3">
-            <p className="mono-label hidden max-w-[52ch] text-white/60 md:block">
-              Digital Studio &amp; Software House — Semarang, ID
-            </p>
-            <div className="ml-auto flex items-center gap-2.5">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
-              </span>
-              <span className="mono-label text-lime">
-                <span className="hidden md:inline">Status: </span>
-                Open for projects
-              </span>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="grid flex-1 items-center gap-10 py-8 lg:grid-cols-12 lg:gap-0 lg:py-12">
+      <div className="container-editorial flex min-h-[100svh] flex-col pb-20 pt-20 sm:pt-24">
+        <div className="grid flex-1 items-center gap-8 py-6 lg:grid-cols-12 lg:gap-0 lg:py-8">
           <div className="min-w-0 lg:col-span-8 lg:pr-10 xl:pr-14">
             <MaskedHeading
               as="h1"
@@ -71,13 +53,14 @@ export function HeroSection() {
               className="text-[clamp(2.15rem,6.4vw,6.5rem)] font-semibold leading-[0.9] tracking-[-0.06em]"
             />
 
-            <div className="mt-8 lg:mt-10">
-              <p className="max-w-[34rem] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.65] text-white/75 text-pretty">
-                Website, aplikasi web, dan dashboard IoT untuk usaha yang ingin
-                berjalan lebih rapi. Dari Semarang, untuk UMKM dan startup.
+            <div className="mt-6 lg:mt-8">
+              <p className="max-w-[50rem] text-[clamp(1.0625rem,0.95rem+0.35vw,1.25rem)] leading-[1.65] text-white/75 text-pretty">
+                Website yang mudah ditemukan di Google, dashboard untuk
+                operasional, dan IoT yang terhubung ke web. Dari Semarang, untuk
+                UMKM dan startup.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8">
                 <EditorialButton
                   href="#mulai-proyek"
                   variant="lime"

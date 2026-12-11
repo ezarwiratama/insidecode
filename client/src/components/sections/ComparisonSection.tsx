@@ -22,12 +22,12 @@ const rows = [
   },
   {
     criterion: "Hak milik & source code",
-    ours: "Domain dan aset digital sepenuhnya atas nama klien.",
+    ours: "Full source code dan aset digital diserahkan saat serah terima.",
     theirs: "Terkunci di platform atau vendor tertentu.",
   },
   {
     criterion: "Garansi & komunikasi",
-    ours: "Garansi revisi terarah dan jalur WhatsApp langsung.",
+    ours: "Pendampingan 30 hari setelah rilis dan jalur WhatsApp langsung.",
     theirs: "Sulit dihubungi setelah pelunasan.",
   },
 ];

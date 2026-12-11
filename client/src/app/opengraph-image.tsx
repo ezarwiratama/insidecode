@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { SITE } from "@/lib/site";
 
 const logoDataUri = `data:image/png;base64,${readFileSync(
   path.join(process.cwd(), "public/insidecode_logo-light.png"),
 ).toString("base64")}`;
 
 export const alt =
-  "Inside Code — Digital Studio & Software House dari Semarang";
+  "Inside Code — Digital Technology Studio dari Semarang";
 
 export const size = {
   width: 1200,
@@ -70,7 +71,7 @@ export default function OpenGraphImage() {
             zIndex: 1,
           }}
         >
-          <span>Digital Studio &amp; Software House — Semarang</span>
+          <span>Digital Technology Studio — Semarang</span>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <div
               style={{
@@ -133,7 +134,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Web UMKM / Custom System / IoT Dashboard</span>
-          <span>insidecode.id</span>
+          <span>{SITE.domain}</span>
         </div>
       </div>
     ),

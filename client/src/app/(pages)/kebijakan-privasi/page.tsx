@@ -129,7 +129,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           Kirim permintaan ke{" "}
-          <span className="text-ink">hello@insidecode.id</span> dengan subjek
+          <span className="text-ink">{SITE.email}</span> dengan subjek
           “Permintaan Data”. Kami akan merespons dalam waktu yang wajar.
         </p>
       </>

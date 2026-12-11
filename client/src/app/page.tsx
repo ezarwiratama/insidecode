@@ -36,7 +36,7 @@ export default async function HomePage() {
         <InquiryIntentProvider>
           <PricingSection packages={services} />
           <FaqSection />
-          <InquirySection packages={services} />
+          <InquirySection />
         </InquiryIntentProvider>
       </main>
       <FooterSection />

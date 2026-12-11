@@ -12,8 +12,13 @@ import { cn } from "@/lib/cn";
 import type {
   InquiryPayload,
   InquiryResponse,
-  ServicePackage,
 } from "@/lib/types";
+import { SERVICES } from "@/lib/services";
+
+const SERVICE_OPTIONS = [
+  ...Object.values(SERVICES).map((service) => service.label),
+  "Belum tahu",
+];
 
 const EMPTY_FORM: InquiryPayload = {
   clientName: "",
@@ -36,7 +41,6 @@ const budgetOptions = [
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 export function InquiryForm({
-  packages,
   initialService,
   initialBrief,
   initialBudget,
@@ -44,7 +48,6 @@ export function InquiryForm({
   initialPackageCode,
   initialEstimatedBudget,
 }: {
-  packages: ServicePackage[];
   initialService?: string;
   initialBrief?: string;
   initialBudget?: string;
@@ -371,14 +374,11 @@ export function InquiryForm({
                     <option value="" disabled>
                       Pilih layanan
                     </option>
-                    {packages.map((service) => (
-                      <option key={service.id} value={service.name}>
-                        {service.name}
+                    {SERVICE_OPTIONS.map((service) => (
+                      <option key={service} value={service}>
+                        {service}
                       </option>
                     ))}
-                    <option value="Konsultasi / Belum yakin">
-                      Konsultasi / Belum yakin
-                    </option>
                   </select>
                   <ChevronDown
                     size={14}

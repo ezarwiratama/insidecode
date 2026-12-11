@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getProjects } from "@/lib/api";
+import { SITE } from "@/lib/site";
 import { PROJECT_CATEGORY_LABELS } from "@/lib/types";
 
 export const alt = "Studi kasus proyek Inside Code";
@@ -127,7 +128,7 @@ export default async function ProjectOpenGraphImage({
             color: "rgba(255,255,255,0.55)",
           }}
         >
-          <span>insidecode.id</span>
+          <span>{SITE.domain}</span>
           <span
             style={{
               display: "flex",

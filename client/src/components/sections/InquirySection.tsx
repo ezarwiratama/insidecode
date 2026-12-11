@@ -6,16 +6,11 @@ import { MaskedHeading } from "@/components/motion/MaskedHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { trackEvent } from "@/lib/analytics";
 import { getWhatsAppLink, SITE } from "@/lib/site";
-import type { ServicePackage } from "@/lib/types";
 
 const whatsappMessage =
   "Halo Inside Code.id, saya ingin berdiskusi tentang website / sistem digital untuk usaha saya. Boleh dibantu arahannya?";
 
-export function InquirySection({
-  packages,
-}: {
-  packages: ServicePackage[];
-}) {
+export function InquirySection() {
   return (
     <section
       id="mulai-proyek"
@@ -35,9 +30,6 @@ export function InquirySection({
               <span className="text-lime">07 /</span>
               Mulai Proyek
             </p>
-            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/40">
-              Semarang, ID — WIB
-            </span>
           </div>
         </Reveal>
 
@@ -83,7 +75,7 @@ export function InquirySection({
                       WhatsApp Business
                     </p>
                     <p className="mt-1 break-words text-secondary text-white/85">
-                      {SITE.whatsappDisplay || "NEXT_PUBLIC_WA_NUMBER"}
+                      {SITE.whatsappDisplay}
                     </p>
                   </div>
                 </div>
@@ -113,7 +105,7 @@ export function InquirySection({
             className="min-w-0 lg:col-span-6 lg:col-start-7"
           >
             <div className="border border-white/15 bg-white/[0.02] p-5 sm:p-7">
-              <InquiryForm packages={packages} />
+              <InquiryForm />
             </div>
           </Reveal>
         </div>

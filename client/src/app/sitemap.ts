@@ -11,18 +11,15 @@ const routes: {
 }[] = [
   { path: "", priority: 1, changeFrequency: "monthly" },
   { path: "/portofolio", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/website-umkm", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/layanan", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/layanan/website", priority: 0.9, changeFrequency: "monthly" },
   {
-    path: "/website-company-profile",
+    path: "/layanan/sistem-dashboard",
     priority: 0.9,
     changeFrequency: "monthly",
   },
-  {
-    path: "/sistem-informasi-custom",
-    priority: 0.9,
-    changeFrequency: "monthly",
-  },
-  { path: "/dashboard-iot", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/layanan/iot", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/paket", priority: 0.85, changeFrequency: "monthly" },
   { path: "/kenapa-website", priority: 0.8, changeFrequency: "monthly" },
   { path: "/cara-pesan", priority: 0.8, changeFrequency: "monthly" },
   { path: "/kalkulator", priority: 0.85, changeFrequency: "monthly" },

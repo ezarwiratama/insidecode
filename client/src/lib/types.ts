@@ -3,6 +3,8 @@ export type ProjectCategory =
   | "CUSTOM_SYSTEM"
   | "IOT_DASHBOARD";
 
+export type ProjectStatus = "KONSEP" | "KRU" | "KLIEN";
+
 export type ProjectFilter = "ALL" | ProjectCategory;
 
 export interface Project {
@@ -10,13 +12,17 @@ export interface Project {
   title: string;
   slug: string;
   category: ProjectCategory;
+  status: ProjectStatus;
   clientType: string;
+  builtBy?: string;
+  year?: number;
   summary: string;
   problem: string;
   solution: string;
   result?: string;
   techStack: string[];
-  liveDemoUrl: string;
+  liveUrl?: string;
+  screenshot?: string;
   featured: boolean;
   displayOrder: number;
   createdAt: string;
@@ -85,6 +91,12 @@ export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
   UMKM_WEB: "Web UMKM",
   CUSTOM_SYSTEM: "Custom System",
   IOT_DASHBOARD: "IoT Dashboard",
+};
+
+export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
+  KONSEP: "Proyek Konsep",
+  KRU: "Proyek Kru",
+  KLIEN: "Proyek Klien",
 };
 
 export const PROJECT_FILTERS: {

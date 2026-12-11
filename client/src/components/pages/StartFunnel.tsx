@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import { InquiryForm } from "@/components/motion/InquiryForm";
 import { cn } from "@/lib/cn";
+import { serviceLabelForPackageCode } from "@/lib/packages";
 import type { Project, ServicePackage } from "@/lib/types";
 
 export function StartFunnel({
@@ -172,8 +173,11 @@ export function StartFunnel({
       <div className="min-w-0 lg:col-span-8">
         <div className="bg-ink p-5 text-white sm:p-8 lg:p-10">
           <InquiryForm
-            packages={packages}
-            initialService={selectedPackage?.name}
+            initialService={
+              selectedPackage
+                ? serviceLabelForPackageCode(selectedPackage.code)
+                : undefined
+            }
             initialBrief={initialBrief}
             initialBudget={initialBudget}
             initialEstimatedBudget={initialEstimatedBudget}

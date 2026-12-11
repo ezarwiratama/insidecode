@@ -10,6 +10,8 @@ const projectCategorySchema = z.enum([
   "IOT_DASHBOARD",
 ]);
 
+const projectStatusSchema = z.enum(["KONSEP", "KRU", "KLIEN"]);
+
 const slugSchema = z.string().trim().min(1).max(160);
 
 export async function getProjects(
@@ -20,11 +22,23 @@ export async function getProjects(
     req.query.category,
   );
 
+  const parsedStatus = projectStatusSchema.optional().safeParse(
+    req.query.status,
+  );
+
   if (!parsedCategory.success) {
     res.status(400).json({
       status: "error",
       message:
         "Kategori tidak valid. Gunakan UMKM_WEB, CUSTOM_SYSTEM, atau IOT_DASHBOARD.",
+    });
+    return;
+  }
+
+  if (!parsedStatus.success) {
+    res.status(400).json({
+      status: "error",
+      message: "Status tidak valid. Gunakan KONSEP, KRU, atau KLIEN.",
     });
     return;
   }
@@ -45,6 +59,7 @@ export async function getProjects(
         ...(parsedCategory.data
           ? { category: parsedCategory.data }
           : {}),
+        ...(parsedStatus.data ? { status: parsedStatus.data } : {}),
       },
       orderBy: [{ displayOrder: "asc" }, { createdAt: "desc" }],
     }),
@@ -56,6 +71,7 @@ export async function getProjects(
     meta: {
       count: projects.length,
       category: parsedCategory.data ?? "ALL",
+      status: parsedStatus.data ?? "ALL",
     },
   });
 }

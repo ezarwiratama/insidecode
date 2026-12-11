@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import {
   PROJECT_CATEGORY_LABELS,
   PROJECT_FILTERS,
+  PROJECT_STATUS_LABELS,
 } from "@/lib/types";
 import type { Project, ProjectFilter } from "@/lib/types";
 
@@ -118,8 +119,9 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
                           {PROJECT_CATEGORY_LABELS[project.category]}
                         </span>
                       </span>
-                      <span className="shrink-0 font-mono text-[9px] tracking-[0.12em] text-white/35">
-                        {String(index + 1).padStart(2, "0")}
+                      <span className="shrink-0 border border-white/20 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-white/55">
+                        {String(index + 1).padStart(2, "0")} /{" "}
+                        {PROJECT_STATUS_LABELS[project.status]}
                       </span>
                     </div>
 

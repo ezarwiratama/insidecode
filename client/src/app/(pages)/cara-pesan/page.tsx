@@ -45,7 +45,7 @@ const steps = [
     points: [
       "Wireframe untuk halaman utama dan alur penting.",
       "Arah visual: tipografi, warna, komposisi, dan ritme konten.",
-      "Dua kali revisi terarah pada tahap desain dan konten.",
+      "Jumlah revisi disepakati di awal dan ditulis di penawaran.",
     ],
     prepare: [
       "Logo dalam format vektor bila tersedia.",
@@ -79,7 +79,7 @@ const steps = [
     points: [
       "Peluncuran ke domain, pengaturan DNS, dan pemeriksaan akhir.",
       "Serah terima akses, repositori, dan aset desain.",
-      "Garansi bug 30 hari setelah rilis.",
+      "Pendampingan 30 hari untuk error atau bug setelah rilis.",
     ],
     prepare: [
       "Persetujuan akhir sebelum peluncuran.",
@@ -87,7 +87,7 @@ const steps = [
       "Rencana siapa yang akan memperbarui konten.",
       "Daftar pertanyaan yang muncul saat tim mulai memakai.",
     ],
-    output: "Website aktif, akses diserahkan, dan garansi berjalan.",
+    output: "Website aktif, akses diserahkan, dan pendampingan berjalan.",
   },
 ];
 
@@ -122,7 +122,7 @@ export default function OrderingGuidePage() {
           { label: "Tahap", value: "04 langkah" },
           { label: "Tenggat", value: "Sesuai scope" },
           { label: "Revisi", value: "2 kali terarah" },
-          { label: "Garansi", value: "30 hari" },
+          { label: "Pendampingan", value: "30 hari" },
         ]}
       />
 

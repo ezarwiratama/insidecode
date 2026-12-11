@@ -2,42 +2,17 @@ import { ServiceAccordion } from "@/components/motion/ServiceAccordion";
 import type { ServiceAccordionItem } from "@/components/motion/ServiceAccordion";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionIntro } from "@/components/ui/SectionIntro";
+import { SERVICES } from "@/lib/services";
 
-const services: ServiceAccordionItem[] = [
-  {
-    index: "01",
-    title: "Website UMKM & Company Profile",
-    summary: "Katalog, landing page, dan checkout WhatsApp.",
-    deliverables: [
-      "Riset konten",
-      "Desain responsif",
-      "SEO lokal",
-      "Checkout WhatsApp",
-    ],
-  },
-  {
-    index: "02",
-    title: "Custom Web App & Sistem Informasi",
-    summary: "POS, inventaris, dan dashboard admin custom.",
-    deliverables: [
-      "Alur bisnis",
-      "Autentikasi",
-      "Dashboard admin",
-      "Integrasi API",
-    ],
-  },
-  {
-    index: "03",
-    title: "Prototipe & Dashboard IoT",
-    summary: "Sensor, gateway, dan monitoring real-time.",
-    deliverables: [
-      "Pemetaan sensor",
-      "Gateway MQTT",
-      "Dashboard real-time",
-      "Alert otomatis",
-    ],
-  },
-];
+const services: ServiceAccordionItem[] = Object.values(SERVICES).map(
+  (service) => ({
+    index: service.index,
+    title: service.label,
+    summary: service.tagline,
+    deliverables: service.deliverables.map((item) => item.title),
+    href: `/layanan/${service.slug}`,
+  }),
+);
 
 export function ServicesSection() {
   return (

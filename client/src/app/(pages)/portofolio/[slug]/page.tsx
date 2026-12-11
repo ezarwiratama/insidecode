@@ -11,6 +11,7 @@ import { buildStartHref } from "@/lib/packages";
 import { SITE } from "@/lib/site";
 import {
   PROJECT_CATEGORY_LABELS,
+  PROJECT_STATUS_LABELS,
   type Project,
 } from "@/lib/types";
 
@@ -82,14 +83,14 @@ export default async function ProjectDetailPage({
   }
 
   const startHref = buildStartHref(project);
-  const resultText =
-    project.result ??
-    "Demo Project — hasil terukur belum dipublikasikan. Bagian ini akan diperbarui setelah studi kasus nyata selesai.";
+  const visibleSections = project.result?.trim()
+    ? sections
+    : sections.filter((section) => section.key !== "result");
 
   const body: Record<(typeof sections)[number]["key"], string> = {
     problem: project.problem,
     solution: project.solution,
-    result: resultText,
+    result: project.result ?? "",
   };
 
   return (
@@ -110,14 +111,16 @@ export default async function ProjectDetailPage({
         intro={<p>{project.summary}</p>}
         actions={
           <>
-            <EditorialButton
-              href={project.liveDemoUrl}
-              external
-              variant="lime"
-              size="md"
-            >
-              Lihat Live Demo
-            </EditorialButton>
+            {project.liveUrl ? (
+              <EditorialButton
+                href={project.liveUrl}
+                external
+                variant="lime"
+                size="md"
+              >
+                Lihat Live Demo
+              </EditorialButton>
+            ) : null}
             <EditorialButton
               href={startHref}
               variant="outline-light"
@@ -132,12 +135,12 @@ export default async function ProjectDetailPage({
             label: "Kategori",
             value: PROJECT_CATEGORY_LABELS[project.category],
           },
-          { label: "Klien", value: project.clientType },
+          { label: "Tipe", value: PROJECT_STATUS_LABELS[project.status] },
           {
             label: "Teknologi",
             value: `${project.techStack.length} komponen`,
           },
-          { label: "Status", value: "Demo aktif" },
+          { label: "Status", value: PROJECT_STATUS_LABELS[project.status] },
         ]}
       >
         <div className="mt-8">
@@ -168,6 +171,14 @@ export default async function ProjectDetailPage({
                 <dl className="mt-5 border-t border-ink/15">
                   <div className="border-b border-ink/10 py-3">
                     <dt className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink/35">
+                      Tipe proyek
+                    </dt>
+                    <dd className="mt-1 text-[13px] leading-[1.5] text-ink/75">
+                      {PROJECT_STATUS_LABELS[project.status]}
+                    </dd>
+                  </div>
+                  <div className="border-b border-ink/10 py-3">
+                    <dt className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink/35">
                       Klien
                     </dt>
                     <dd className="mt-1 text-[13px] leading-[1.5] text-ink/75">
@@ -182,12 +193,23 @@ export default async function ProjectDetailPage({
                       {PROJECT_CATEGORY_LABELS[project.category]}
                     </dd>
                   </div>
+                  {project.builtBy ? (
+                    <div className="border-b border-ink/10 py-3">
+                      <dt className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink/35">
+                        Dibuat oleh
+                      </dt>
+                      <dd className="mt-1 text-[13px] leading-[1.5] text-ink/75">
+                        {project.builtBy}
+                      </dd>
+                    </div>
+                  ) : null}
                   <div className="border-b border-ink/10 py-3">
                     <dt className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink/35">
                       Tahun
                     </dt>
                     <dd className="mt-1 text-[13px] leading-[1.5] text-ink/75">
-                      {new Date(project.createdAt).getFullYear()}
+                      {project.year ??
+                        new Date(project.createdAt).getFullYear()}
                     </dd>
                   </div>
                 </dl>
@@ -224,7 +246,7 @@ export default async function ProjectDetailPage({
             </aside>
 
             <div className="min-w-0 lg:col-span-8">
-              {sections.map((section, index) => (
+              {visibleSections.map((section, index) => (
                 <Reveal key={section.key} delay={index * 0.05}>
                   <article
                     className={
@@ -250,28 +272,30 @@ export default async function ProjectDetailPage({
                 </Reveal>
               ))}
 
-              <Reveal>
-                <div className="mt-12 flex flex-col gap-5 border-y border-ink/15 py-6 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink/40">
-                      Coba sendiri
-                    </p>
-                    <p className="mt-1.5 text-sm text-ink/65">
-                      Demo dibuka di tab baru. Tidak ada data yang perlu
-                      diisi.
-                    </p>
+              {project.liveUrl ? (
+                <Reveal>
+                  <div className="mt-12 flex flex-col gap-5 border-y border-ink/15 py-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="font-mono text-[8px] uppercase tracking-[0.12em] text-ink/40">
+                        Coba sendiri
+                      </p>
+                      <p className="mt-1.5 text-sm text-ink/65">
+                        Demo dibuka di tab baru. Tidak ada data yang perlu
+                        diisi.
+                      </p>
+                    </div>
+                    <EditorialButton
+                      href={project.liveUrl}
+                      external
+                      variant="ink"
+                      size="md"
+                      className="shrink-0"
+                    >
+                      Buka Live Demo
+                    </EditorialButton>
                   </div>
-                  <EditorialButton
-                    href={project.liveDemoUrl}
-                    external
-                    variant="ink"
-                    size="md"
-                    className="shrink-0"
-                  >
-                    Buka Live Demo
-                  </EditorialButton>
-                </div>
-              </Reveal>
+                </Reveal>
+              ) : null}
 
               <Reveal>
                 <div className="mt-8 flex items-start gap-3 border border-ink/15 p-5">
@@ -279,10 +303,10 @@ export default async function ProjectDetailPage({
                     i
                   </span>
                   <p className="text-[12px] leading-[1.7] text-ink/55">
-                    Proyek ini masih berstatus demo. Kami tidak
-                    mencantumkan metrik, logo klien, atau testimoni yang
-                    belum bisa dibuktikan. Bagian hasil akan diperbarui
-                    setelah data nyata tersedia.
+                    Proyek ini berstatus{" "}
+                    {PROJECT_STATUS_LABELS[project.status].toLowerCase()}. Kami
+                    tidak mencantumkan metrik, logo klien, atau testimoni yang
+                    belum bisa dibuktikan.
                   </p>
                 </div>
               </Reveal>

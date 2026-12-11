@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 import type { CSSProperties } from "react";
+import { Guarantees } from "@/components/pages/Guarantees";
 import { EditorialButton } from "@/components/motion/EditorialButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { StaggerContainer } from "@/components/motion/StaggerContainer";
@@ -11,18 +12,8 @@ import { SectionIntro } from "@/components/ui/SectionIntro";
 import { useInquiryIntent } from "@/components/inquiry/InquiryIntent";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import { serviceLabelForPackageCode } from "@/lib/packages";
 import type { ServicePackage } from "@/lib/types";
-
-const guarantees = [
-  {
-    title: "Garansi Revisi",
-    copy: "Dua kali revisi terarah pada tahap desain dan konten, sebelum rilis.",
-  },
-  {
-    title: "Kode milik klien",
-    copy: "Domain, kode, dan seluruh aset digital diserahkan sepenuhnya kepada klien.",
-  },
-];
 
 export function PricingSection({
   packages,
@@ -189,7 +180,7 @@ export function PricingSection({
                             package: service.name,
                             code: service.code,
                           });
-                          selectService(service.name);
+                          selectService(serviceLabelForPackageCode(service.code));
                         }}
                       >
                         {service.code === "01"
@@ -205,6 +196,8 @@ export function PricingSection({
             );
           })}
         </StaggerContainer>
+
+        <Guarantees className="mt-6" />
 
         <Reveal>
           <div className="mt-6 flex flex-col justify-between gap-4 border-y border-ink/15 py-5 sm:flex-row sm:items-center">
@@ -250,35 +243,6 @@ export function PricingSection({
                 </span>
               </a>
             </div>
-          </div>
-        </Reveal>
-
-        <Reveal>
-          <div className="mt-8 grid border-y border-ink/15 sm:grid-cols-2">
-            {guarantees.map((guarantee, index) => (
-              <div
-                key={guarantee.title}
-                className={cn(
-                  "py-5",
-                  index === 0
-                    ? "border-b border-ink/15 sm:border-b-0 sm:border-r sm:pr-8"
-                    : "sm:pl-8",
-                )}
-              >
-                <p className="mono-label flex items-start gap-2.5 text-ink">
-                  <Check
-                    size={12}
-                    strokeWidth={2.4}
-                    className="mt-[2px] shrink-0 text-royal"
-                    aria-hidden="true"
-                  />
-                  <span>{guarantee.title}</span>
-                </p>
-                <p className="mt-2 max-w-sm text-secondary leading-[1.65] text-ink/70 text-pretty">
-                  {guarantee.copy}
-                </p>
-              </div>
-            ))}
           </div>
         </Reveal>
       </div>

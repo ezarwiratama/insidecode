@@ -34,11 +34,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Inside Code — Digital Studio & Software House Semarang",
+    default: "Inside Code — Digital Technology Studio Semarang",
     template: "%s — Inside Code",
   },
   description:
-    "Inside Code merancang website berkinerja tinggi, sistem informasi custom, dan dashboard IoT untuk UMKM, startup, dan pelaku usaha di Indonesia.",
+    "Website yang mudah ditemukan di Google, dashboard untuk operasional, dan IoT yang terhubung ke web. Dari Semarang, untuk UMKM dan startup.",
   keywords: [
     "jasa pembuatan website Semarang",
     "software house Semarang",
@@ -58,13 +58,13 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: "Inside Code — Di Balik Setiap Baris Kode, Ada Cerita.",
     description:
-      "Digital studio & software house dari Semarang. Website UMKM, sistem informasi custom, dan dashboard IoT yang dibuat untuk tujuan nyata.",
+      "Digital Technology Studio dari Semarang. Website UMKM, sistem informasi custom, dan dashboard IoT yang dibuat untuk tujuan nyata.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Inside Code — Digital Studio & Software House",
+    title: "Inside Code — Digital Technology Studio",
     description:
-      "Website UMKM, custom web app, dan dashboard IoT. Dibangun dengan presisi di Semarang.",
+      "Website yang mudah ditemukan di Google, dashboard operasional, dan IoT terhubung. Dari Semarang.",
   },
   robots: {
     index: true,
@@ -106,7 +106,7 @@ const organizationSchema = {
       "@id": `${SITE.url}/#service`,
       name: SITE.name,
       description:
-        "Digital studio dan software house yang membangun website UMKM, aplikasi web custom, dan dashboard IoT.",
+        "Digital Technology Studio yang membangun website UMKM, aplikasi web custom, dan dashboard IoT.",
       url: SITE.url,
       image: `${SITE.url}/opengraph-image`,
       email: SITE.email,

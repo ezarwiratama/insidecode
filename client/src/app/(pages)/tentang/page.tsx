@@ -44,7 +44,7 @@ const principles = [
   {
     index: "01",
     title: "Tulis dulu, baru bangun",
-    copy: "Ruang lingkup, harga, dan batas revisi ditulis sebelum pekerjaan dimulai. Kesepakatan lisan mudah berubah menjadi ekspektasi yang berbeda.",
+    copy: "Ruang lingkup, harga, dan batas perubahan ditulis sebelum pekerjaan dimulai. Kesepakatan lisan mudah berubah menjadi ekspektasi yang berbeda.",
   },
   {
     index: "02",
@@ -53,8 +53,9 @@ const principles = [
   },
   {
     index: "03",
-    title: "Revisi terarah, bukan tanpa batas",
-    copy: "Dua kali revisi pada tahap desain dan konten membuat fokus tetap terjaga. Revisi tambahan selalu bisa dibicarakan dengan scope yang jelas.",
+    title: "Perubahan terarah, bukan tanpa batas",
+    // TODO: confirm revision count with the studio before publishing.
+    copy: "Jumlah revisi disepakati di awal dan ditulis di penawaran. Perubahan tambahan selalu dibicarakan dengan scope yang jelas.",
   },
   {
     index: "04",

@@ -74,8 +74,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         index: "03",
         question: "Apa saja yang termasuk domain dan hosting?",
+        // TODO: confirm who pays the domain fee after the first year.
         answer:
-          "Untuk paket website, kami membantu pembelian dan pengaturan domain serta hosting satu tahun pertama. Domain didaftarkan atas nama kamu, bukan nama kami, sehingga kendali tetap di tangan pemilik usaha.",
+          "Kami membantu deploy website sampai aktif di domain kamu dan memastikan pengaturan teknisnya benar. Biaya domain dan hosting mengikuti kesepakatan paket; detailnya ditulis di penawaran sebelum pekerjaan dimulai.",
       },
       {
         index: "04",
@@ -114,16 +115,29 @@ export const FAQ_GROUPS: FaqGroup[] = [
         index: "03",
         question: "Bagaimana dengan kecepatan dan SEO?",
         answer:
-          "Setiap halaman dibangun dengan struktur semantik, metadata yang benar, gambar teroptimasi, dan skor performa yang wajar. SEO teknis adalah fondasi; hasil jangka panjang tetap bergantung pada kualitas konten dan konsistensi kamu dalam merawatnya.",
+          "Setiap halaman dibangun dengan struktur semantik, metadata yang benar, dan gambar teroptimasi. SEO teknis adalah fondasi; hasil jangka panjang tetap bergantung pada kualitas konten dan konsistensi kamu dalam merawatnya.",
       },
       {
         index: "04",
-        question: "Apakah source code menjadi milik saya?",
+        question: "Apakah dijamin nomor 1 di Google?",
         answer:
-          "Ya, setelah pelunasan. Kami menyerahkan akses repositori, aset desain, dan kredensial domain serta hosting. Kamu bebas melanjutkan pengembangan dengan tim lain, meskipun kami senang bila tetap dipercaya merawatnya.",
+          "Tidak ada yang bisa menjamin. Kami memastikan fondasi teknis dan kontennya benar. Peringkat butuh waktu.",
       },
       {
         index: "05",
+        question: "Apakah source code menjadi milik saya?",
+        answer:
+          "Kamu. Full source code diserahkan saat serah terima.",
+      },
+      {
+        index: "06",
+        question: "Bagaimana dengan perawatan setelah launching?",
+        // TODO: confirm pricing for the maintenance package.
+        answer:
+          "30 hari pendampingan setelah launching untuk error atau bug. Setelah itu tersedia paket perawatan.",
+      },
+      {
+        index: "07",
         question: "Bagaimana data sensor IoT dikirim dan disimpan?",
         answer:
           "Sensor membaca kondisi lapangan, lalu gateway mengirim data ke server melalui MQTT atau HTTP. Data disimpan di database time-series sederhana, ditampilkan di dashboard, dan dapat memicu notifikasi ketika melewati ambang batas yang kamu tentukan.",

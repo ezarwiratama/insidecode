@@ -12,6 +12,7 @@ export interface ServiceAccordionItem {
   title: string;
   summary: string;
   deliverables: string[];
+  href?: string;
 }
 
 export function ServiceAccordion({
@@ -111,6 +112,20 @@ export function ServiceAccordion({
                         </li>
                       ))}
                     </ul>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="group mt-5 inline-flex items-center gap-2 font-mono text-label font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-royal"
+                      >
+                        Lihat layanan
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        >
+                          ↗
+                        </span>
+                      </a>
+                    ) : null}
                   </div>
                 </motion.div>
               ) : null}

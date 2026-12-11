@@ -50,14 +50,6 @@ export function SectionIntro({
             </span>
             {label}
           </p>
-          <span
-            className={cn(
-              "hidden shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] sm:block",
-              isDark ? "text-white/40" : "text-ink/40",
-            )}
-          >
-            Inside Code — ID
-          </span>
         </div>
       </Reveal>
 

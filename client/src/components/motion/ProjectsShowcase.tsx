@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import {
   PROJECT_CATEGORY_LABELS,
   PROJECT_FILTERS,
+  PROJECT_STATUS_LABELS,
 } from "@/lib/types";
 import type {
   Project,
@@ -132,7 +133,7 @@ function CorporateArtwork() {
           <div className="flex flex-col justify-between border-r border-ink/10 bg-navy p-3 text-white sm:p-4">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[6px] uppercase tracking-[0.12em] text-white/40">
-                Est. 2014 / Jepara
+                Proyek konsep / Jepara
               </span>
               <ArrowUpRight size={10} className="text-lime" />
             </div>
@@ -148,7 +149,7 @@ function CorporateArtwork() {
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2">
-              {["48+ Proyek", "12 Tahun", "3 Provinsi"].map((item) => (
+              {["Proyek", "Tender", "Profil"].map((item) => (
                 <div
                   key={item}
                   className="border-t border-white/20 pt-1.5 font-mono text-[6px] uppercase tracking-[0.05em] text-white/55"
@@ -384,8 +385,9 @@ function ProjectCard({
                 {PROJECT_CATEGORY_LABELS[project.category]}
               </span>
             </span>
-            <span className="shrink-0 font-mono text-label tracking-[0.12em] text-white/40">
-              {String(index + 1).padStart(2, "0")}
+            <span className="shrink-0 border border-white/20 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-white/60">
+              {String(index + 1).padStart(2, "0")} /{" "}
+              {PROJECT_STATUS_LABELS[project.status]}
             </span>
           </div>
 
@@ -416,15 +418,17 @@ function ProjectCard({
               Detail
               <span aria-hidden="true">↗</span>
             </button>
-            <EditorialButton
-              href={project.liveDemoUrl}
-              external
-              variant="outline-light"
-              size="sm"
-              className="w-full sm:w-auto"
-            >
-              Lihat Live Demo
-            </EditorialButton>
+            {project.liveUrl ? (
+              <EditorialButton
+                href={project.liveUrl}
+                external
+                variant="outline-light"
+                size="sm"
+                className="w-full sm:w-auto"
+              >
+                Lihat Live Demo
+              </EditorialButton>
+            ) : null}
           </div>
         </div>
       </SpotlightCard>
@@ -525,15 +529,17 @@ function ProjectDialog({
           <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-white/35">
             {project.clientType}
           </p>
-          <EditorialButton
-            href={project.liveDemoUrl}
-            external
-            variant="lime"
-            size="md"
-            className="w-full sm:w-auto"
-          >
-            Lihat Live Demo
-          </EditorialButton>
+          {project.liveUrl ? (
+            <EditorialButton
+              href={project.liveUrl}
+              external
+              variant="lime"
+              size="md"
+              className="w-full sm:w-auto"
+            >
+              Lihat Live Demo
+            </EditorialButton>
+          ) : null}
         </div>
       </motion.div>
     </motion.div>

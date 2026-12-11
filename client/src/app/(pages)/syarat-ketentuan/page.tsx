@@ -80,9 +80,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Paket website mencakup dua kali revisi terarah pada tahap desain dan
-          konten. Revisi di luar itu, atau perubahan arah yang dilakukan
-          setelah tahap disetujui, dihitung sebagai pekerjaan tambahan.
+          Jumlah revisi disepakati di awal dan ditulis di penawaran. Revisi di
+          luar itu, atau perubahan arah yang dilakukan setelah tahap
+          disetujui, dihitung sebagai pekerjaan tambahan.
         </p>
         <Todo>
           Tentukan batas waktu pengajuan revisi, cakupan yang dianggap
@@ -142,19 +142,39 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "garansi",
+    id: "garansi-pendampingan",
     index: "06",
-    title: "Garansi dan pemeliharaan",
+    title: "Garansi pendampingan 30 hari",
     body: (
       <>
+        <Todo>
+          Tinjau bagian ini bersama penasihat hukum sebelum dipublikasikan
+          sebagai versi final.
+        </Todo>
         <p>
-          Paket website mencakup garansi perbaikan bug selama 30 hari setelah
-          peluncuran. Garansi tidak mencakup perubahan konten, penambahan
-          fitur, atau kerusakan akibat perubahan yang dilakukan pihak lain.
+          Setelah peluncuran, kami memberikan pendampingan selama 30 hari
+          untuk memperbaiki error atau bug pada fitur yang sudah diserahkan
+          sesuai ruang lingkup.
         </p>
+        <p className="font-medium text-ink">Yang termasuk:</p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>Error atau bug pada fitur yang sudah disepakati dan diserahkan.</li>
+          <li>Perbaikan agar halaman atau sistem berjalan sesuai fungsinya.</li>
+          <li>Komunikasi langsung lewat jalur WhatsApp atau email proyek.</li>
+        </ul>
+        <p className="font-medium text-ink">Yang tidak termasuk:</p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>Penambahan fitur baru atau perubahan ruang lingkup.</li>
+          <li>Perubahan desain dan konten di luar kesepakatan awal.</li>
+          <li>
+            Masalah yang timbul akibat kode yang diubah pihak lain, atau
+            gangguan hosting/domain pihak ketiga.
+          </li>
+        </ul>
         <p>
-          Setelah masa garansi, tersedia pendampingan bulanan bila kamu
-          membutuhkannya. Biaya dan cakupan pendampingan disepakati terpisah.
+          Setelah masa pendampingan berakhir, tersedia paket perawatan
+          terpisah bila kamu ingin situs tetap dipantau dan dikembangkan.
+          Biaya serta cakupannya disepakati terpisah.
         </p>
       </>
     ),
@@ -227,6 +247,7 @@ export default function TermsPage() {
         "Batas revisi, waktu pengajuan, dan tarif revisi tambahan.",
         "Definisi kepemilikan aset dan ketentuan penggunaan portofolio.",
         "Kebijakan pembatalan, pengembalian dana, dan biaya administrasi.",
+        "Cakupan garansi pendampingan 30 hari dan batasannya.",
         "Domisili hukum serta mekanisme penyelesaian sengketa.",
       ]}
     />

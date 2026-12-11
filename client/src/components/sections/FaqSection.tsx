@@ -13,8 +13,9 @@ const faqs: FaqItem[] = [
   {
     index: "02",
     question: "Apa saja yang termasuk domain dan hosting?",
+    // TODO: confirm who pays the domain fee after the first year.
     answer:
-      "Untuk paket website, kami membantu pembelian dan pengaturan domain serta hosting satu tahun pertama. Domain didaftarkan atas nama kamu, bukan nama kami, sehingga kendali tetap di tangan pemilik usaha.",
+      "Kami membantu deploy website sampai aktif di domain kamu dan memastikan pengaturan teknisnya benar. Biaya domain dan hosting mengikuti kesepakatan paket; detailnya ditulis di penawaran sebelum pekerjaan dimulai.",
   },
   {
     index: "03",
@@ -25,14 +26,15 @@ const faqs: FaqItem[] = [
   {
     index: "04",
     question: "Berapa kali revisi yang diberikan?",
+    // TODO: confirm revision count with the studio before publishing.
     answer:
-      "Paket website mendapat dua kali revisi terarah pada tahap desain dan konten. Revisi dilakukan sebelum rilis agar perubahan tidak menumpuk. Permintaan di luar ruang lingkup akan dihitung sebagai penambahan yang disepakati bersama.",
+      "Jumlah revisi disepakati di awal dan ditulis di penawaran. Revisi dilakukan sebelum rilis agar perubahan tidak menumpuk. Permintaan di luar ruang lingkup akan dihitung sebagai penambahan yang disepakati bersama.",
   },
   {
     index: "05",
     question: "Siapa pemilik kode dan aset digitalnya?",
     answer:
-      "Kamu. Setelah pelunasan, source code, desain, domain, dan aset lain diserahkan sepenuhnya kepada klien. Kami tidak mengunci usaha kamu di platform yang hanya bisa kami kelola.",
+      "Kamu. Full source code diserahkan saat serah terima.",
   },
   {
     index: "06",
@@ -43,8 +45,9 @@ const faqs: FaqItem[] = [
   {
     index: "07",
     question: "Apakah ada maintenance setelah rilis?",
+    // TODO: confirm pricing for the maintenance package.
     answer:
-      "Ada masa garansi maintenance 30 hari untuk perbaikan bug dan penyesuaian kecil. Setelah itu, tersedia paket pendampingan bulanan bila kamu ingin situs tetap diperbarui, dipantau, dan dikembangkan.",
+      "30 hari pendampingan setelah launching untuk error atau bug. Setelah itu tersedia paket perawatan.",
   },
 ];
 

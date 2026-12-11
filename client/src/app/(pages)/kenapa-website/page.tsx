@@ -202,7 +202,7 @@ const sections: EssaySection[] = [
         </p>
         <p>
           Yang kami janjikan adalah proses yang jelas: ruang lingkup tertulis,
-          harga yang disepakati sebelum kerja, revisi yang dibatasi agar fokus,
+          harga yang disepakati sebelum kerja, batas perubahan yang jelas,
           dan serah terima penuh di akhir. Bila di tengah proses kami menemukan
           bahwa solusi yang disepakati bukan yang terbaik, kami akan
           mengatakannya—meskipun berarti ruang lingkupnya mengecil.

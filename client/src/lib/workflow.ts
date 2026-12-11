@@ -21,7 +21,7 @@ export const WORKFLOW_STEPS = [
   },
   {
     index: "04",
-    title: "Launch & Garansi",
-    copy: "Rilis ke domain resmi, serah terima, dan garansi.",
+    title: "Launch & Pendampingan",
+    copy: "Rilis ke domain resmi, serah terima, dan pendampingan 30 hari.",
   },
 ] as const;

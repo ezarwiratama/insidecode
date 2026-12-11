@@ -2,6 +2,7 @@ import { CtaBand } from "@/components/pages/CtaBand";
 import { PageHero } from "@/components/pages/PageHero";
 import type { TocItem } from "@/components/pages/StickyToc";
 import { StickyToc } from "@/components/pages/StickyToc";
+import { SITE } from "@/lib/site";
 
 export interface LegalSection {
   id: string;
@@ -114,7 +115,7 @@ export function LegalDocument({
 
               <p className="mt-12 max-w-2xl border-t border-ink/15 pt-5 text-[12px] leading-[1.7] text-ink/45">
                 Pertanyaan tentang dokumen ini dapat dikirim ke{" "}
-                <span className="text-ink/70">hello@insidecode.id</span>.
+                <span className="text-ink/70">{SITE.email}</span>.
                 Versi final akan mencantumkan tanggal berlaku dan identitas
                 penyedia layanan secara lengkap.
               </p>

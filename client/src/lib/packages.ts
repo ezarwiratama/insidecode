@@ -1,4 +1,5 @@
 import type { Project, ProjectCategory, ServicePackage } from "./types";
+import { SERVICES } from "./services";
 
 /**
  * Which package code a project detail page should suggest in the funnel.
@@ -9,6 +10,18 @@ export const PROJECT_PACKAGE_CODE: Record<ProjectCategory, string> = {
   CUSTOM_SYSTEM: "03",
   IOT_DASHBOARD: "03",
 };
+
+/**
+ * Maps a package code to one of the three service labels used in the
+ * inquiry form. Package 03 covers both custom systems and IoT; the form
+ * defaults to the system label and lets the client adjust it.
+ */
+export function serviceLabelForPackageCode(code: string | undefined): string {
+  if (code === "03") {
+    return SERVICES["sistem-dashboard"].label;
+  }
+  return SERVICES.website.label;
+}
 
 export function findPackageByCode(
   packages: ServicePackage[],

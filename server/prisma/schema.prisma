@@ -14,24 +14,35 @@ enum ProjectCategory {
   IOT_DASHBOARD
 }
 
+enum ProjectStatus {
+  KONSEP
+  KRU
+  KLIEN
+}
+
 model Project {
   id           String          @id @default(uuid()) @db.Uuid
   title        String
   slug         String          @unique
   category     ProjectCategory
+  status       ProjectStatus   @default(KONSEP)
   clientType   String
+  builtBy      String?
+  year         Int?
   summary      String
   problem      String
   solution     String
   result       String?
   techStack    String[]
-  liveDemoUrl  String
+  liveUrl      String?
+  screenshot   String?
   featured     Boolean         @default(true)
   displayOrder Int
   createdAt    DateTime        @default(now())
 
   @@index([category, displayOrder])
   @@index([featured, displayOrder])
+  @@index([status, displayOrder])
   @@map("projects")
 }
 

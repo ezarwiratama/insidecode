@@ -28,24 +28,24 @@ const navGroups: NavGroup[] = [
     label: "Layanan",
     children: [
       {
-        label: "Website UMKM",
-        href: "/website-umkm",
-        description: "Katalog & checkout WhatsApp",
+        label: "Website & SEO",
+        href: "/layanan/website",
+        description: "UMKM, profil, portofolio",
       },
       {
-        label: "Company Profile",
-        href: "/website-company-profile",
-        description: "Profil & arsip proyek",
+        label: "Sistem & Dashboard",
+        href: "/layanan/sistem-dashboard",
+        description: "POS, inventaris, laporan",
       },
       {
-        label: "Sistem Informasi",
-        href: "/sistem-informasi-custom",
-        description: "Admin, inventory, POS",
+        label: "IoT Terintegrasi",
+        href: "/layanan/iot",
+        description: "Sensor, MQTT, real-time",
       },
       {
-        label: "Dashboard IoT",
-        href: "/dashboard-iot",
-        description: "Monitoring real-time",
+        label: "Semua Layanan",
+        href: "/layanan",
+        description: "Bandingkan tiga layanan",
       },
       {
         label: "Kenapa Website",
@@ -75,8 +75,7 @@ const navGroups: NavGroup[] = [
     children: [
       {
         label: "Harga & Paket",
-        href: "/#paket",
-        sectionId: "paket",
+        href: "/paket",
         description: "Bandingkan paket",
       },
       {
