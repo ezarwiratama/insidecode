@@ -88,7 +88,7 @@ export default function AboutPage() {
         }
         meta={[
           { label: "Basis", value: "Semarang, Jawa Tengah" },
-          { label: "Fokus", value: "Web · Sistem · IoT" },
+          { label: "Fokus", value: "Website · Sistem · IoT" },
           { label: "Cara kerja", value: "Studio kecil, langsung" },
           { label: "Status", value: "Open for projects" },
         ]}

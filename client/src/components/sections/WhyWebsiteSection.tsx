@@ -36,7 +36,7 @@ export function WhyWebsiteSection() {
       <div className="container-editorial">
         <SectionIntro
           index="01"
-          label="Kenapa Website"
+          label="Kenapa Butuh Website"
           headingId="why-website-title"
           titleLines={[
             <span key="kw-1">Kenapa usaha</span>,
@@ -83,7 +83,7 @@ export function WhyWebsiteSection() {
               size="md"
               className="shrink-0 self-start sm:self-auto"
             >
-              Kenapa Website
+              Kenapa Butuh Website
             </EditorialButton>
           </div>
         </Reveal>

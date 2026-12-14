@@ -41,9 +41,6 @@ export function ParallaxEditorialPanel() {
             <span className="h-1.5 w-1.5 bg-lime" />
             Studio / Semarang
           </p>
-          <p className="mono-label text-white/50">
-            Gbr. 00 / Pendekatan
-          </p>
         </div>
 
         <div className="mt-8 grid min-w-0 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">

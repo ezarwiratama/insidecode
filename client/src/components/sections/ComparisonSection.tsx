@@ -68,7 +68,7 @@ export function ComparisonSection() {
             as="h2"
             id="comparison-title"
             lines={[
-              <span key="c-1">Beda cara</span>,
+              <span key="c-1">Perbedaan cara</span>,
               <span key="c-2">
                 <span className="font-serif font-normal italic text-lime">
                   kerja kami.
@@ -93,7 +93,7 @@ export function ComparisonSection() {
               Inside Code
             </p>
             <p className="mono-label text-white/50">
-              Jasa Konvensional / Template Berat
+              Jasa Lainnya
             </p>
           </div>
 

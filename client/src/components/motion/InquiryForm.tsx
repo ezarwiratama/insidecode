@@ -163,9 +163,6 @@ export function InquiryForm({
             Inquiry / Brief Proyek
           </span>
         </div>
-        <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-white/30">
-          Respons &lt; 1 hari kerja
-        </span>
       </div>
 
       <AnimatePresence mode="wait" initial={false}>

@@ -15,7 +15,7 @@ export function ManifestoSection() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-4">
             <p className="mono-label flex items-center gap-3 text-ink/70">
               <span className="text-royal">00 /</span>
-              Manifesto
+              Prinsip
             </p>
             <p className="mono-label text-ink/50">
               Inside Code — Semarang

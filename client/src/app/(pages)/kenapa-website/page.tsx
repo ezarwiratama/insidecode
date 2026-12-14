@@ -6,12 +6,12 @@ import { StickyToc, type TocItem } from "@/components/pages/StickyToc";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Kenapa Website",
+  title: "Kenapa Butuh Website",
   description:
     "Esai panjang tentang mengapa bisnis membutuhkan website, kapan sistem informasi custom masuk akal, dan bagaimana dashboard IoT mengubah cara memantau operasional.",
   alternates: { canonical: "/kenapa-website" },
   openGraph: {
-    title: "Kenapa Website — Inside Code",
+    title: "Kenapa Butuh Website — Inside Code",
     description:
       "Website, sistem informasi, dan dashboard IoT: kapan masing-masing dibutuhkan, dan kapan tidak.",
     url: `${SITE.url}/kenapa-website`,
@@ -249,7 +249,7 @@ export default function WhyWebsitePage() {
     <>
       <PageHero
         index="04"
-        label="Kenapa Website"
+        label="Kenapa Butuh Website"
         title={[
           <span key="w-1">Alat hanyalah alat.</span>,
           <span key="w-2">Yang membuatnya berarti</span>,
@@ -405,7 +405,7 @@ export default function WhyWebsitePage() {
 
       <CtaBand
         index="05"
-        label="Kenapa Website"
+        label="Kenapa Butuh Website"
         title={
           <>
             Sudah menemukan{" "}

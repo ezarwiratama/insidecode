@@ -32,7 +32,7 @@ export function PricingSection({
       <div className="container-editorial">
         <SectionIntro
           index="05"
-          label="Paket & Investasi"
+          label="Paket & Harga"
           headingId="pricing-title"
           titleLines={[
             <span key="pr-1">Harga tertulis</span>,

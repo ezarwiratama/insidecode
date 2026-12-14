@@ -19,7 +19,7 @@ const footerGroups = [
       { label: "Sistem & Dashboard", href: "/layanan/sistem-dashboard" },
       { label: "IoT Terintegrasi", href: "/layanan/iot" },
       { label: "Semua Layanan", href: "/layanan" },
-      { label: "Kenapa Website", href: "/kenapa-website" },
+      { label: "Kenapa Butuh Website", href: "/kenapa-website" },
     ],
   },
   {

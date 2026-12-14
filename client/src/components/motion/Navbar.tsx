@@ -55,7 +55,7 @@ const navItems: NavItem[] = [
         description: "Bandingkan tiga layanan",
       },
       {
-        label: "Kenapa Website",
+        label: "Kenapa Butuh Website",
         href: "/kenapa-website",
         description: "Panduan sebelum membangun",
       },
