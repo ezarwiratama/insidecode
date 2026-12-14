@@ -18,12 +18,19 @@ interface NavLink {
   description?: string;
 }
 
-interface NavGroup {
-  label: string;
-  children: NavLink[];
-}
+type NavItem =
+  | {
+      label: string;
+      href: string;
+      children?: never;
+    }
+  | {
+      label: string;
+      href?: never;
+      children: NavLink[];
+    };
 
-const navGroups: NavGroup[] = [
+const navItems: NavItem[] = [
   {
     label: "Layanan",
     children: [
@@ -56,19 +63,7 @@ const navGroups: NavGroup[] = [
   },
   {
     label: "Portofolio",
-    children: [
-      {
-        label: "Demo Pilihan",
-        href: "/#projects",
-        sectionId: "projects",
-        description: "Tiga demo di beranda",
-      },
-      {
-        label: "Semua Proyek",
-        href: "/portofolio",
-        description: "Arsip studi kasus",
-      },
-    ],
+    href: "/portofolio",
   },
   {
     label: "Paket",
@@ -122,13 +117,20 @@ const navGroups: NavGroup[] = [
   },
 ];
 
-const sectionIds = ["projects", "paket"];
+const sectionIds = ["paket"];
 
 function resolveHref(href: string, isHome: boolean) {
   if (href.startsWith("/#")) {
     return isHome ? href.slice(1) : href;
   }
   return href;
+}
+
+function isRouteActive(href: string, pathname: string) {
+  if (href.startsWith("/portofolio")) {
+    return pathname === "/portofolio" || pathname.startsWith("/portofolio/");
+  }
+  return pathname === href;
 }
 
 export function Navbar() {
@@ -236,19 +238,26 @@ export function Navbar() {
 
   const links = useMemo(
     () =>
-      navGroups.map((group) => ({
-        ...group,
-        children: group.children.map((child) => ({
-          ...child,
-          href: resolveHref(child.href, isHome),
-          active: child.sectionId
-            ? isHome && activeSection === child.sectionId
-            : child.href.startsWith("/portofolio")
-              ? pathname === "/portofolio" ||
-                pathname.startsWith("/portofolio/")
-              : pathname === child.href,
-        })),
-      })),
+      navItems.map((item) => {
+        if (item.children) {
+          return {
+            label: item.label,
+            children: item.children.map((child) => ({
+              ...child,
+              href: resolveHref(child.href, isHome),
+              active: child.sectionId
+                ? isHome && activeSection === child.sectionId
+                : isRouteActive(child.href, pathname),
+            })),
+          };
+        }
+
+        return {
+          label: item.label,
+          href: resolveHref(item.href, isHome),
+          active: isRouteActive(item.href, pathname),
+        };
+      }),
     [activeSection, isHome, pathname],
   );
 
@@ -294,20 +303,51 @@ export function Navbar() {
             aria-label="Navigasi utama"
             className="hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1"
           >
-            {links.map((group) => {
-              const isOpen = openGroup === group.label;
-              const isGroupActive = group.children.some(
+            {links.map((item) => {
+              if (!item.children) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    aria-current={item.active ? "page" : undefined}
+                    className={cn(
+                      "group relative flex items-center px-2.5 py-2 text-[13px] font-medium tracking-[-0.01em] transition-colors xl:px-3 xl:text-[14px]",
+                      item.active
+                        ? isLightBar
+                          ? "text-ink"
+                          : "text-white"
+                        : isLightBar
+                          ? "text-ink/65 hover:text-ink"
+                          : "text-white/70 hover:text-white",
+                    )}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-x-2.5 -bottom-0.5 h-px origin-left bg-current transition-transform duration-500 ease-out",
+                        item.active
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-100",
+                      )}
+                    />
+                  </a>
+                );
+              }
+
+              const isOpen = openGroup === item.label;
+              const isGroupActive = item.children.some(
                 (child) => child.active,
               );
 
               return (
                 <div
-                  key={group.label}
+                  key={item.label}
                   className="relative"
-                  onMouseEnter={() => setOpenGroup(group.label)}
+                  onMouseEnter={() => setOpenGroup(item.label)}
                   onMouseLeave={() =>
                     setOpenGroup((current) =>
-                      current === group.label ? null : current,
+                      current === item.label ? null : current,
                     )
                   }
                 >
@@ -317,7 +357,7 @@ export function Navbar() {
                     aria-expanded={isOpen}
                     onClick={() =>
                       setOpenGroup((current) =>
-                        current === group.label ? null : group.label,
+                        current === item.label ? null : item.label,
                       )
                     }
                     className={cn(
@@ -331,7 +371,7 @@ export function Navbar() {
                           : "text-white/70 hover:text-white",
                     )}
                   >
-                    {group.label}
+                    {item.label}
                     <ChevronDown
                       size={13}
                       strokeWidth={2}
@@ -369,9 +409,9 @@ export function Navbar() {
                               : "border-white/15 bg-ink/95",
                           )}
                         >
-                          {group.children.map((child) => (
+                          {item.children.map((child) => (
                             <a
-                              key={`${group.label}-${child.label}`}
+                              key={`${item.label}-${child.label}`}
                               href={child.href}
                               onClick={() => setOpenGroup(null)}
                               aria-current={child.active ? "page" : undefined}
@@ -481,40 +521,60 @@ export function Navbar() {
               aria-label="Navigasi mobile"
               className="flex flex-col border-t border-white/15"
             >
-              {links.map((group, index) => (
+              {links.map((item, index) => (
                 <div
-                  key={group.label}
+                  key={item.label}
                   className="border-b border-white/15 py-5"
                 >
                   <p className="mono-label mb-2 flex items-baseline gap-3 text-lime">
                     <span className="font-mono text-label tracking-[0.12em]">
                       {String(index + 1).padStart(2, "0")}.
                     </span>
-                    {group.label}
+                    {item.label}
                   </p>
-                  <ul>
-                    {group.children.map((child) => (
-                      <li key={`${group.label}-${child.label}`}>
-                        <a
-                          href={child.href}
-                          onClick={() => setMenuOpen(false)}
-                          className={cn(
-                            "group flex items-baseline justify-between gap-4 py-1.5 text-[clamp(1.25rem,5.5vw,1.75rem)] font-semibold leading-[1.1] tracking-[-0.04em] transition-colors",
-                            child.active
-                              ? "text-lime"
-                              : "text-white hover:text-lime",
-                          )}
-                        >
-                          <span className="min-w-0 break-words">
-                            {child.label}
-                          </span>
-                          <span className="shrink-0 font-mono text-xs text-white/45 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-lime">
-                            ↗
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  {item.children ? (
+                    <ul>
+                      {item.children.map((child) => (
+                        <li key={`${item.label}-${child.label}`}>
+                          <a
+                            href={child.href}
+                            onClick={() => setMenuOpen(false)}
+                            className={cn(
+                              "group flex items-baseline justify-between gap-4 py-1.5 text-[clamp(1.25rem,5.5vw,1.75rem)] font-semibold leading-[1.1] tracking-[-0.04em] transition-colors",
+                              child.active
+                                ? "text-lime"
+                                : "text-white hover:text-lime",
+                            )}
+                          >
+                            <span className="min-w-0 break-words">
+                              {child.label}
+                            </span>
+                            <span className="shrink-0 font-mono text-xs text-white/45 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-lime">
+                              ↗
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <a
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className={cn(
+                        "group flex items-baseline justify-between gap-4 py-1.5 text-[clamp(1.25rem,5.5vw,1.75rem)] font-semibold leading-[1.1] tracking-[-0.04em] transition-colors",
+                        item.active
+                          ? "text-lime"
+                          : "text-white hover:text-lime",
+                      )}
+                    >
+                      <span className="min-w-0 break-words">
+                        Semua Proyek
+                      </span>
+                      <span className="shrink-0 font-mono text-xs text-white/45 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-lime">
+                        ↗
+                      </span>
+                    </a>
+                  )}
                 </div>
               ))}
             </nav>

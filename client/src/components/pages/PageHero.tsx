@@ -65,7 +65,7 @@ export function PageHero({
               immediate
               delay={0.1}
               lines={title}
-              className="max-w-[15ch] text-[clamp(2.4rem,6vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.055em]"
+              className="max-w-[15ch] text-[clamp(2.4rem,6vw,5.5rem)] font-semibold leading-[1] tracking-[-0.055em]"
             />
           </div>
 
